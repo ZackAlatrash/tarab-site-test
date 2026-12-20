@@ -1,0 +1,49 @@
+---
+/**
+ * 2 NEXT ON STAGE (oxblood): rendered only when a concert is upcoming. Each row carries its date so
+ * app.ts can drop it on the day after (the page may be older than today; see pruneStaleConcerts).
+ */
+import { t, type Locale } from '../../lib/i18n';
+import type { Ui } from '../../lib/schemas';
+import type { Concert } from '../../lib/concerts';
+import { dateParts } from '../../lib/dates';
+import { fill } from '../../lib/text';
+
+interface Props { locale: Locale; ui: Ui; upcoming: Concert[] }
+const { locale, ui, upcoming } = Astro.props;
+const L = (f: Parameters<typeof t>[0]) => t(f, locale);
+const rows = upcoming.map((c) => {
+  const p = dateParts(c.date!, locale);
+  const where = [L(c.venue), c.city].filter(Boolean).join(', ');
+  const meta = [p.weekday && c.time ? `${p.weekday}, ${c.time}` : '', where].filter(Boolean).join(' · ');
+  const url = c.ticketUrl?.trim() || '';
+  return { c, p, meta, url, rel: /^https?:/.test(url) ? 'noopener' : undefined, label: fill(L(ui.next.tickets), { date: p.dm }) };
+});
+---
+<section class="next" id="next" aria-labelledby="next-title" data-next-only>
+  <div class="wrap next__grid">
+    <h2 class="next__title" id="next-title">{L(ui.next.title)}</h2>
+    <ol class="next__list" data-next-list>
+      {rows.map(({ c, p, meta, url, rel, label }) => (
+        <li class="gig" data-date={c.date} data-full={p.full} data-ticket={url} data-ticket-label={label}>
+          <p class="gig__date"><time datetime={c.date}><span class="gig__day">{p.day}</span></time><span class="gig__mon">{p.month}<br />{p.year}</span></p>
+          <div>
+            <h3 class="gig__title">{L(c.title)}</h3>
+            {meta && <p class="gig__meta">{meta}</p>}
+            {L(c.note) && <p class="gig__note">{L(c.note)}</p>}
+          </div>
+          <div>
+            {url ? (
+              <Fragment>
+                <a class="stub gig__stub" href={url} rel={rel}>{label}</a><a class="tlink gig__tlink" href={url} rel={rel}><span>{L(ui.next.ticketLink)}</span><span class="string" data-string aria-hidden="true"></span></a>
+              </Fragment>
+            ) : (
+              <p class="gig__soon">{L(ui.next.soon)}</p>
+            )}
+          </div>
+          <div class="string" data-string aria-hidden="true"></div>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>

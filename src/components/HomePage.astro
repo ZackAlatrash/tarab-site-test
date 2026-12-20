@@ -1,0 +1,101 @@
+---
+/**
+ * The homepage, design D, for one language. All text is rendered here at build time; app.ts only adds
+ * motion and behaviour. Hidden sections (home/sections.json) are not rendered and lose their nav links.
+ */
+import Base from '../layouts/Base.astro';
+import { t, type Locale } from '../lib/i18n';
+import { getSettings, getSections, getUi, getConcerts, getHome, getVideos, getGallery, getPartners, getQuotes } from '../lib/content';
+import { navItems } from '../lib/nav';
+import { playerInfo } from '../lib/videos';
+import Header from './home/Header.astro';
+import Menu from './home/Menu.astro';
+import Hero from './home/Hero.astro';
+import Next from './home/Next.astro';
+import Tarab from './home/Tarab.astro';
+import Who from './home/Who.astro';
+import Maestro from './home/Maestro.astro';
+import Choir from './home/Choir.astro';
+import Rehearsal from './home/Rehearsal.astro';
+import Orchestra from './home/Orchestra.astro';
+import Concerts from './home/Concerts.astro';
+import Media from './home/Media.astro';
+import Gallery from './home/Gallery.astro';
+import Partners from './home/Partners.astro';
+import Contact from './home/Contact.astro';
+import Player from './home/Player.astro';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const [settings, sections, ui, { upcoming, past }, choir, videos, gallery, { partners }, { quotes }] = await Promise.all([
+  getSettings(), getSections(), getUi(), getConcerts(), getHome('choir'), getVideos(), getGallery(), getPartners(), getQuotes(),
+]);
+const L = (f: Parameters<typeof t>[0]) => t(f, locale);
+const hasUpcoming = upcoming.length > 0;
+const onHome = <V extends { home?: boolean }>(list: V[]) => list.filter((v) => v.home !== false);
+const films = onHome(videos.films).slice(0, 2);
+const performances = onHome(videos.performances);
+const taqasim = onHome(videos.maestro);
+
+/** What app.ts needs that is not in the markup: the player's titles and the labels it swaps. */
+const data = {
+  videos: playerInfo({ films, performances, maestro: taqasim }, ui, locale),
+  ui: {
+    more: L(ui.maestro.more), less: L(ui.maestro.less),
+    all: L(ui.concerts.all), fewer: L(ui.concerts.fewer),
+    hintTouch: L(ui.hero.hintTouch),
+    tickets: L(ui.next.tickets),
+  },
+};
+const json = JSON.stringify(data).replace(/</g, '\\u003c');
+---
+<Base
+  locale={locale}
+  title={L(settings.seo.title)}
+  description={L(settings.seo.description)}
+  alternatePath="/"
+  htmlClass={hasUpcoming ? undefined : 'no-next'}
+>
+  <Fragment slot="head">
+    <link rel="preload" href="/fonts/boska-400-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/boska-400-italic.woff2" as="font" type="font/woff2" crossorigin />
+    <script is:inline>
+      (function () {
+        var d = document.documentElement, q = new URLSearchParams(location.search);
+        d.classList.add('js');
+        if (!matchMedia('(prefers-reduced-motion: reduce)').matches && !q.has('static')) d.classList.add('motion');
+        if (q.has('static')) d.classList.add('is-static');
+        if (q.get('upcoming') === '0') d.classList.add('no-next');
+        /* safety: if the motion engine has not started after 4 s, show everything still */
+        setTimeout(function () { if (!d.classList.contains('ready')) d.classList.remove('motion'); }, 4000);
+      })();
+    </script>
+  </Fragment>
+
+  <a class="skip-link" href="#main">{L(ui.screenReader.skip)}</a>
+  <Header locale={locale} ui={ui} items={navItems(sections, hasUpcoming, ui, locale)} />
+  <Menu locale={locale} ui={ui} items={navItems(sections, hasUpcoming, ui, locale, 'menu')} />
+
+  <main id="main" tabindex="-1">
+    <Hero locale={locale} ui={ui} upcoming={upcoming} voices={choir.voices} showPast={sections.concerts} />
+    {hasUpcoming && <Next locale={locale} ui={ui} upcoming={upcoming} />}
+    {sections.tarab && <Tarab locale={locale} ui={ui} />}
+    {sections.who && <Who locale={locale} />}
+    <Maestro locale={locale} ui={ui} taqasim={taqasim} />
+    {sections.choir && <Choir locale={locale} ui={ui} quotes={quotes} />}
+    {sections.rehearsal && <Rehearsal locale={locale} />}
+    {sections.orchestra && <Orchestra locale={locale} ui={ui} />}
+    {sections.concerts && <Concerts locale={locale} ui={ui} past={past} />}
+    {sections.media && <Media locale={locale} ui={ui} settings={settings} films={films} performances={performances} />}
+    {sections.gallery && <Gallery locale={locale} ui={ui} photos={gallery.photos} />}
+    {sections.partners && <Partners locale={locale} partners={partners} />}
+  </main>
+
+  <Contact locale={locale} ui={ui} settings={settings} />
+  <Player locale={locale} ui={ui} />
+
+  <script type="application/json" id="tarab-data" set:html={json} />
+  <script>
+    import '../scripts/app';
+  </script>
+</Base>

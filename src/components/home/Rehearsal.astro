@@ -1,0 +1,29 @@
+---
+/** 7 IN REHEARSAL: the main photo beside the text, a second photo under it (desktop only, as in D). */
+import { t, type Locale } from '../../lib/i18n';
+import { getHome } from '../../lib/content';
+import { headlineHtml } from '../../lib/text';
+import Frame from '../Frame.astro';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const L = (f: Parameters<typeof t>[0]) => t(f, locale);
+const d = await getHome('rehearsal');
+const cap2 = L(d.secondPhoto.caption);
+---
+<section class="reh" aria-labelledby="reh-title">
+  <div class="reh__grid">
+    <figure class="reh__media" data-open>
+      <Frame photo={d.mainPhoto} locale={locale} widths={[900, 1600]} sizes="(max-width: 900px) 100vw, 58vw" />
+    </figure>
+    <div class="reh__text">
+      <h2 class="display-m" id="reh-title" data-split set:html={headlineHtml(d.title, locale)} />
+      <p class="lead" data-reveal>{L(d.lead)}</p>
+      <p data-reveal>{L(d.body)}</p>
+      <figure class="reh__second" data-open>
+        <Frame photo={d.secondPhoto} locale={locale} widths={[600, 900]} sizes="(max-width: 900px) 100vw, 26vw" />
+        {cap2 && <figcaption class="caption">{cap2}</figcaption>}
+      </figure>
+    </div>
+  </div>
+</section>

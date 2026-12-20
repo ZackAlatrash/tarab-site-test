@@ -1,0 +1,80 @@
+---
+/**
+ * 9 PAST CONCERTS: the printed programme (parchment), grouped by year, with a sticky preview photo
+ * for the concerts that have one. On phones the latest four show, the rest behind "All past concerts".
+ */
+import { Image } from 'astro:assets';
+import { t, type Locale } from '../../lib/i18n';
+import type { Ui } from '../../lib/schemas';
+import { getHome } from '../../lib/content';
+import { groupPast, type Concert } from '../../lib/concerts';
+import { resolveUpload } from '../../lib/images';
+import { headlineHtml } from '../../lib/text';
+import { dateParts } from '../../lib/dates';
+
+interface Props { locale: Locale; ui: Ui; past: Concert[] }
+const { locale, ui, past } = Astro.props;
+const L = (f: Parameters<typeof t>[0]) => t(f, locale);
+const d = await getHome('concerts');
+
+const PHONE_FIRST = 4;
+const index = new Map(past.map((c, i) => [c, i]));
+const groups = groupPast(past).map((g) => ({
+  year: g.year ?? L(ui.concerts.also),
+  items: g.items.map((c) => {
+    const i = index.get(c)!;
+    const when =
+      c.datePrecision === 'unknown' || !c.date ? { text: L(ui.concerts.tbc) }
+      : c.datePrecision === 'year' ? { text: L(ui.concerts.yearOnly) }
+      : { text: dateParts(c.date, locale).dm, iso: c.date };
+    const place = [L(c.venue), c.city].filter(Boolean).join(', ');
+    const meta = [place, L(c.with) ? `${L(ui.concerts.with)} ${L(c.with)}` : ''].filter(Boolean).join('. ');
+    return { c, i, extra: i >= PHONE_FIRST, when, meta, img: c.image ? resolveUpload(c.image.src) : null };
+  }),
+}));
+const withImg = groups.flatMap((g) => g.items).filter((x) => x.img);
+const firstIdx = withImg[0]?.i ?? -1;
+const capOf = (c: Concert) => [L(c.title), L(c.venue) || c.city].filter(Boolean).join(', ');
+const firstCap = withImg[0] ? capOf(withImg[0].c) : '';
+---
+<section class="prog" id="concerts" data-tone="light" aria-labelledby="concerts-title">
+  <div class="wrap prog__grid">
+    <div class="prog__head">
+      <h2 class="display-m" id="concerts-title" data-split set:html={headlineHtml(d.title, locale)} />
+      <p class="prog__intro" data-reveal>{L(d.intro)}</p>
+    </div>
+    <div class="prog__list">
+      <div data-past-list id="past-list">
+        {groups.map((g) => (
+          <div class:list={['yg', { 'is-extra': g.items.every((x) => x.extra) }]}>
+            <div class="string" data-string aria-hidden="true"></div>
+            <p class="yg__year">{g.year}</p>
+            <ol class="yg__events">
+              {g.items.map(({ c, i, extra, when, meta, img }) => (
+                <li class:list={['ev', { 'is-extra': extra, 'is-active': img && i === firstIdx }]} data-idx={img ? i : undefined}>
+                  <div>
+                    <p class="ev__date">{when.iso ? <time datetime={when.iso}>{when.text}</time> : when.text}</p>
+                    <h3 class="ev__title">{L(c.title)}</h3>
+                    {meta && <p class="ev__meta">{meta}</p>}
+                  </div>
+                  {img && <Image class="ev__thumb" src={img} width={168} alt={L(c.image!.alt)} loading="lazy" decoding="async" format="webp" />}
+                </li>
+              ))}
+            </ol>
+          </div>
+        ))}
+      </div>
+      {past.length > PHONE_FIRST && (
+        <button type="button" class="tlink tlink--btn prog__more" aria-expanded="false" aria-controls="past-list" data-past-more><span>{L(ui.concerts.all)}</span><span class="string" data-string aria-hidden="true"></span></button>
+      )}
+    </div>
+    <div class="prog__aside" aria-hidden="true">
+      <div class="prog__preview" data-preview>
+        {withImg.map(({ c, i, img }) => (
+          <Image src={img!} widths={[...new Set([600, 900, 1200].map((w) => Math.min(w, img!.width)))]} sizes="(max-width: 900px) 100vw, 33vw" alt="" data-idx={i} data-cap={capOf(c)} class:list={[{ 'is-on': i === firstIdx }]} loading="lazy" decoding="async" format="webp" />
+        ))}
+        <p class="prog__cap" data-preview-cap>{firstCap}</p>
+      </div>
+    </div>
+  </div>
+</section>

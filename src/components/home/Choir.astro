@@ -1,0 +1,55 @@
+---
+/**
+ * 6 THE CHOIR (parchment): the voice count, the panorama, the body and the singers' quotes.
+ * Desktop shows the first two quotes beside the photos; phones get every quote as a swipe row.
+ * "Meet the singers" stays hidden until a members page exists (it needs the singers' consent).
+ */
+import { t, type Locale } from '../../lib/i18n';
+import type { Ui, Quote as Q } from '../../lib/schemas';
+import { getHome } from '../../lib/content';
+import Frame from '../Frame.astro';
+import Quote from './Quote.astro';
+
+interface Props { locale: Locale; ui: Ui; quotes: Q[] }
+const { locale, ui, quotes } = Astro.props;
+const L = (f: Parameters<typeof t>[0]) => t(f, locale);
+const d = await getHome('choir');
+const [q1, q2] = quotes;
+const cap = (p: { caption?: { en: string; nl: string } }) => L(p.caption);
+---
+<section class="choir" id="choir" data-tone="light" aria-labelledby="choir-title">
+  <div class="wrap choir__head">
+    <div class="string choir__string" data-string aria-hidden="true"></div>
+    <p class="choir__count" aria-hidden="true">{d.voices}</p>
+    <h2 class="choir__title" id="choir-title"><span class="sr">{d.voices} </span><span class="choir__voices">{L(d.voicesLine)}</span><span class="sr">. </span><span class="choir__name">{L(d.title)}</span></h2>
+  </div>
+  <figure class="wrap choir__pano" data-open="curtain">
+    <Frame photo={d.panorama} locale={locale} widths={[1000, 1600, 2000]} sizes="(max-width: 900px) 100vw, 96vw" />
+    {cap(d.panorama) && <figcaption class="caption">{cap(d.panorama)}</figcaption>}
+  </figure>
+  <div class="wrap choir__grid">
+    <div class="choir__lede">
+      <p class="choir__body" data-reveal>{L(d.body)}</p>
+    </div>
+    {quotes.length > 0 && (
+      <Fragment>
+        <div class="choir__quotes-m" data-swipe="quotes" tabindex="0" role="region" aria-label={L(ui.screenReader.quotes)}>
+          {quotes.map((q) => <Quote quote={q} locale={locale} />)}
+        </div>
+        <p class="swipe__count swipe__count--m" data-swipe-count="quotes" aria-hidden="true"></p>
+      </Fragment>
+    )}
+    {q1 && <Quote quote={q1} locale={locale} class="choir__q1" reveal />}
+    <figure class="choir__group" data-open>
+      <Frame photo={d.groupPhoto} locale={locale} widths={[700, 1000, 1400]} sizes="(max-width: 900px) 100vw, 56vw" />
+      {cap(d.groupPhoto) && <figcaption class="caption">{cap(d.groupPhoto)}</figcaption>}
+    </figure>
+    <div class="choir__side">
+      {q2 && <Quote quote={q2} locale={locale} class="quote--s choir__q2" reveal />}
+      <figure class="choir__dress" data-open>
+        <Frame photo={d.dressPhoto} locale={locale} widths={[700, 1000, 1400]} sizes="(max-width: 900px) 100vw, 34vw" />
+        {cap(d.dressPhoto) && <figcaption class="caption">{cap(d.dressPhoto)}</figcaption>}
+      </figure>
+    </div>
+  </div>
+</section>

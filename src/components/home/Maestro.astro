@@ -1,0 +1,101 @@
+---
+/**
+ * 5 THE MAESTRO: portrait and bio (the rest behind "Read his full story" on phones), career timeline,
+ * the stars he shared the stage with, "Hear him play" (ney loop + taqasim list) and "At work".
+ */
+import { t, type Locale } from '../../lib/i18n';
+import type { Ui } from '../../lib/schemas';
+import type { VideoItem } from '../../lib/content';
+import { getHome } from '../../lib/content';
+import { headlineHtml } from '../../lib/text';
+import Frame from '../Frame.astro';
+
+interface Props { locale: Locale; ui: Ui; taqasim: VideoItem[] }
+const { locale, ui, taqasim } = Astro.props;
+const L = (f: Parameters<typeof t>[0]) => t(f, locale);
+const d = await getHome('maestro');
+const portraitCap = L(d.portrait.caption);
+const playCap = L(d.play.photo.caption);
+const stars = d.stars.filter((s) => s.trim());
+const firstStars = stars.slice(0, -1);
+const lastStar = stars[stars.length - 1];
+---
+<section class="maestro" id="maestro" aria-labelledby="maestro-title">
+  <div class="wrap maestro__grid">
+    <figure class="maestro__media" data-open="curtain">
+      <Frame photo={d.portrait} locale={locale} widths={[600, 940, 1400]} sizes="(max-width: 900px) 100vw, 44vw" />
+      {portraitCap && <figcaption class="caption">{portraitCap}</figcaption>}
+    </figure>
+    <div class="maestro__text">
+      <p class="label">{L(d.label)}</p>
+      <h2 class="display-m maestro__name" id="maestro-title" data-split set:html={headlineHtml(d.title, locale)} />
+      <p class="lead" data-reveal>{L(d.intro)}</p>
+      {(d.more.length > 0 || d.timeline.length > 0) && (
+        <Fragment>
+          <button type="button" class="tlink tlink--btn more__btn" aria-expanded="false" aria-controls="maestro-more" data-more><span>{L(ui.maestro.more)}</span><span class="string" data-string aria-hidden="true"></span></button>
+          <div class="more" id="maestro-more" data-more-panel>
+            <div class="more__inner">
+              {d.more.map((m) => <p data-reveal>{L(m)}</p>)}
+              {d.timeline.length > 0 && (
+                <Fragment>
+                  <h3 class="label tl__title">{L(d.careerTitle)}</h3>
+                  <ol class="tl" data-reveal>
+                    {d.timeline.map((r) => (
+                      <li>
+                        <span class="tl__y"><span>{r.from}</span>{r.to != null && r.to !== r.from && <Fragment><span class="tl__to"><span class="sr">{L(ui.screenReader.rangeTo)}</span></span><span>{r.to}</span></Fragment>}</span><span>{L(r.label)}</span><div class="string" data-string aria-hidden="true"></div>
+                      </li>
+                    ))}
+                  </ol>
+                </Fragment>
+              )}
+            </div>
+          </div>
+        </Fragment>
+      )}
+    </div>
+  </div>
+
+  {stars.length > 0 && (
+    <div class="wrap stars">
+      <h3 class="stars__title" data-reveal>{L(d.starsTitle)}</h3>
+      <p class="stars__line" data-reveal>
+        {firstStars.map((s, i) => <Fragment>{i > 0 && ', '}<span class="stars__name">{s}</span></Fragment>)}{firstStars.length > 0 && <Fragment> <span class="stars__and">{L(ui.maestro.and)}</span> </Fragment>}<span class="stars__name">{lastStar}</span>.
+      </p>
+    </div>
+  )}
+
+  <div class="wrap play" id="hear-maestro">
+    <div class="play__head">
+      <h3 class="play__title" data-split set:html={headlineHtml(d.play.title, locale)} />
+      <p class="play__lead" data-reveal>{L(d.play.lead)}</p>
+      <figure class="play__media" data-open>
+        <Frame photo={d.play.photo} locale={locale} widths={[640, 1000, 1400]} sizes="(max-width: 900px) 100vw, 50vw" data-loop="ney" />
+        {playCap && <figcaption class="caption">{playCap}</figcaption>}
+      </figure>
+    </div>
+    <ol class="play__list" data-taqasim>
+      {taqasim.map((v) => (
+        <li class="maq">
+          <button type="button" class="maq__btn" data-play={v.id}>
+            <span class="maq__name">{v.maqam || L(v.title)}</span>{v.arabic && <span class="maq__ar" lang="ar" dir="rtl" aria-hidden="true">{v.arabic}</span>}
+            <span class="maq__desc">{L(v.title)}</span>
+            <span class="maq__act">{L(ui.maestro.listen)}</span>
+          </button><div class="string" data-string aria-hidden="true"></div>
+        </li>
+      ))}
+    </ol>
+  </div>
+
+  {d.work.items.length > 0 && (
+    <div class="wrap work">
+      <h3 class="work__title" data-split set:html={headlineHtml(d.work.title, locale)} />
+      <ul class="work__list" data-swipe="work">
+        {d.work.items.map((w) => (
+          <li class="work__item"><figure data-open><Frame photo={w.photo} locale={locale} widths={[480, 700, 1000]} sizes="(max-width: 900px) 46vw, 23vw" />
+            <figcaption><span class="work__when">{L(w.when)}</span><span class="work__cap">{L(w.photo.caption)}</span></figcaption></figure></li>
+        ))}
+      </ul>
+      <p class="swipe__count" data-swipe-count="work" aria-hidden="true"></p>
+    </div>
+  )}
+</section>

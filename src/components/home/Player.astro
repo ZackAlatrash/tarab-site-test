@@ -1,0 +1,16 @@
+---
+/** One YouTube player for every video (filled by app.ts on a press; emptied on close). */
+import { t, type Locale } from '../../lib/i18n';
+import type { Ui } from '../../lib/schemas';
+
+interface Props { locale: Locale; ui: Ui }
+const { locale, ui } = Astro.props;
+---
+<dialog class="player" aria-labelledby="player-title" data-player>
+  <div class="player__bar">
+    <p class="player__title" id="player-title" data-player-title></p>
+    <button type="button" class="tlink tlink--btn player__close" data-player-close><span>{t(ui.player.close, locale)}</span><span class="string" data-string aria-hidden="true"></span></button>
+  </div>
+  <div class="player__frame" data-player-frame></div>
+  <div class="string player__string" data-string aria-hidden="true"></div>
+</dialog>

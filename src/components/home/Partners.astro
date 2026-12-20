@@ -1,0 +1,31 @@
+---
+/** 12 PARTNERS (oxblood): large names on strings beside a stage photo. "{Partners}" in the lead = how many, in words. */
+import { t, type Locale } from '../../lib/i18n';
+import type { Partner } from '../../lib/schemas';
+import { getHome } from '../../lib/content';
+import { fill, numberWord } from '../../lib/text';
+import Frame from '../Frame.astro';
+
+interface Props { locale: Locale; partners: Partner[] }
+const { locale, partners } = Astro.props;
+const L = (f: Parameters<typeof t>[0]) => t(f, locale);
+const d = await getHome('partners');
+const cap = L(d.photo.caption);
+---
+<section class="partners" id="partners" aria-labelledby="partners-title">
+  <div class="wrap partners__grid">
+    <div class="partners__main">
+      <h2 class="label" id="partners-title">{L(d.title)}</h2>
+      <p class="partners__lead" data-reveal>{fill(L(d.lead), { partners: numberWord(partners.length, locale) })}</p>
+      <ul class="partners__list">
+        {partners.map((p) => (
+          <li><div class="string" data-string aria-hidden="true"></div><span class="partners__name">{p.name}</span><span class="partners__role">{L(p.role)}</span></li>
+        ))}
+      </ul>
+    </div>
+    <figure class="partners__media" data-open>
+      <Frame photo={d.photo} locale={locale} widths={[600, 900, 1200]} sizes="(max-width: 900px) 100vw, 34vw" />
+      {cap && <figcaption class="caption">{cap}</figcaption>}
+    </figure>
+  </div>
+</section>

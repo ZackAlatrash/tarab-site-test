@@ -1,0 +1,29 @@
+---
+import { t, type Locale } from '../../lib/i18n';
+import type { Ui } from '../../lib/schemas';
+import type { NavItem } from '../../lib/nav';
+import Lang from './Lang.astro';
+
+interface Props { locale: Locale; ui: Ui; items: NavItem[] }
+const { locale, ui, items } = Astro.props;
+---
+<div class="menu" id="menu" hidden>
+  <div class="menu__panel">
+    <div class="menu__bar">
+      <img class="brand__disc" src="/logo-320.webp" alt="" width="44" height="44" />
+      <Lang locale={locale} ui={ui} class="lang--menu" />
+      <button type="button" class="menu-close"><span>{t(ui.nav.close, locale)}</span></button>
+    </div>
+    <nav aria-label={t(ui.screenReader.navLabel, locale)}>
+      <ol class="menu__list">
+        {items.map((i) =>
+          i.id === 'next' ? (
+            <li data-next-only><a class="menu__next" href="#next">{i.label}</a></li>
+          ) : (
+            <li><a href={`#${i.id}`}>{i.label}</a></li>
+          ),
+        )}
+      </ol>
+    </nav>
+  </div>
+</div>

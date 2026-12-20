@@ -1,0 +1,69 @@
+---
+/**
+ * 1 HERO: a full-bleed concert photo (eager, high priority) with the gold string field over it.
+ * The silent concert loop is wired only when the editor's "Play the concert video over this photo" is on.
+ */
+import { Picture } from 'astro:assets';
+import { t, type Locale } from '../../lib/i18n';
+import type { Ui } from '../../lib/schemas';
+import type { Concert } from '../../lib/concerts';
+import { getHome } from '../../lib/content';
+import { resolveUpload, focusToPosition } from '../../lib/images';
+import { headlineHtml, fill, numberWord } from '../../lib/text';
+import { dateParts } from '../../lib/dates';
+
+interface Props { locale: Locale; ui: Ui; upcoming: Concert[]; voices: number; showPast: boolean }
+const { locale, ui, upcoming, voices, showPast } = Astro.props;
+const L = (f: Parameters<typeof t>[0]) => t(f, locale);
+const hero = await getHome('hero');
+const img = resolveUpload(hero.photo.src);
+const widths = [...new Set([960, 1600].map((w) => Math.min(w, img.width)))];
+const pos = hero.photo.focus?.trim() ? focusToPosition(hero.photo.focus) : null;
+const first = upcoming[0];
+const p = first?.date ? dateParts(first.date, locale) : null;
+const ticket = first?.ticketUrl?.trim();
+const rel = ticket && /^https?:/.test(ticket) ? 'noopener' : undefined;
+const caption = L(hero.photo.caption);
+---
+<section class="hero" id="top" data-hero aria-labelledby="hero-title">
+  <div class="hero__media" data-hero-media data-loop={hero.loop ? 'hero' : undefined}>
+    <Picture
+      src={img}
+      formats={['avif', 'webp']}
+      widths={widths}
+      sizes="100vw"
+      alt={L(hero.photo.alt)}
+      loading="eager"
+      fetchpriority="high"
+      decoding="async"
+      style={pos ? `--pos: ${pos}` : undefined}
+    />
+  </div>
+  <div class="hero__shade" aria-hidden="true"></div>
+  <div class="hero__curtain" aria-hidden="true"><span></span><span></span></div>
+  <canvas class="strings" data-strings="hero" aria-hidden="true"></canvas>
+  {caption && <p class="hero__caption">{caption}</p>}
+  <div class="hero__copy">
+    <p class="hero__kicker">{L(hero.kicker)}</p>
+    <h1 class="hero__title" id="hero-title" data-hero-title><span class="probe" aria-hidden="true"></span><span set:html={headlineHtml(hero.title, locale)} /></h1>
+    <div class="hero__foot">
+      <p class="hero__sub-m">{L(hero.subPhone)}</p>
+      <p class="hero__sub">{fill(L(hero.sub), { voices: numberWord(voices, locale) })}</p>
+      <div class="hero__act">
+        {first && (
+          <a class="hero__next" href="#next" data-next-only>
+            <span class="hero__next-label">{L(ui.hero.next)}</span>
+            <span class="hero__next-date"><span data-next-date>{p?.full}</span><span class="string" data-string aria-hidden="true"></span></span>
+          </a>
+        )}
+        {first && ticket && (
+          <a class="stub" href={ticket} rel={rel} data-next-only data-hero-stub>{fill(L(ui.next.tickets), { date: p?.dm ?? '' })}</a>
+        )}
+        {showPast && (
+          <a class="tlink" href="#concerts" data-no-next><span>{L(ui.hero.past)}</span><span class="string" data-string aria-hidden="true"></span></a>
+        )}
+      </div>
+    </div>
+  </div>
+  <p class="hero__hint" aria-hidden="true"><span class="hero__hint-line"></span><span data-hint>{L(ui.hero.hintPointer)}</span></p>
+</section>

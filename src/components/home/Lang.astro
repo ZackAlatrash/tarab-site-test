@@ -1,0 +1,27 @@
+---
+/** The EN / NL switch: two links between the twin pages (app.ts carries the current #section along). */
+import { t, type Locale } from '../../lib/i18n';
+import type { Ui } from '../../lib/schemas';
+
+interface Props { locale: Locale; ui: Ui; class?: string }
+const { locale, ui, class: extra } = Astro.props;
+const langs = [
+  { code: 'en', href: '/', name: 'English' },
+  { code: 'nl', href: '/nl/', name: 'Nederlands' },
+] as const;
+---
+<div class:list={['lang', extra]} role="group" aria-label={t(ui.screenReader.language, locale)}>
+  {langs.map((l) => (
+    <a class="lang__btn" href={l.href} hreflang={l.code} lang={l.code} aria-current={l.code === locale ? 'page' : undefined} data-lang={l.code}>
+      <span class="sr">{l.name}</span><span aria-hidden="true">{l.code.toUpperCase()}</span>
+    </a>
+  ))}
+</div>
+
+<style is:global>
+  /* D drew the switch with buttons (aria-pressed); here it is two links, styled the same */
+  a.lang__btn { display: inline-flex; align-items: center; justify-content: center; text-decoration: none; }
+  .lang__btn[aria-current='page'] { color: var(--ink); }
+  .lang__btn[aria-current='page']::after { scale: 1 1; transition: scale 0.5s var(--ease-out), height 0.3s; }
+  @media (hover: hover) { .lang__btn[aria-current='page']:hover::after { height: 2px; } }
+</style>

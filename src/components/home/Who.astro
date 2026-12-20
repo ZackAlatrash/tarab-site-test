@@ -1,0 +1,35 @@
+---
+/** 4 WHO WE ARE (house lights up: parchment). The singers' loop plays over the photo when switched on. */
+import { t, type Locale } from '../../lib/i18n';
+import { getHome } from '../../lib/content';
+import { headlineHtml } from '../../lib/text';
+import Frame from '../Frame.astro';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const L = (f: Parameters<typeof t>[0]) => t(f, locale);
+const d = await getHome('who');
+const cap = L(d.photo.caption);
+---
+<section class="who" data-tone="light" aria-labelledby="who-title">
+  <div class="wrap who__grid">
+    <h2 class="label who__label" id="who-title">{L(d.title)}</h2>
+    <p class="statement who__statement" data-split set:html={headlineHtml(d.statement, locale)} />
+    <figure class="who__media" data-open>
+      <Frame photo={d.photo} locale={locale} widths={[480, 800, 1200]} sizes="(max-width: 900px) 100vw, 26vw" data-loop={d.loop ? 'who' : undefined} />
+      {cap && <figcaption class="caption">{cap}</figcaption>}
+    </figure>
+    <div class="who__text" data-reveal>
+      <p>{L(d.body)}</p>
+      <p>{L(d.focus)}</p>
+    </div>
+    {d.repertoire.length > 0 && (
+      <div class="who__rep" data-reveal>
+        <h3 class="label">{L(d.repertoireTitle)}</h3>
+        <ul class="rep">
+          {d.repertoire.map((r) => <li><span>{L(r)}</span><div class="string" data-string aria-hidden="true"></div></li>)}
+        </ul>
+      </div>
+    )}
+  </div>
+</section>

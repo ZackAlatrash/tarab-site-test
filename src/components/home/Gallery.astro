@@ -1,0 +1,35 @@
+---
+/** 11 FROM THE STAGE: D's bento of the first seven gallery photos (fixed slots .b-a … .b-g). */
+import { t, localePath, type Locale } from '../../lib/i18n';
+import type { Ui, Photo } from '../../lib/schemas';
+import { getHome } from '../../lib/content';
+import { headlineHtml } from '../../lib/text';
+import Frame from '../Frame.astro';
+
+interface Props { locale: Locale; ui: Ui; photos: Photo[] }
+const { locale, ui, photos } = Astro.props;
+const d = await getHome('gallery');
+const SLOTS = [
+  { cls: 'b-a', sizes: '(max-width: 900px) 100vw, 48vw' },
+  { cls: 'b-b', sizes: '(max-width: 900px) 50vw, 24vw' },
+  { cls: 'b-c', sizes: '(max-width: 900px) 50vw, 24vw' },
+  { cls: 'b-d', sizes: '(max-width: 900px) 100vw, 24vw' },
+  { cls: 'b-e', sizes: '(max-width: 900px) 50vw, 24vw' },
+  { cls: 'b-f', sizes: '(max-width: 900px) 100vw, 48vw' },
+  { cls: 'b-g', sizes: '(max-width: 900px) 50vw, 24vw' },
+];
+const shown = photos.slice(0, SLOTS.length);
+---
+<section class="gallery" id="gallery" aria-labelledby="gallery-title">
+  <div class="wrap">
+    <div class="gallery__head">
+      <h2 class="display-m" id="gallery-title" data-split set:html={headlineHtml(d.title, locale)} />
+      <a class="tlink" href={localePath(locale, '/gallery/')}><span>{t(ui.gallery.link, locale)}</span><span class="string" data-string aria-hidden="true"></span></a>
+    </div>
+    <div class="bento">
+      {shown.map((p, i) => (
+        <figure class={SLOTS[i].cls} data-open><Frame photo={p} locale={locale} widths={[480, 800, 1200, 1600]} sizes={SLOTS[i].sizes} /></figure>
+      ))}
+    </div>
+  </div>
+</section>

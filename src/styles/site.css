@@ -3,13 +3,15 @@
    (gold strings, Boska + General Sans, night / parchment / oxblood rhythm, one clock).
    Tokens first, then sections in page order. */
 
-@font-face { font-family: 'Boska'; src: url('../fonts/boska-400-normal.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
-@font-face { font-family: 'Boska'; src: url('../fonts/boska-400-italic.woff2') format('woff2'); font-weight: 400; font-style: italic; font-display: swap; }
-@font-face { font-family: 'Boska'; src: url('../fonts/boska-500-normal.woff2') format('woff2'); font-weight: 500; font-style: normal; font-display: swap; }
-@font-face { font-family: 'Boska'; src: url('../fonts/boska-500-italic.woff2') format('woff2'); font-weight: 500; font-style: italic; font-display: swap; }
-@font-face { font-family: 'General Sans'; src: url('../fonts/general-sans-400-normal.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
-@font-face { font-family: 'General Sans'; src: url('../fonts/general-sans-500-normal.woff2') format('woff2'); font-weight: 500; font-style: normal; font-display: swap; }
-@font-face { font-family: 'General Sans'; src: url('../fonts/general-sans-600-normal.woff2') format('woff2'); font-weight: 600; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Boska'; src: url('/fonts/boska-400-normal.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Boska'; src: url('/fonts/boska-400-italic.woff2') format('woff2'); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: 'Boska'; src: url('/fonts/boska-500-normal.woff2') format('woff2'); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Boska'; src: url('/fonts/boska-500-italic.woff2') format('woff2'); font-weight: 500; font-style: italic; font-display: swap; }
+@font-face { font-family: 'General Sans'; src: url('/fonts/general-sans-400-normal.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'General Sans'; src: url('/fonts/general-sans-500-normal.woff2') format('woff2'); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: 'General Sans'; src: url('/fonts/general-sans-600-normal.woff2') format('woff2'); font-weight: 600; font-style: normal; font-display: swap; }
+/* Amiri (OFL), subset at build to the Arabic letters the content uses (scripts/subset-arabic.mjs) */
+@font-face { font-family: 'Amiri'; src: url('/fonts/amiri-arabic-subset.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
 
 :root {
   /* palette (named by role) */
@@ -231,7 +233,7 @@ html.top-away .top { translate: 0 -100%; }
 }
 .hero__media { position: absolute; inset: 0; }
 .hero__media picture, .hero__media img { display: block; width: 100%; height: 100%; }
-.hero__media img { object-fit: cover; object-position: 50% 30%; }
+.hero__media img { object-fit: cover; object-position: var(--pos, 50% 30%); }
 .hero__shade {
   position: absolute; inset: 0; pointer-events: none;
   background:
@@ -279,7 +281,7 @@ html.top-away .top { translate: 0 -100%; }
 @media (max-width: 700px) {
   .hero { min-height: 620px; height: 100svh; }
   .hero__media { inset: 0 0 auto 0; height: 74%; -webkit-mask-image: linear-gradient(to bottom, #000 62%, transparent 100%); mask-image: linear-gradient(to bottom, #000 62%, transparent 100%); }
-  .hero__media img, .hero__media .loop { object-position: 30% 50%; }
+  .hero__media img, .hero__media .loop { object-position: var(--pos, 30% 50%); }
   .hero__shade {
     background:
       linear-gradient(to bottom, rgba(12, 10, 8, 0.8) 0, rgba(12, 10, 8, 0.45) 9%, rgba(12, 10, 8, 0) 19%),
@@ -369,7 +371,7 @@ html.top-away .top { translate: 0 -100%; }
 .maestro__grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); row-gap: 40px; align-items: start; }
 .maestro__media { grid-column: 1 / span 6; position: sticky; top: calc(var(--top-h) + 24px); }
 .maestro__media .frame { aspect-ratio: 940 / 1128; }
-.maestro__media img { object-position: 40% 0; }
+.maestro__media img { object-position: var(--pos, 40% 0); }
 .maestro__text { grid-column: 8 / -1; padding-top: clamp(0px, 3vw, 48px); }
 .maestro__text .label { margin-bottom: 1rem; }
 .maestro__name { font-size: clamp(3rem, 1.4rem + 4.6vw, 6.4rem); margin-bottom: 2.2rem; line-height: 0.96; }
@@ -455,7 +457,7 @@ html.top-away .top { translate: 0 -100%; }
 .choir__name { font-family: var(--f-display); font-weight: var(--w-display); font-size: var(--t-xl); line-height: 0.98; letter-spacing: -0.03em; }
 .choir__pano { margin-top: clamp(36px, 4vw, 64px); }
 .choir__pano .frame { aspect-ratio: 21 / 9; }
-.choir__pano img { object-position: 50% 42%; }
+.choir__pano img { object-position: var(--pos, 50% 42%); }
 .choir__grid { margin-top: clamp(48px, 6vw, 100px); display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); row-gap: clamp(48px, 6vw, 96px); align-items: start; }
 .choir__lede { grid-column: 1 / span 5; }
 .choir__lede .tlink { margin-top: 1.6rem; }
@@ -482,7 +484,7 @@ html.top-away .top { translate: 0 -100%; }
 .reh { padding-block: var(--sec); }
 .reh__grid { display: grid; grid-template-columns: 7fr 5fr; column-gap: clamp(32px, 5vw, 96px); align-items: center; }
 .reh__media .frame { aspect-ratio: 4 / 3; }
-.reh__media img { object-position: 38% 50%; }
+.reh__media img { object-position: var(--pos, 38% 50%); }
 .reh__text { padding-right: var(--gutter); max-width: 600px; }
 .reh__text .lead { margin-top: 1.6rem; max-width: 26ch; }
 .reh__text > p:not(.lead) { margin-top: 1.1rem; color: var(--muted); max-width: 44ch; }
@@ -630,7 +632,7 @@ html.motion .player[open]::backdrop { animation: fade-in 0.5s ease both; }
 /* ambient loops (slots; only when the clip exists) */
 .loop { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 1.4s var(--ease-soft); pointer-events: none; }
 .loop.is-live { opacity: 1; }
-.hero__media .loop { object-position: 50% 30%; }
+.hero__media .loop { object-position: var(--pos, 50% 30%); }
 
 /* ============ 11 GALLERY (bento) ============ */
 .gallery { padding-block: calc(var(--sec) * 0.6) var(--sec); }
@@ -658,7 +660,7 @@ html.motion .player[open]::backdrop { animation: fade-in 0.5s ease both; }
 .partners__role { font-size: var(--t-s); color: var(--muted); max-width: 40ch; }
 .partners__media { grid-column: 9 / -1; display: flex; flex-direction: column; }
 .partners__media .frame { flex: 1; min-height: 420px; }
-.partners__media img { object-position: 50% 82%; }
+.partners__media img { object-position: var(--pos, 50% 82%); }
 @media (max-width: 900px) {
   .partners__main, .partners__media { grid-column: 1 / -1; }
   .partners__media { margin-top: 48px; }
@@ -741,7 +743,7 @@ html.motion .hero.is-in .hero__curtain { display: none; }
   /* hero: the stage above, the words below on night */
   .hero { min-height: 540px; height: 100svh; max-height: 980px; }
   .hero__media { inset: 0 0 auto 0; height: 60%; -webkit-mask-image: linear-gradient(to bottom, #000 72%, transparent 100%); mask-image: linear-gradient(to bottom, #000 72%, transparent 100%); }
-  .hero__media img, .hero__media .loop { object-position: 30% 40%; }
+  .hero__media img, .hero__media .loop { object-position: var(--pos, 30% 40%); }
   .hero__shade { background: linear-gradient(to bottom, rgba(12, 10, 8, 0.78) 0, rgba(12, 10, 8, 0.4) 9%, rgba(12, 10, 8, 0) 18%); }
   .hero__copy { bottom: clamp(18px, 3.4svh, 32px); }
   .hero__kicker { margin-bottom: 10px; text-shadow: none; }
@@ -772,7 +774,7 @@ html.motion .hero.is-in .hero__curtain { display: none; }
 
   /* maestro: the first paragraph, then his full story on request */
   .maestro__media .frame { aspect-ratio: 1 / 1; }
-  .maestro__media img { object-position: 40% 8%; }
+  .maestro__media img { object-position: var(--pos, 40% 8%); }
   .maestro__name { margin-bottom: 1.2rem; }
   .more__btn { display: inline-flex; margin-top: 0.6rem; }
   .more { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.6s var(--ease-out); }
@@ -851,7 +853,7 @@ html.motion .hero.is-in .hero__curtain { display: none; }
 /* revision 2, second pass: a shorter phone page without losing content */
 @media (max-width: 767px) {
   :root { --sec: 56px; }
-  .hero__media img, .hero__media .loop { object-position: 28% 26%; }
+  .hero__media img, .hero__media .loop { object-position: var(--pos, 28% 26%); }
   .maestro__text > .lead, .who__text p:first-child, .choir__body, .prog__intro { font-family: var(--f-text); font-size: 1.0625rem; line-height: 1.55; letter-spacing: 0; }
   .rep li { padding: 0.4em 0 0.5em; font-size: 1.2rem; }
   .work__item { flex-basis: 62vw; }
@@ -868,7 +870,7 @@ html.motion .hero.is-in .hero__curtain { display: none; }
   .play__media .caption, .maq__desc { display: none; }
   .play__media { margin-top: 18px; }
   .work__item .frame { aspect-ratio: 1 / 1; }
-  .work__item img { object-position: 50% 15%; }
+  .work__item img { object-position: var(--pos, 50% 15%); }
   .who__media .frame { aspect-ratio: 1 / 1; }
   .stage__ctrl, .orch__ctrl { display: none; }
   .bento { grid-template-rows: 180px 112px 112px 110px; grid-template-areas: "a a" "b c" "e c" "f f"; }

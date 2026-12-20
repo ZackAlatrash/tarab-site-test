@@ -1,0 +1,66 @@
+---
+/**
+ * 10 HEAR THE CHOIR: two films, then the "On stage" rail of performances. Covers are local images;
+ * YouTube (privacy-enhanced, youtube-nocookie) loads only when a visitor presses play.
+ */
+import { Picture } from 'astro:assets';
+import { t, type Locale } from '../../lib/i18n';
+import type { Ui, Settings } from '../../lib/schemas';
+import type { VideoItem } from '../../lib/content';
+import { getHome } from '../../lib/content';
+import { headlineHtml } from '../../lib/text';
+import { posterFor, perfTitle, perfMeta } from '../../lib/videos';
+
+interface Props { locale: Locale; ui: Ui; settings: Settings; films: VideoItem[]; performances: VideoItem[] }
+const { locale, ui, settings, films, performances } = Astro.props;
+const L = (f: Parameters<typeof t>[0]) => t(f, locale);
+const d = await getHome('media');
+const cap = (ws: number[], w: number) => [...new Set(ws.map((x) => Math.min(x, w)))];
+---
+<section class="media" id="media" aria-labelledby="media-title">
+  <div class="wrap media__head">
+    <h2 class="display-m" id="media-title" data-split set:html={headlineHtml(d.title, locale)} />
+    <p class="media__body" data-reveal>{L(d.body)}</p>
+  </div>
+  <div class="wrap films" data-films>
+    {films.map((v, i) => {
+      const img = posterFor(v);
+      return (
+        <figure class:list={['film', i ? 'film--b' : 'film--a']}>
+          <button type="button" class="film__btn" data-play={v.id}>
+            <span class="frame"><Picture src={img} formats={['avif', 'webp']} widths={cap([480, 960, 1280], img.width)} sizes={i ? '(max-width: 900px) 42vw, 40vw' : '(max-width: 900px) 100vw, 58vw'} alt="" loading="lazy" decoding="async" /></span>
+            <span class="film__play">{L(ui.media.playFilm)}<span class="string" data-string aria-hidden="true"></span></span>
+          </button>
+          <figcaption class="film__cap"><span class="film__by">{L(v.by)}</span><span class="film__title">{L(v.title)}</span></figcaption>
+        </figure>
+      );
+    })}
+  </div>
+  <div class="wrap stage__head">
+    <div>
+      <h3 class="stage__title">{L(d.stageTitle)}</h3>
+      <p class="stage__lead">{L(d.stageLead)}</p>
+    </div>
+    <div class="orch__ctrl stage__ctrl">
+      <button type="button" class="tlink tlink--btn" data-rail-go="-1"><span>{L(ui.media.prev)}</span><span class="string" data-string aria-hidden="true"></span></button>
+      <button type="button" class="tlink tlink--btn" data-rail-go="1"><span>{L(ui.media.next)}</span><span class="string" data-string aria-hidden="true"></span></button>
+    </div>
+  </div>
+  <div class="strip rail" data-rail data-swipe="rail" tabindex="0" role="region" aria-label={L(ui.screenReader.performances)}><ul class="strip__list rail__list" data-performances>
+    {performances.map((v) => {
+      const img = posterFor(v);
+      return (
+        <li class="strip__item perf"><button type="button" class="perf__btn" data-play={v.id}>
+          <span class="frame"><Picture src={img} formats={['avif', 'webp']} widths={cap([480, 720, 1080], img.width)} sizes="(max-width: 900px) 78vw, 26vw" alt="" loading="lazy" decoding="async" /></span>
+          <span class="perf__text">{v.arabic && <span class="perf__ar" lang="ar" dir="rtl">{v.arabic}</span>}
+          <span class="perf__title">{perfTitle(v, locale)}</span><span class="perf__meta">{perfMeta(v, locale)}<span class="sr">. {L(ui.maestro.listen)}</span></span></span>
+        </button><div class="string" data-string aria-hidden="true"></div></li>
+      );
+    })}
+  </ul></div>
+  <p class="wrap swipe__count swipe__count--m" data-swipe-count="rail" aria-hidden="true"></p>
+  <div class="wrap media__foot">
+    <a class="tlink" href={settings.youtubeChannel} rel="noopener" target="_blank"><span>{L(ui.media.channel)}</span><span class="ext" aria-hidden="true">↗</span><span class="string" data-string aria-hidden="true"></span></a>
+    <p class="small media__note">{L(ui.media.note)}</p>
+  </div>
+</section>

@@ -1,0 +1,13 @@
+---
+/** One singer's quote, in D's markup (the curly quotes are decoration). */
+import { t, type Locale } from '../../lib/i18n';
+import type { Quote } from '../../lib/schemas';
+
+interface Props { quote: Quote; locale: Locale; class?: string; reveal?: boolean }
+const { quote, locale, class: extra, reveal = false } = Astro.props;
+const role = t(quote.role, locale);
+---
+<figure class:list={['quote', extra]} data-reveal={reveal ? '' : undefined}>
+  <blockquote><p><span class="q" aria-hidden="true">“</span><span>{t(quote.quote, locale)}</span><span aria-hidden="true">”</span></p></blockquote>
+  <figcaption>{[quote.name, role].filter(Boolean).join(', ')}</figcaption>
+</figure>

@@ -3,8 +3,9 @@
  * D's `.frame`: a clipped box whose ::before shows a blurred 20 px copy (--lq) while the photo loads.
  * Emits AVIF + WebP sources at the given widths (fallback in the upload's own format).
  * Extra attributes (data-loop, data-open, aria-*, …) go on the .frame element, as in D.
- * The focal point is exposed as --pos; a zero-specificity rule maps it to object-position so
- * D's per-slot (phone) object-position rules still win.
+ * The editor's focal point is exposed as --pos, and only when one is set: D's per-slot rules in
+ * site.css read `object-position: var(--pos, <D's framing>)`, so D's framing is the default and the
+ * editor's choice wins; slots without a D rule fall back to the centre via the rule below.
  */
 import type { HTMLAttributes } from 'astro/types';
 import { Picture } from 'astro:assets';
@@ -35,11 +36,11 @@ const {
 
 const image = resolveUpload(photo.src);
 const lq = await blurDataUrl(photo.src);
-const pos = focusToPosition(photo.focus);
+const pos = photo.focus?.trim() ? focusToPosition(photo.focus) : null;
 // Never upscale: cap the requested widths at the upload's own width (which then joins the set).
 const finalWidths = [...new Set(widths.map((w) => Math.min(w, image.width)))].sort((a, b) => a - b);
 const more = typeof extraStyle === 'string' && extraStyle.trim() ? `; ${extraStyle}` : '';
-const style = `--lq:url(${lq}); --pos: ${pos}${more}`;
+const style = `--lq:url(${lq})${pos ? `; --pos: ${pos}` : ''}${more}`;
 ---
 
 <div class:list={['frame', className]} style={style} {...rest}>

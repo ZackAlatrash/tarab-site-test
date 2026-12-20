@@ -1,0 +1,50 @@
+---
+/** 13 CONTACT + FOOTER: the coda, strung like the hero (desktop). Facts come from Site settings. */
+import { t, localePath, type Locale } from '../../lib/i18n';
+import type { Ui, Settings } from '../../lib/schemas';
+import { getHome } from '../../lib/content';
+import { headlineHtml, fill } from '../../lib/text';
+
+interface Props { locale: Locale; ui: Ui; settings: Settings }
+const { locale, ui, settings } = Astro.props;
+const L = (f: Parameters<typeof t>[0]) => t(f, locale);
+const d = await getHome('contact');
+const [mailUser, mailHost] = settings.email.split('@');
+const year = new Date().getFullYear();
+const credits = L(settings.credits);
+---
+<footer class="coda" id="contact" data-coda aria-labelledby="contact-title">
+  <canvas class="strings" data-strings="coda" aria-hidden="true"></canvas>
+  <div class="wrap coda__grid">
+    <div class="coda__head">
+      <h2 class="display-m coda__title" id="contact-title" set:html={headlineHtml(d.title, locale)} />
+      <p class="coda__lead">{L(d.lead)}</p>
+    </div>
+    <img class="coda__logo" src="/logo-480.webp" width="480" height="480" loading="lazy" decoding="async" alt={L(ui.screenReader.logo)} />
+    <p class="coda__mail" data-coda-title><span class="probe" aria-hidden="true"></span><a class="mail" href={`mailto:${settings.email}`}>{mailUser}@<wbr />{mailHost}</a></p>
+    <div class="string coda__string-m" data-string aria-hidden="true"></div>
+    <div class="coda__cols">
+      <ul class="coda__list">
+        <li><a class="ulink" href={`tel:${settings.phone.e164}`}>{fill(L(ui.contact.call), { phone: settings.phone.display })}</a></li>
+        <li>{L(d.place)}</li>
+      </ul>
+      {settings.socials.length > 0 && (
+        <div class="coda__list">
+          <h3 class="coda__h">{L(ui.contact.follow)}</h3>
+          <ul>
+            {settings.socials.map((s) => <li><a class="ulink" href={s.url} rel="noopener" target="_blank">{s.label} <span class="ext" aria-hidden="true">↗</span></a></li>)}
+          </ul>
+        </div>
+      )}
+      <div class="coda__list">
+        <h3 class="coda__h">{L(ui.contact.foundation)}</h3>
+        <ul>
+          <li><a class="ulink" href={localePath(locale, '/anbi/')}>{L(ui.contact.anbi)}</a></li>
+          <li><a class="ulink" href={localePath(locale, '/privacy/')}>{L(ui.contact.privacy)}</a></li>
+          <li><a class="ulink" href="#top">{L(ui.contact.top)}</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="coda__small"><span>© {year} {settings.legalName}</span>{credits && <span>{credits}</span>}</p>
+  </div>
+</footer>
