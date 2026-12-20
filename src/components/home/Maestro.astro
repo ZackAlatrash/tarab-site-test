@@ -88,8 +88,9 @@ const lastStar = stars[stars.length - 1];
 
   {d.work.items.length > 0 && (
     <div class="wrap work">
-      <h3 class="work__title" data-split set:html={headlineHtml(d.work.title, locale)} />
-      <ul class="work__list" data-swipe="work">
+      <h3 class="work__title" id="work-title" data-split set:html={headlineHtml(d.work.title, locale)} />
+      {/* focusable so keyboard users can scroll the phone swipe row (axe: scrollable-region-focusable) */}
+      <ul class="work__list" data-swipe="work" tabindex="0" aria-labelledby="work-title">
         {d.work.items.map((w) => (
           <li class="work__item"><figure data-open><Frame photo={w.photo} locale={locale} widths={[480, 700, 1000]} sizes="(max-width: 900px) 46vw, 23vw" />
             <figcaption><span class="work__when">{L(w.when)}</span><span class="work__cap">{L(w.photo.caption)}</span></figcaption></figure></li>
