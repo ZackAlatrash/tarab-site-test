@@ -11,7 +11,8 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { parse } from 'yaml';
 import { z } from 'astro/zod';
-import { schemaForFile, contentFiles } from '../../src/lib/schemas';
+import { schemaForFile, contentFiles, SettingsSchema, PhotoSchema } from '../../src/lib/schemas';
+import { t } from '../../src/lib/i18n';
 
 const root = process.cwd();
 const cms = parse(readFileSync(join(root, '.pages.yml'), 'utf8'));
@@ -133,6 +134,41 @@ describe('a CMS save of the content', () => {
     const concerts = entries.find((e) => e.name === 'concerts')!;
     const fresh = { visible: true, title: { en: 'Spring concert', nl: '' }, date: '', time: '', datePrecision: 'day', venue: { en: '', nl: '' }, image: { src: '', alt: { en: '', nl: '' } } };
     expect(problems(contentFiles['concerts/*.json'], cmsSave(concerts.fields, fresh))).toBe('');
+  });
+});
+
+describe('a concert photo without a description', () => {
+  const concerts = () => entries.find((e) => e.name === 'concerts')!;
+  const parse = (image: unknown) => {
+    const saved = cmsSave(concerts().fields, { visible: true, title: { en: 'Spring concert', nl: 'Lenteconcert' }, datePrecision: 'day', image });
+    return contentFiles['concerts/*.json'].safeParse(saved);
+  };
+  it.each([
+    ['alt emptied', { src: 'uploads/a.jpg', alt: { en: '', nl: '' } }],
+    ['alt missing', { src: 'uploads/a.jpg' }],
+  ])('builds and is described by the concert title (%s)', (_n, image) => {
+    const r = parse(image);
+    expect(r.success).toBe(true);
+    const photo = (r.data as any).image;
+    expect(photo.src).toBe('uploads/a.jpg');
+    expect(t(photo.alt, 'en')).toBe('Spring concert');
+    expect(t(photo.alt, 'nl')).toBe('Spring concert'); // NL description empty: falls back as usual
+  });
+  it('keeps a written description', () => {
+    expect(((parse({ src: 'uploads/a.jpg', alt: { en: 'Choir on stage' } })).data as any).image.alt.en).toBe('Choir on stage');
+  });
+  it('other photo slots stay strict', () => {
+    expect(PhotoSchema.safeParse({ src: 'uploads/a.jpg', alt: {} }).success).toBe(false);
+  });
+});
+
+describe('the email rule', () => {
+  const find = (fs: any[]): any => { for (const f of fs) { if (f.name === 'email' && f.pattern) return f; const r = f.fields && find(f.fields); if (r) return r; } };
+  const pattern = new RegExp(find(entries.flatMap((e) => e.fields)).pattern.regex);
+  const emails = ['info@tarabarts.com', 'a@b.c', 'a@b', 'a b@c.com', 'a@b.co m', '@x.com', 'x@.com', 'a..b@x.com', 'a@x..com', "o'neil+tag@mail.example.org", 'a@-x.com', '.a@x.com'];
+  it.each(emails)('the CMS form and the build agree on %s', (e) => {
+    const build = SettingsSchema.shape.email.safeParse(e).success;
+    expect(pattern.test(e), e).toBe(build);
   });
 });
 

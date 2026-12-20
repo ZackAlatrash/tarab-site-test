@@ -2,10 +2,9 @@
 /** The EN / NL switch: two links between the twin pages (app.ts carries the current #section along). */
 import { t, type Locale } from '../../lib/i18n';
 import { getA11y } from '../../lib/content';
-import type { Ui } from '../../lib/schemas';
 
-interface Props { locale: Locale; ui: Ui; class?: string; /** where each language button goes (default: the two homepages) */ hrefs?: Record<Locale, string> }
-const { locale, ui, class: extra, hrefs = { en: '/', nl: '/nl/' } } = Astro.props;
+interface Props { locale: Locale; class?: string; /** where each language button goes (default: the two homepages) */ hrefs?: Record<Locale, string> }
+const { locale, class: extra, hrefs = { en: '/', nl: '/nl/' } } = Astro.props;
 const a11y = await getA11y();
 const langs = [
   { code: 'en', href: hrefs.en, name: 'English' },

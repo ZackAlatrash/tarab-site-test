@@ -13,7 +13,7 @@ const a11y = await getA11y();
   <div class="menu__panel">
     <div class="menu__bar">
       <img class="brand__disc" src="/logo-320.webp" alt="" width="44" height="44" />
-      <Lang locale={locale} ui={ui} class="lang--menu" />
+      <Lang locale={locale} class="lang--menu" />
       <button type="button" class="menu-close"><span>{t(ui.nav.close, locale)}</span></button>
     </div>
     <nav aria-label={t(a11y.navLabel, locale)}>

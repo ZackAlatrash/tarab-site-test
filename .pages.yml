@@ -2070,7 +2070,7 @@ content:
         description: "Shown on the website. Example: info@tarabarts.com"
         required: true
         pattern:
-          regex: ^\S+@\S+\.\S+$
+          regex: '^(?:[A-Za-z0-9_''+\-]+\.)*[A-Za-z0-9_''+\-]*[A-Za-z0-9_+-]@(?:[A-Za-z0-9][A-Za-z0-9\-]*\.)+[A-Za-z]{2,}$'
           message: Fill in a valid email address
       - name: phone
         type: object

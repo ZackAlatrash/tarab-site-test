@@ -48,7 +48,7 @@ const hrefs = path ? { en: localePath('en', path), nl: localePath('nl', path) } 
       <img class="brand__disc" src="/logo-320.webp" alt="" width="44" height="44" />
       <span class="brand__word" aria-hidden="true">TARAB <span>Arts</span></span>
     </a>
-    {!bare && <Lang locale={locale} ui={ui} hrefs={hrefs} />}
+    {!bare && <Lang locale={locale} hrefs={hrefs} />}
   </header>
 
   <main id="main" tabindex="-1" class:list={['cp', wide && 'cp--wide']}>

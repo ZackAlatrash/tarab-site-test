@@ -66,6 +66,6 @@ Your change is on the website in **a few minutes**. Refresh the page to see it.
 
 ## If something doesn't work
 
-- **A change doesn't show after 5 minutes**, or **Save shows an error**: tell the site manager. Write down what you changed and what the message says.
+- **A change doesn't show after 15 minutes**, or **Save shows an error**: tell the site manager. Write down what you changed and what the message says.
 - A mistake can't break the website. If something is wrong, the website keeps showing the last good version until it is fixed.
 - If a red message names a box (for example "Fill in the English text"), fill in that box and press **Save** again.

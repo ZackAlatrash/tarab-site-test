@@ -94,7 +94,18 @@ const linkOrEmpty = z
   .regex(/^(|#.*|https?:\/\/\S+)$/, 'Paste the full ticket link, starting with https://')
   .optional();
 
-export const ConcertSchema = z
+/** An optional concert photo with a file but no English description (a CMS save drops the empty text) is described by the concert's title. */
+const photoAltFromTitle = (v: unknown) => {
+  if (!v || typeof v !== 'object') return v;
+  const c = v as { title?: { en?: unknown }; image?: { src?: unknown; alt?: { en?: unknown } } };
+  const en = c.image?.alt?.en;
+  if (!c.image || !c.image.src || (typeof en === 'string' && en.trim())) return v;
+  const title = c.title?.en;
+  if (typeof title !== 'string' || !title.trim()) return v;
+  return { ...c, image: { ...c.image, alt: { ...(c.image.alt ?? {}), en: title } } };
+};
+
+const ConcertObject = z
   .strictObject({
     date: z.preprocess(emptyToUndefined, z.string().optional()), // 'YYYY-MM-DD'; 'YYYY' allowed for year-only; empty = date not known
     time: z
@@ -122,6 +133,7 @@ export const ConcertSchema = z
     if (c.datePrecision === 'year' && !(YEAR.test(c.date) && (c.date.length === 4 || realDay(c.date))))
       return issue(`The date "${c.date}" is not valid. Pick any day in the right year, e.g. 2024-01-01`);
   });
+export const ConcertSchema = z.preprocess(photoAltFromTitle, ConcertObject);
 export type ConcertData = z.infer<typeof ConcertSchema>;
 
 /* ------------------------------------------------------------------ videos, gallery, partners, quotes */
