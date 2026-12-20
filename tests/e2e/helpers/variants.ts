@@ -12,6 +12,14 @@ import { amsterdamDay } from '../../../src/lib/concerts';
 export const SITE = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../..');
 const VARIANTS = path.join(SITE, '.variants');
 
+/**
+ * Where visual artefacts (parity crops, REPORT.md, few-photos shots) go. By default an untracked folder
+ * (test-results/parity); with UPDATE_PARITY=1 the committed baseline in tests/parity is refreshed.
+ */
+export const ARTEFACTS = process.env.UPDATE_PARITY === '1' ? path.join(SITE, 'tests/parity') : path.join(SITE, 'test-results/parity');
+/** One id per `playwright test` run, shared by its workers (they are children of the runner). */
+export const RUN_ID = String(process.ppid);
+
 export type Variant = { name: string; overrides: Record<string, unknown>; env?: Record<string, string> };
 export type Built = { name: string; code: number; stdout: string; stderr: string; dist: string };
 
@@ -22,7 +30,7 @@ function runBuild(v: Variant): Promise<Built> {
   mkdirSync(VARIANTS, { recursive: true });
   const dist = path.join(VARIANTS, v.name, 'dist');
   const stampFile = path.join(VARIANTS, `${v.name}.stamp.json`);
-  const stamp = JSON.stringify({ run: process.ppid, overrides: v.overrides, env: v.env ?? {} });
+  const stamp = JSON.stringify({ run: RUN_ID, overrides: v.overrides, env: v.env ?? {} });
   if (existsSync(stampFile)) {
     const prev = JSON.parse(readFileSync(stampFile, 'utf8'));
     if (prev.stamp === stamp) return Promise.resolve(prev.result as Built);

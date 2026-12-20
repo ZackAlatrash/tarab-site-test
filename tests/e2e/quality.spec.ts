@@ -4,7 +4,7 @@
  * normal build (no PUBLIC_NOINDEX) is indexable. The build is served with gzip, as a static host does.
  * Measured numbers go to test-results/quality-metrics.json (and to the test's annotations).
  */
-import { test, expect, type Page } from '@playwright/test';
+import { test, expect, type Browser, type Page } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
@@ -15,6 +15,9 @@ const DIST = path.join(SITE, 'dist');
 const METRICS = path.join(SITE, 'test-results', 'quality-metrics.json');
 const PHONE = { width: 390, height: 844 };
 const DESKTOP = { width: 1440, height: 900 };
+/** A real phone: 390×844 CSS px at DPR 2 or 3, mobile viewport, touch (so srcset picks 2–3× files). */
+const phone = (browser: Browser, dpr: number) =>
+  browser.newContext({ viewport: PHONE, deviceScaleFactor: dpr, isMobile: true, hasTouch: true, reducedMotion: 'no-preference' });
 const MB2 = 2_000_000; // 2 MB, decimal (the stricter reading)
 
 let site: Served;
@@ -60,32 +63,36 @@ for (const p of ['/', '/nl/', '/privacy/', '/anbi/', '/gallery/']) {
 }
 
 for (const p of ['/', '/nl/']) {
-  test(`weight: phone first load of ${p} is at most 2 MB transferred`, async ({ page, context }) => {
-    await page.setViewportSize(PHONE);
-    const cdp = await context.newCDPSession(page);
-    await cdp.send('Network.enable');
-    const reqs = new Map<string, { url: string; type: string; encoded: number; decoded: number; done: boolean }>();
-    cdp.on('Network.requestWillBeSent', (e) => reqs.set(e.requestId, { url: e.request.url, type: e.type ?? '', encoded: 0, decoded: 0, done: false }));
-    cdp.on('Network.dataReceived', (e) => { const r = reqs.get(e.requestId); if (r) { r.decoded += e.dataLength; r.encoded += e.encodedDataLength; } });
-    cdp.on('Network.loadingFinished', (e) => { const r = reqs.get(e.requestId); if (r) { r.encoded = Math.max(r.encoded, e.encodedDataLength); r.done = true; } });
-    const errors: string[] = [];
-    page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
-    page.on('pageerror', (e) => errors.push(String(e)));
+  for (const dpr of [2, 3]) {
+    test(`weight: phone (DPR ${dpr}) first load of ${p} is at most 2 MB transferred`, async ({ browser }) => {
+      const context = await phone(browser, dpr);
+      const page = await context.newPage();
+      const cdp = await context.newCDPSession(page);
+      await cdp.send('Network.enable');
+      const reqs = new Map<string, { url: string; type: string; encoded: number; decoded: number }>();
+      cdp.on('Network.requestWillBeSent', (e) => reqs.set(e.requestId, { url: e.request.url, type: e.type ?? '', encoded: 0, decoded: 0 }));
+      cdp.on('Network.dataReceived', (e) => { const r = reqs.get(e.requestId); if (r) { r.decoded += e.dataLength; r.encoded += e.encodedDataLength; } });
+      cdp.on('Network.loadingFinished', (e) => { const r = reqs.get(e.requestId); if (r) r.encoded = Math.max(r.encoded, e.encodedDataLength); });
+      const errors: string[] = [];
+      page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
+      page.on('pageerror', (e) => errors.push(String(e)));
 
-    await page.goto(site.url + p, { waitUntil: 'networkidle' });
-    await page.waitForTimeout(2500); // the hero clip starts 700 ms after load; let it settle
-    await page.waitForLoadState('networkidle');
+      await page.goto(site.url + p, { waitUntil: 'networkidle' });
+      await page.waitForTimeout(2500); // the hero clip starts 700 ms after load; let it settle
+      await page.waitForLoadState('networkidle');
+      await context.close();
 
-    const list = [...reqs.values()];
-    const compressed = list.reduce((s, r) => s + r.encoded, 0);
-    const uncompressed = list.reduce((s, r) => s + r.decoded, 0);
-    const byType: Record<string, number> = {};
-    for (const r of list) byType[r.type] = (byType[r.type] ?? 0) + r.encoded;
-    const top = list.sort((a, b) => b.encoded - a.encoded).slice(0, 8).map((r) => `${(r.encoded / 1024).toFixed(0)} KB ${new URL(r.url).pathname}`);
-    record(`weight ${p} 390`, { compressed, uncompressed, requests: list.length, byType, top });
-    expect(errors).toEqual([]);
-    expect(compressed, `compressed ${compressed} B; largest: ${top.join(', ')}`).toBeLessThanOrEqual(MB2);
-  });
+      const list = [...reqs.values()];
+      const compressed = list.reduce((s, r) => s + r.encoded, 0);
+      const uncompressed = list.reduce((s, r) => s + r.decoded, 0);
+      const byType: Record<string, number> = {};
+      for (const r of list) byType[r.type] = (byType[r.type] ?? 0) + r.encoded;
+      const top = list.sort((a, b) => b.encoded - a.encoded).slice(0, 10).map((r) => `${(r.encoded / 1024).toFixed(0)} KB ${new URL(r.url).pathname}`);
+      record(`weight ${p} 390 dpr${dpr}`, { compressed, uncompressed, requests: list.length, byType, top });
+      expect(errors).toEqual([]);
+      expect(compressed, `compressed ${compressed} B; largest: ${top.join(', ')}`).toBeLessThanOrEqual(MB2);
+    });
+  }
 }
 
 /** Cumulative layout shift (session-free sum of shifts without recent input), from page start. */
@@ -101,8 +108,9 @@ async function cls(page: Page) {
 
 for (const p of ['/', '/nl/']) {
   for (const vp of [PHONE, DESKTOP]) {
-    test(`CLS: ${p} at ${vp.width} stays at or under 0.05`, async ({ page }) => {
-      await page.setViewportSize(vp);
+    test(`CLS: ${p} at ${vp.width}${vp === PHONE ? ' (phone, DPR 3)' : ''} stays at or under 0.05`, async ({ browser }) => {
+      const context = vp === PHONE ? await phone(browser, 3) : await browser.newContext({ viewport: vp, reducedMotion: 'no-preference' });
+      const page = await context.newPage();
       const errors: string[] = [];
       page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
       page.on('pageerror', (e) => errors.push(String(e)));
@@ -111,7 +119,8 @@ for (const p of ['/', '/nl/']) {
       const load = await cls(page);
       await stepScroll(page);
       const scrolled = await cls(page);
-      record(`cls ${p} ${vp.width}`, { load: +load.toFixed(4), afterScroll: +scrolled.toFixed(4) });
+      await context.close();
+      record(`cls ${p} ${vp.width}${vp === PHONE ? ' dpr3' : ''}`, { load: +load.toFixed(4), afterScroll: +scrolled.toFixed(4) });
       expect(load, 'CLS during load').toBeLessThanOrEqual(0.05);
       expect(scrolled, 'CLS through a full scroll').toBeLessThanOrEqual(0.05);
       expect(errors).toEqual([]);

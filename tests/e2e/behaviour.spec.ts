@@ -6,10 +6,9 @@ import { test, expect, type Page } from '@playwright/test';
 import { existsSync, mkdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { serveStatic, type Served } from './helpers/static-server';
-import { buildVariants, dayFromToday, SITE, type Built, type Variant } from './helpers/variants';
+import { ARTEFACTS, buildVariants, dayFromToday, SITE, type Built, type Variant } from './helpers/variants';
 
 const SAMPLE = 'concerts/2027-03-13-sample-concert.json';
-const PARITY = path.join(SITE, 'tests/parity');
 const FOUR = JSON.parse(readFileSync(path.join(SITE, 'src/content/gallery.json'), 'utf8')).photos.slice(0, 4);
 
 const VARIANTS: Variant[] = [
@@ -104,10 +103,8 @@ test('empty-nl: an empty Dutch hero title falls back to the English one on /nl/'
 test('bad-date: an impossible concert date fails the build and names the file and the field', async () => {
   const b = built['bad-date'];
   expect(b.code).not.toBe(0);
-  const out = b.stderr + b.stdout;
-  expect(out).toContain('2027-03-13-sample-concert');
-  expect(out).toMatch(/\bdate\b/);
-  expect(out).toContain('2027-02-30');
+  // the error names the file, then the field and the value (Astro: "concerts → <file> … date: The date "2027-02-30" …")
+  expect(b.stderr).toMatch(/2027-03-13-sample-concert[\s\S]*\bdate\b[\s\S]*2027-02-30/);
 });
 
 test('body-image: an uploads image in a page body is built and served', async ({ page, request }) => {
@@ -155,8 +152,8 @@ for (const vp of [{ width: 390, height: 844 }, { width: 1440, height: 900 }]) {
       .map((i) => ({ src: (i as HTMLImageElement).currentSrc, nat: (i as HTMLImageElement).naturalWidth, box: Math.round(i.getBoundingClientRect().width * devicePixelRatio) }))
       .filter((x) => x.nat < x.box * 0.98));
     expect(soft).toEqual([]);
-    mkdirSync(PARITY, { recursive: true });
-    await gallery.screenshot({ path: path.join(PARITY, `few-photos-${vp.width}.jpg`), type: 'jpeg', quality: 70 });
+    mkdirSync(ARTEFACTS, { recursive: true });
+    await gallery.screenshot({ path: path.join(ARTEFACTS, `few-photos-${vp.width}.jpg`), type: 'jpeg', quality: 70 });
   });
 }
 
