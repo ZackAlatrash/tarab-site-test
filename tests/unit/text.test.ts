@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { withAccent, numberWord, fill } from '../../src/lib/text';
+import { withAccent, numberWord, fill, headlineHtml } from '../../src/lib/text';
 
 describe('withAccent', () => {
   it('wraps the first occurrence in <em>', () => {
@@ -44,5 +44,25 @@ describe('fill', () => {
   });
   it('accepts numbers and leaves unknown placeholders alone', () => {
     expect(fill('{n} of {m}', { n: 3 })).toBe('3 of {m}');
+  });
+});
+
+describe('headlineHtml', () => {
+  const h = (nlText: string, nlAccent: string) => ({
+    text: { en: 'Rapture shines through us', nl: nlText },
+    accent: { en: 'through', nl: nlAccent },
+  });
+  it('renders the gold word in both languages', () => {
+    expect(headlineHtml(h('Vervoering straalt door ons heen', 'door'), 'en')).toBe('Rapture shines <em>through</em> us');
+    expect(headlineHtml(h('Vervoering straalt door ons heen', 'door'), 'nl')).toBe('Vervoering straalt <em>door</em> ons heen');
+  });
+  it('shows the Dutch headline without gold when the Dutch gold word is empty', () => {
+    expect(headlineHtml(h('Vervoering straalt door ons heen', ''), 'nl')).toBe('Vervoering straalt door ons heen');
+  });
+  it('shows the Dutch headline without gold when the Dutch gold word is not in it', () => {
+    expect(headlineHtml(h('Vervoering & meer', 'door'), 'nl')).toBe('Vervoering &amp; meer');
+  });
+  it('falls back to the English headline and gold word when the Dutch headline is empty', () => {
+    expect(headlineHtml(h('', ''), 'nl')).toBe('Rapture shines <em>through</em> us');
   });
 });

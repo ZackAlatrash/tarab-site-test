@@ -7,6 +7,8 @@ import {
   PhotoSchema,
   VideosSchema,
   HeroSchema,
+  GallerySchema,
+  UiSchema,
   contentFiles,
   schemaFields,
   schemaForFile,
@@ -55,7 +57,11 @@ describe('seed content', () => {
     const all = [...jsonFiles(contentDir)].map((p) => readFileSync(p, 'utf8')).join('\n');
     const refs = [...all.matchAll(/"uploads\/([^"]+)"/g)].map((m) => m[1]);
     expect(refs.length).toBeGreaterThan(30);
-    for (const f of refs) expect(existsSync(join(root, 'src/assets/uploads', f)), f).toBe(true);
+    const seed = readFileSync(join(root, 'src/assets/uploads/SEED.md'), 'utf8');
+    for (const f of refs) {
+      expect(existsSync(join(root, 'src/assets/uploads', f)), f).toBe(true);
+      expect(seed, `${f} is not listed in SEED.md`).toContain(`\`uploads/${f}\``);
+    }
   });
 
   it('keeps visible copy free of em and en dashes', () => {
@@ -83,18 +89,71 @@ describe('bad content fails with the field name', () => {
     expect(r.success).toBe(false);
     expect(messages(r)).toContain('youtube');
   });
-  it('rejects a gold word that is not in the headline', () => {
+  it('rejects an English gold word that is not in the English headline', () => {
     const hero = read(join(contentDir, 'home/hero.json'));
-    hero.title.accent.nl = 'niet-aanwezig';
+    hero.title.accent.en = 'missing';
     const r = HeroSchema.safeParse(hero);
     expect(r.success).toBe(false);
-    expect(messages(r)).toContain('accent');
+    expect(messages(r)).toContain('accent.en');
+  });
+  it('accepts a Dutch gold word that is not in the Dutch headline (shown without gold)', () => {
+    const hero = read(join(contentDir, 'home/hero.json'));
+    hero.title.accent.nl = 'niet-aanwezig';
+    expect(messages(HeroSchema.safeParse(hero))).toBe('');
+  });
+  it('accepts an empty Dutch gold word', () => {
+    const hero = read(join(contentDir, 'home/hero.json'));
+    hero.title.accent.nl = '';
+    expect(messages(HeroSchema.safeParse(hero))).toBe('');
   });
   it('falls back to English for an empty Dutch headline', () => {
     const hero = read(join(contentDir, 'home/hero.json'));
     hero.title.text.nl = '';
     hero.title.accent.nl = '';
     expect(messages(HeroSchema.safeParse(hero))).toBe('');
+  });
+});
+
+describe('unknown keys (typos) fail with the key name', () => {
+  it('top-level typo in a concert file', () => {
+    const r = ConcertSchema.safeParse(read(join(fixtures, 'bad-concert-typo-key.json')));
+    expect(r.success).toBe(false);
+    expect(messages(r)).toContain('visibel');
+  });
+  it('typo inside a translatable text', () => {
+    const r = ConcertSchema.safeParse({ date: '2027-05-01', title: { en: 'x', nl: '', eng: 'y' } });
+    expect(r.success).toBe(false);
+    expect(messages(r)).toContain('eng');
+  });
+  it('typo inside a photo in a list', () => {
+    const r = GallerySchema.safeParse({ photos: [{ src: 'uploads/hero-choir-stage.jpg', alt: { en: 'a', nl: '' }, captoin: { en: 'c', nl: '' } }] });
+    expect(r.success).toBe(false);
+    expect(messages(r)).toContain('captoin');
+  });
+  it('typo in a homepage section file', () => {
+    const hero = read(join(contentDir, 'home/hero.json'));
+    hero.tilte = hero.title;
+    expect(messages(HeroSchema.safeParse(hero))).toContain('tilte');
+  });
+  it('every object in every schema rejects unknown keys', () => {
+    const loose: string[] = [];
+    const walk = (s: any, path: string): void => {
+      const d = s._zod.def;
+      if (['optional', 'default', 'prefault', 'nullable'].includes(d.type)) return walk(d.innerType, path);
+      if (d.type === 'pipe') return walk(d.out, path);
+      if (d.type === 'array') return walk(d.element, `${path}[]`);
+      if (d.type === 'object') {
+        if (d.catchall?._zod.def.type !== 'never') loose.push(path || '(root)');
+        for (const [k, v] of Object.entries(d.shape)) walk(v, path ? `${path}.${k}` : k);
+      }
+    };
+    for (const [f, schema] of Object.entries(contentFiles)) walk(schema, f);
+    expect(loose).toEqual([]);
+  });
+  it('typo in the interface labels file', () => {
+    const ui = read(join(contentDir, 'ui.json'));
+    ui.nav.abuot = { en: 'About', nl: '' };
+    expect(messages(UiSchema.safeParse(ui))).toContain('abuot');
   });
 });
 

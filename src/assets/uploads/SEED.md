@@ -10,7 +10,8 @@ whole image were snapped to the full frame. Every seed, scaled back to D's size,
 Content refers to these as `src: 'uploads/<file>'`. Alt text: copy EN/NL from D (`designs/option-d/js/content.js`
 i18n strings, key in the last column).
 
-Not seeded here: video posters (`v-*`, Task 4), the logo, favicons and `og.jpg` (developer assets).
+Not seeded here: video posters (`v-*`, Task 4), the logo and favicons (developer assets). The share image (`og`) was
+added in Task 2 as D's own 1200×630 file (not matched against the originals).
 The hero, who and ney seeds equal D's poster frames of the ambient loops (first frame), so the loop swap stays seamless.
 
 | Slot | Seed file | Size | D file(s) | Source | Crop box | D alt |
@@ -49,6 +50,7 @@ The hero, who and ney seeds equal D's poster frames of the ambient loops (first 
 | gallery-06 | `uploads/gallery-06-haarlem-wide.jpg` | 2400×1092 | g-haarlem-1600 | `source-material/Tarab Choir Harlem Concet 2.jpeg` (4096×1864) | 0,0 4096×1864 (full) | i18n `gallery.a6` |
 | gallery-07 | `uploads/gallery-07-choir-blue-hall.jpg` | 2400×1600 | choir-blue-1000 | `source-material/Tarab Chior.JPG` (6240×4160) | 0,0 6240×4160 (full) | i18n `gallery.a7` |
 | partners | `uploads/partners-new-year-lights.jpg` | 1920×2400 | partners-lights-900 | `source-material/5-new year 2022.JPG` (6240×4160) | 1460,134 3220×4026 | i18n `partners.alt` |
+| og (share image, `settings.ogImage`) | `uploads/og-choir-red-stage.jpg` | 1200×630 | og.jpg | `designs/option-d/img/og.jpg` (1200×630, D's own file) | 0,0 1200×630 (full) | HTML `og:image:alt` (no NL in D) |
 
 Notes:
 - `beam` is the one AI-generated image. Its original (`designs/option-c/generated/haze-beam-1.png`, 1376×768) is

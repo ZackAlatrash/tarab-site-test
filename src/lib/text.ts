@@ -1,4 +1,4 @@
-import type { Locale } from './i18n';
+import type { Locale, T } from './i18n';
 
 const ESC: Record<string, string> = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
 export const escapeHtml = (s: string): string => s.replace(/[&<>"']/g, (c) => ESC[c]);
@@ -12,6 +12,18 @@ export function withAccent(text: string, word: string): string {
   const i = w ? text.indexOf(w) : -1;
   if (i < 0) throw new Error(`The gold word "${word}" does not appear in "${text}"`);
   return escapeHtml(text.slice(0, i)) + '<em>' + escapeHtml(w) + '</em>' + escapeHtml(text.slice(i + w.length));
+}
+
+/**
+ * A headline field ({ text, accent }) → HTML for one language. An empty Dutch headline uses the English
+ * headline and gold word. If the Dutch gold word is empty or not in the Dutch headline, the Dutch
+ * headline is shown without a gold word (never a broken page). English is checked by the schema.
+ */
+export function headlineHtml(h: { text: T; accent: T }, l: Locale): string {
+  const useNl = l === 'nl' && !!h.text.nl.trim();
+  const text = useNl ? h.text.nl : h.text.en;
+  const word = (useNl ? h.accent.nl : h.accent.en).trim();
+  return word && text.includes(word) ? withAccent(text, word) : escapeHtml(text);
 }
 
 const EN_UNITS = ['', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve',

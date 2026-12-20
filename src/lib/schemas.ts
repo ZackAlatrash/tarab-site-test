@@ -16,13 +16,13 @@ import { isYouTube } from './youtube';
 const filled = (what: string) => z.string().regex(/\S/, `Fill in ${what}`);
 
 /** Translatable text. English is required; empty Dutch falls back to English on the Dutch page. */
-export const TSchema = z.object({
+export const TSchema = z.strictObject({
   en: filled('the English text'),
   nl: z.string().default(''),
 });
 
 /** Translatable text that may be left empty in both languages (optional captions, notes). */
-export const TOptSchema = z.object({
+export const TOptSchema = z.strictObject({
   en: z.string().default(''),
   nl: z.string().default(''),
 });
@@ -37,9 +37,9 @@ const uploadPath = z.string().regex(UPLOAD, 'Choose a photo from the media libra
 const FOCUS = /^(|center|centre|top|bottom|left|right|\d{1,3}(\.\d+)?% \d{1,3}(\.\d+)?%)$/i;
 
 /** One photo slot: the file, its description for blind visitors, and optional caption/credit/focal point. */
-export const PhotoSchema = z.object({
+export const PhotoSchema = z.strictObject({
   src: uploadPath, // 'uploads/<file>'
-  alt: z.object({
+  alt: z.strictObject({
     en: filled('the English photo description (alt text)'),
     nl: z.string().default(''),
   }),
@@ -59,22 +59,21 @@ const optionalPhoto = z.preprocess(
 );
 
 /**
- * A headline with one gold word (D's gold italic). The gold word must appear in the headline,
- * per language; an empty Dutch headline/gold word falls back to English like every other text.
+ * A headline with one gold word (D's gold italic). The English gold word must appear in the English
+ * headline (the build stops otherwise). Dutch is forgiving: if the Dutch gold word is empty or not in
+ * the Dutch headline, the Dutch page shows the headline without a gold word (see `headlineHtml`).
+ * An empty Dutch headline falls back to the English headline and gold word.
  */
 export const HeadlineSchema = z
-  .object({ text: TSchema, accent: TSchema })
+  .strictObject({ text: TSchema, accent: TSchema })
   .superRefine((h, ctx) => {
-    for (const l of ['en', 'nl'] as const) {
-      const text = l === 'nl' && h.text.nl ? h.text.nl : h.text.en;
-      const word = (l === 'nl' && h.accent.nl ? h.accent.nl : h.accent.en).trim();
-      if (word && !text.includes(word)) {
-        ctx.addIssue({
-          code: 'custom',
-          path: ['accent', l],
-          message: `The gold word "${word}" does not appear in the ${l === 'nl' ? 'Dutch' : 'English'} headline "${text}". Copy one word from the headline exactly.`,
-        });
-      }
+    const word = h.accent.en.trim();
+    if (word && !h.text.en.includes(word)) {
+      ctx.addIssue({
+        code: 'custom',
+        path: ['accent', 'en'],
+        message: `The gold word "${word}" does not appear in the English headline "${h.text.en}". Copy one word from the headline exactly.`,
+      });
     }
   });
 export type Headline = z.infer<typeof HeadlineSchema>;
@@ -95,7 +94,7 @@ const linkOrEmpty = z
   .optional();
 
 export const ConcertSchema = z
-  .object({
+  .strictObject({
     date: z.preprocess(emptyToUndefined, z.string().optional()), // 'YYYY-MM-DD'; 'YYYY' allowed for year-only
     time: z
       .string()
@@ -126,7 +125,7 @@ export type ConcertData = z.infer<typeof ConcertSchema>;
 
 /* ------------------------------------------------------------------ videos, gallery, partners, quotes */
 
-export const VideoSchema = z.object({
+export const VideoSchema = z.strictObject({
   youtube: z.string().refine(isYouTube, {
     message: 'This is not a YouTube link. Paste the link from the YouTube address bar, e.g. https://www.youtube.com/watch?v=IahgjImYUpw',
   }),
@@ -142,19 +141,19 @@ export const VideoSchema = z.object({
 });
 export type Video = z.infer<typeof VideoSchema>;
 
-export const VideosSchema = z.object({
+export const VideosSchema = z.strictObject({
   films: z.array(VideoSchema).default([]),
   performances: z.array(VideoSchema).default([]),
   maestro: z.array(VideoSchema).default([]),
 });
 export type Videos = z.infer<typeof VideosSchema>;
 
-export const GallerySchema = z.object({ photos: z.array(PhotoSchema).default([]) });
+export const GallerySchema = z.strictObject({ photos: z.array(PhotoSchema).default([]) });
 
-export const PartnersSchema = z.object({
+export const PartnersSchema = z.strictObject({
   partners: z
     .array(
-      z.object({
+      z.strictObject({
         name: filled('the partner name'),
         role: TSchema,
         url: z.string().regex(/^(|https?:\/\/\S+)$/, 'Paste the full website link, starting with https://').optional(),
@@ -165,36 +164,36 @@ export const PartnersSchema = z.object({
 });
 export type Partner = z.infer<typeof PartnersSchema>['partners'][number];
 
-export const QuotesSchema = z.object({
+export const QuotesSchema = z.strictObject({
   quotes: z
-    .array(z.object({ quote: TSchema, name: filled('the name of the person quoted'), role: TSchema }))
+    .array(z.strictObject({ quote: TSchema, name: filled('the name of the person quoted'), role: TSchema }))
     .default([]),
 });
 export type Quote = z.infer<typeof QuotesSchema>['quotes'][number];
 
 /* ------------------------------------------------------------------ site settings and sections */
 
-export const SettingsSchema = z.object({
+export const SettingsSchema = z.strictObject({
   orgName: filled('the name of the organisation'),
   legalName: filled('the legal name of the foundation'),
   email: z.email('Fill in a valid email address'),
-  phone: z.object({
+  phone: z.strictObject({
     display: filled('the phone number as it should be shown'),
     e164: z.string().regex(/^\+\d{8,15}$/, 'Write the phone number for dialling as +31640764788 (no spaces)'),
   }),
   city: filled('the city'),
   country: z.string().regex(/^[A-Z]{2}$/, 'Use the two-letter country code, e.g. NL').default('NL'),
-  founder: z.object({
+  founder: z.strictObject({
     name: filled('the founder name'),
     jobTitle: z.string().default(''),
     role: z.string().default(''),
   }),
   foundingYear: optNumber(z.number().int().min(1900).max(2100)),
-  socials: z.array(z.object({ label: filled('the name of the site'), url: z.url('Paste the full link, starting with https://') })).default([]),
+  socials: z.array(z.strictObject({ label: filled('the name of the site'), url: z.url('Paste the full link, starting with https://') })).default([]),
   otherProfiles: z.array(z.url('Paste the full link, starting with https://')).default([]),
   youtubeChannel: z.url('Paste the full YouTube channel link, starting with https://'),
   genres: z.array(z.string()).default([]),
-  seo: z.object({
+  seo: z.strictObject({
     title: TSchema,
     description: TSchema,
     shareTitle: TSchema,
@@ -206,7 +205,7 @@ export const SettingsSchema = z.object({
 export type Settings = z.infer<typeof SettingsSchema>;
 
 /** Which homepage sections are shown. Hero, Maestro and Contact are always on. */
-export const SectionsSchema = z.object({
+export const SectionsSchema = z.strictObject({
   tarab: z.boolean().default(true),
   who: z.boolean().default(true),
   choir: z.boolean().default(true),
@@ -221,7 +220,7 @@ export type Sections = z.infer<typeof SectionsSchema>;
 
 /* ------------------------------------------------------------------ homepage sections */
 
-export const HeroSchema = z.object({
+export const HeroSchema = z.strictObject({
   kicker: TSchema,
   title: HeadlineSchema,
   sub: TSchema, // "{voices}" becomes the choir's number of voices in words
@@ -230,14 +229,14 @@ export const HeroSchema = z.object({
   loop: loopSwitch,
 });
 
-export const TarabSchema = z.object({
+export const TarabSchema = z.strictObject({
   gram: TSchema,
   senses: z.array(TSchema).min(1, 'Add at least one meaning'),
   body: TSchema,
   beam: uploadPath, // decorative background light, no description needed
 });
 
-export const WhoSchema = z.object({
+export const WhoSchema = z.strictObject({
   title: TSchema,
   statement: HeadlineSchema,
   body: TSchema,
@@ -248,7 +247,7 @@ export const WhoSchema = z.object({
   repertoire: z.array(TSchema).default([]),
 });
 
-export const MaestroSchema = z.object({
+export const MaestroSchema = z.strictObject({
   label: TSchema,
   title: HeadlineSchema,
   intro: TSchema, // always visible
@@ -257,7 +256,7 @@ export const MaestroSchema = z.object({
   careerTitle: TSchema,
   timeline: z
     .array(
-      z.object({
+      z.strictObject({
         from: z.number().int().min(1900).max(2100),
         to: optNumber(z.number().int().min(1900).max(2100)),
         label: TSchema,
@@ -266,14 +265,14 @@ export const MaestroSchema = z.object({
     .default([]),
   starsTitle: TSchema,
   stars: z.array(z.string()).default([]),
-  play: z.object({ title: HeadlineSchema, lead: TSchema, photo: PhotoSchema }),
-  work: z.object({
+  play: z.strictObject({ title: HeadlineSchema, lead: TSchema, photo: PhotoSchema }),
+  work: z.strictObject({
     title: HeadlineSchema,
-    items: z.array(z.object({ photo: PhotoSchema, when: TSchema })).default([]),
+    items: z.array(z.strictObject({ photo: PhotoSchema, when: TSchema })).default([]),
   }),
 });
 
-export const ChoirSchema = z.object({
+export const ChoirSchema = z.strictObject({
   voices: z.number().int().min(1, 'Fill in the number of voices'),
   voicesLine: TSchema,
   title: TSchema,
@@ -283,7 +282,7 @@ export const ChoirSchema = z.object({
   dressPhoto: PhotoSchema,
 });
 
-export const RehearsalSchema = z.object({
+export const RehearsalSchema = z.strictObject({
   title: HeadlineSchema,
   lead: TSchema,
   body: TSchema,
@@ -291,41 +290,41 @@ export const RehearsalSchema = z.object({
   secondPhoto: PhotoSchema,
 });
 
-export const OrchestraSchema = z.object({
+export const OrchestraSchema = z.strictObject({
   title: HeadlineSchema,
   body: TSchema,
   photos: z.array(PhotoSchema).default([]),
 });
 
-export const HomeConcertsSchema = z.object({ title: HeadlineSchema, intro: TSchema });
+export const HomeConcertsSchema = z.strictObject({ title: HeadlineSchema, intro: TSchema });
 
-export const MediaSchema = z.object({
+export const MediaSchema = z.strictObject({
   title: HeadlineSchema,
   body: TSchema,
   stageTitle: TSchema,
   stageLead: TSchema,
 });
 
-export const HomeGallerySchema = z.object({ title: HeadlineSchema });
+export const HomeGallerySchema = z.strictObject({ title: HeadlineSchema });
 
-export const HomePartnersSchema = z.object({
+export const HomePartnersSchema = z.strictObject({
   title: TSchema,
   lead: TSchema, // "{Partners}" becomes the number of partners in words
   photo: PhotoSchema,
 });
 
-export const ContactSchema = z.object({ title: HeadlineSchema, lead: TSchema, place: TSchema });
+export const ContactSchema = z.strictObject({ title: HeadlineSchema, lead: TSchema, place: TSchema });
 
 /* ------------------------------------------------------------------ pages and interface labels */
 
-export const PageSchema = z.object({ title: TSchema, body: TSchema }); // body: HTML from the rich-text editor
+export const PageSchema = z.strictObject({ title: TSchema, body: TSchema }); // body: HTML from the rich-text editor
 export type Page = z.infer<typeof PageSchema>;
 
 const group = <K extends string>(...keys: K[]) =>
-  z.object(Object.fromEntries(keys.map((k) => [k, TSchema])) as Record<K, typeof TSchema>);
+  z.strictObject(Object.fromEntries(keys.map((k) => [k, TSchema])) as Record<K, typeof TSchema>);
 
 /** Buttons and labels shared by the components (everything of D's text not owned by a section file). */
-export const UiSchema = z.object({
+export const UiSchema = z.strictObject({
   nav: group('next', 'about', 'maestro', 'choir', 'orchestra', 'concerts', 'media', 'partners', 'contact', 'menu', 'close'),
   hero: group('next', 'past', 'hintPointer', 'hintTouch'),
   next: group('title', 'tickets', 'ticketLink', 'soon'),

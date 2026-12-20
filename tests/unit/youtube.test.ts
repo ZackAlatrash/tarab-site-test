@@ -9,6 +9,9 @@ describe('parseYouTubeId', () => {
     'IahgjImYUpw',
     '  https://m.youtube.com/watch?feature=share&v=IahgjImYUpw  ',
     'https://www.youtube-nocookie.com/embed/IahgjImYUpw',
+    'https://www.youtube.com/embed/IahgjImYUpw?start=10',
+    'youtu.be/IahgjImYUpw',
+    'https://youtube.com/shorts/IahgjImYUpw?feature=share',
   ])('extracts the id from %s', (input) => {
     expect(parseYouTubeId(input)).toBe('IahgjImYUpw');
   });
