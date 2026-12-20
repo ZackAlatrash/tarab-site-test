@@ -5,6 +5,7 @@
  */
 import { t, localePath, type Locale } from './i18n';
 import type { Settings } from './schemas';
+import { dialNumber } from './phone';
 import type { Concert } from './concerts';
 
 export const SITE = 'https://tarabarts.com';
@@ -44,7 +45,7 @@ export function musicGroupLd(settings: Settings, locale: Locale): Record<string,
     logo: absoluteUrl('/logo-480.webp'),
     description: t(settings.seo.description, locale),
     email: settings.email,
-    telephone: settings.phone.e164,
+    telephone: dialNumber(settings.phone.display),
     location: { '@type': 'Place', address: { '@type': 'PostalAddress', addressLocality: settings.city, addressCountry: settings.country } },
     founder: { '@type': 'Person', name: settings.founder.name, ...(settings.founder.jobTitle ? { jobTitle: settings.founder.jobTitle } : {}) },
   };

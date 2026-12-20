@@ -35,9 +35,27 @@ describe('.pages.yml', () => {
     expect(compare(cms, schemaFields)).toEqual([]);
   });
 
-  it('gives every field a label and a description', () => {
-    const bad = allFields.filter((f) => !(typeof f.label === 'string' && f.label.trim()) || !(typeof f.description === 'string' && f.description.trim()));
+  it('gives every field a label', () => {
+    const bad = allFields.filter((f) => !(typeof f.label === 'string' && f.label.trim()));
     expect(bad.map((f) => f.name)).toEqual([]);
+  });
+
+  it('puts the hint of a translatable pair right under the English box, not twice', () => {
+    const pairs = allFields.filter((f) => f.type === 'object' && f.fields?.length === 2 && f.fields[0].name === 'en' && f.fields[1].name === 'nl');
+    for (const p of pairs) {
+      expect(p.description, p.label).toBeUndefined();
+      expect(p.fields[1].description).toBe('Optional. If empty, Dutch visitors see the English text.');
+    }
+    expect(allFields.filter((f) => /^English text\./.test(f.description ?? '')).map((f) => f.name)).toEqual([]);
+  });
+
+  it('never offers to delete a whole screen, and folds long lists into named rows', () => {
+    for (const e of entries) {
+      if (e.type === 'file') expect(e.operations, e.name).toEqual({ delete: false });
+    }
+    const lists = allFields.filter((f) => f.type === 'object' && f.list);
+    expect(lists.length).toBeGreaterThan(8);
+    for (const l of lists) expect(l.list.collapsible?.collapsed, l.name).toBe(true);
   });
 
   it('uses plain English: no technical words in labels or descriptions', () => {
@@ -70,7 +88,9 @@ describe('.pages.yml', () => {
   it('lists concerts newest first', () => {
     const c = cms.content[0];
     expect(c).toMatchObject({ type: 'collection', path: 'src/content/concerts', format: 'json' });
-    expect(c.view.fields).toEqual(['date', 'title.en', 'venue.en']);
+    expect(c.view.fields).toEqual(['date', 'title.en', 'city']);
+    // List columns are headed by the field's own label, so the concert name is labelled for that.
+    expect(c.fields.find((f: Field) => f.name === 'title').fields[0].label).toBe('Concert name');
     expect(c.view.default).toEqual({ sort: 'date', order: 'desc' });
   });
 
@@ -83,7 +103,8 @@ describe('.pages.yml', () => {
   it('labels every translatable pair English / Nederlands', () => {
     const pairs = allFields.filter((f) => f.type === 'object' && f.fields?.length === 2 && f.fields[0].name === 'en' && f.fields[1].name === 'nl');
     expect(pairs.length).toBeGreaterThan(50);
-    for (const p of pairs) expect([p.fields[0].label, p.fields[1].label]).toEqual(['English', 'Nederlands']);
+    const concertTitle = cms.content[0].fields.find((f: Field) => f.name === 'title');
+    for (const p of pairs) expect([p.fields[0].label, p.fields[1].label]).toEqual([p === concertTitle ? 'Concert name' : 'English', 'Nederlands']);
   });
 });
 

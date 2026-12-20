@@ -5,6 +5,7 @@ import { getA11y } from '../../lib/content';
 import type { Ui, Settings } from '../../lib/schemas';
 import { getHome } from '../../lib/content';
 import { headlineHtml, fill } from '../../lib/text';
+import { dialNumber } from '../../lib/phone';
 
 interface Props { locale: Locale; ui: Ui; settings: Settings }
 const { locale, ui, settings } = Astro.props;
@@ -27,7 +28,7 @@ const credits = L(settings.credits);
     <div class="string coda__string-m" data-string aria-hidden="true"></div>
     <div class="coda__cols">
       <ul class="coda__list">
-        <li><a class="ulink" href={`tel:${settings.phone.e164}`}>{fill(L(ui.contact.call), { phone: settings.phone.display })}</a></li>
+        <li><a class="ulink" href={`tel:${dialNumber(settings.phone.display)}`}>{fill(L(ui.contact.call), { phone: settings.phone.display })}</a></li>
         <li>{L(d.place)}</li>
       </ul>
       {settings.socials.length > 0 && (

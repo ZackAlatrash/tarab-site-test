@@ -185,13 +185,19 @@ export type Quote = z.infer<typeof QuotesSchema>['quotes'][number];
 
 /* ------------------------------------------------------------------ site settings and sections */
 
+/** A phone number as people write it: starts with + or 0, then digits, spaces, dashes or brackets. */
+export const PHONE_PATTERN = /^(\+|0)[0-9 ()-]{7,20}$/;
+
 export const SettingsSchema = z.strictObject({
   orgName: filled('the name of the organisation'),
   legalName: filled('the legal name of the foundation'),
   email: z.email('Fill in a valid email address'),
   phone: z.strictObject({
-    display: filled('the phone number as it should be shown'),
-    e164: z.string().regex(/^\+\d{8,15}$/, 'Write the phone number for dialling as +31640764788 (no spaces)'),
+    // Shown as typed; the number for tapping is worked out from it (src/lib/phone.ts).
+    // Same rule as the CMS pattern in .pages.yml, so nothing the form accepts can fail here.
+    display: z.string().regex(PHONE_PATTERN, 'Write the phone number like +31 6 40764788'),
+    // Older files may still carry this; the site no longer needs it.
+    e164: z.string().optional(),
   }),
   city: filled('the city'),
   country: z.string().regex(/^[A-Z]{2}$/, 'Use the two-letter country code, e.g. NL').default('NL'),
