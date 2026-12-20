@@ -72,7 +72,7 @@ content:
       - name: date
         type: date
         label: Date
-        description: "Pick the day from the calendar. If only the year is known, pick any day in that year. If you leave it empty, the concert is listed without a date. Example: 13 March 2027"
+        description: Pick the day from the calendar. If only the year is known, pick any day in that year. If you leave it empty, the concert is listed without a date.
         default: ""
       - name: time
         type: string
@@ -247,7 +247,7 @@ content:
           - name: arabic
             type: string
             label: Title in Arabic
-            description: "The original Arabic title (optional). Example: لما بدا"
+            description: Shown in Arabic letters in the video player (optional).
           - name: translit
             type: string
             label: Arabic title in Latin letters
@@ -324,7 +324,7 @@ content:
               - name: en
                 type: string
                 label: English
-                description: "The title shown to visitors. Example: Muwashah Lamma Bada"
+                description: "The English title, or what the title means when you fill in the Latin letters box below. Example: O morning visitor"
                 required: true
               - name: nl
                 type: string
@@ -333,11 +333,11 @@ content:
           - name: arabic
             type: string
             label: Title in Arabic
-            description: "The original Arabic title (optional). Example: لما بدا"
+            description: Shown in Arabic letters in the video player (optional).
           - name: translit
             type: string
-            label: Arabic title in Latin letters
-            description: "How the Arabic title is spelled in Latin letters (optional). Example: Lamma Bada"
+            label: Title in Latin letters
+            description: "If you fill this in, it becomes the main title on the website and the English title is shown as its meaning (optional). Example: Ya Za'iri fi al-Duha"
           - name: kind
             type: object
             label: Type
@@ -345,7 +345,7 @@ content:
               - name: en
                 type: string
                 label: English
-                description: "What kind of piece it is (optional). Example: Muwashah"
+                description: "Shown under the title (optional). Example: Muwashah"
               - name: nl
                 type: string
                 label: Nederlands
@@ -371,7 +371,7 @@ content:
           - name: year
             type: number
             label: Year
-            description: "The year it was recorded (optional). Example: 2024"
+            description: "Shown under the title (optional). Example: 2024"
             options:
               min: 1900
               max: 2100
@@ -417,7 +417,7 @@ content:
           - name: arabic
             type: string
             label: Title in Arabic
-            description: "The original Arabic title (optional). Example: لما بدا"
+            description: Shown in Arabic letters in the video player (optional).
           - name: translit
             type: string
             label: Arabic title in Latin letters
@@ -452,7 +452,7 @@ content:
           - name: maqam
             type: string
             label: Maqam
-            description: "The musical mode, if you want to show it (optional). Example: Hijaz"
+            description: "Shown in the video player (optional). Example: Hijaz"
           - name: year
             type: number
             label: Year
