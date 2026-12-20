@@ -1,0 +1,26 @@
+# Rebuilds the website every night so concerts move from "next" to "past" on their own,
+# even when nobody has saved anything in the CMS.
+# 02:00 UTC is about 03:00 in Amsterdam (04:00 in summer).
+#
+# Inert until the website is deployed: while the secret CLOUDFLARE_DEPLOY_HOOK is empty
+# the job prints a notice and ends successfully.
+name: Nightly rebuild
+
+on:
+  schedule:
+    - cron: '0 2 * * *'
+  workflow_dispatch:
+
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ask Cloudflare Pages to rebuild the website
+        env:
+          HOOK: ${{ secrets.CLOUDFLARE_DEPLOY_HOOK }}
+        run: |
+          if [ -z "$HOOK" ]; then
+            echo "::notice::CLOUDFLARE_DEPLOY_HOOK is not set yet, so there is nothing to rebuild. Skipping."
+            exit 0
+          fi
+          curl -fsS -X POST "$HOOK"

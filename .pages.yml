@@ -1,0 +1,2491 @@
+# Pages CMS configuration: the forms the editor sees.
+# Mirrors the content model in src/lib/schemas.ts; tests/unit/cms-config.test.ts fails if they drift apart.
+# Generated once from a script, now maintained by hand. See README.md ("Adding a field").
+# Not in the CMS on purpose: ui.json "screenReader" (strings read aloud by screen readers).
+# Docs: https://pagescms.org/docs/configuration/
+
+media:
+  input: src/assets/uploads
+  output: uploads
+  rename: safe
+  maxsize: 15728640
+  extensions:
+    - jpg
+    - jpeg
+    - png
+    - webp
+content:
+  - name: concerts
+    label: Concerts
+    type: collection
+    path: src/content/concerts
+    format: json
+    filename: "{year}-{month}-{day}-{primary}.json"
+    create:
+      label: Add a concert
+    view:
+      fields:
+        - date
+        - title.en
+        - venue.en
+      primary: title.en
+      sort:
+        - date
+        - title.en
+      search:
+        - title.en
+        - venue.en
+        - city
+      default:
+        sort: date
+        order: desc
+    fields:
+      - name: visible
+        type: boolean
+        label: Visible on the website
+        description: "Switch off to prepare a concert without showing it yet. Example: off while you wait for the ticket link"
+        default: true
+      - name: datePrecision
+        type: select
+        label: How well is the date known?
+        description: 'Choose "Exact day" for most concerts. Example: Exact day'
+        default: day
+        options:
+          values:
+            - value: day
+              label: Exact day
+            - value: year
+              label: Only the year is known
+            - value: unknown
+              label: Date not known
+      - name: date
+        type: date
+        label: Date
+        description: "Pick the day from the calendar. If only the year is known, pick any day in that year. Example: 13 March 2027"
+        default: ""
+      - name: time
+        type: string
+        label: Start time
+        description: "The time the concert starts, written like this: 20:00"
+        pattern:
+          regex: ^(|([01]\d|2[0-3]):[0-5]\d)$
+          message: Write the time like 20:00
+      - name: title
+        type: object
+        label: Title
+        description: "The name of the concert. Example: Spring Concert"
+        fields:
+          - name: en
+            type: string
+            label: English
+            description: "English text. The name of the concert. Example: Spring Concert"
+            required: true
+          - name: nl
+            type: string
+            label: Nederlands
+            description: The Dutch version. If you leave it empty, Dutch visitors see the English text.
+      - name: venue
+        type: object
+        label: Venue
+        description: "The hall or place. Example: Concertgebouw"
+        fields:
+          - name: en
+            type: string
+            label: English
+            description: "English text. The hall or place. Example: Concertgebouw"
+          - name: nl
+            type: string
+            label: Nederlands
+            description: The Dutch version. If you leave it empty, Dutch visitors see the English text.
+      - name: city
+        type: string
+        label: City
+        description: "Example: Amsterdam"
+      - name: address
+        type: string
+        label: Address
+        description: "Street and number, if visitors need it. Example: Concertgebouwplein 10"
+      - name: with
+        type: object
+        label: Performing together with
+        description: "Guests or partners on stage (optional). Example: the Nederlands Blazers Ensemble"
+        fields:
+          - name: en
+            type: string
+            label: English
+            description: "English text. Guests or partners on stage (optional). Example: the Nederlands Blazers Ensemble"
+          - name: nl
+            type: string
+            label: Nederlands
+            description: The Dutch version. If you leave it empty, Dutch visitors see the English text.
+      - name: ticketUrl
+        type: string
+        label: Ticket link
+        description: "Paste the full link where people can buy tickets. Example: https://www.example.com/tickets"
+        pattern: &a3
+          regex: ^(|https?://\S+)$
+          message: Paste the full link, starting with https://
+      - name: note
+        type: object
+        label: Extra note
+        description: "Anything else visitors should know (optional). Example: Doors open at 19:30"
+        fields:
+          - name: en
+            type: string
+            label: English
+            description: "English text. Anything else visitors should know (optional). Example: Doors open at 19:30"
+          - name: nl
+            type: string
+            label: Nederlands
+            description: The Dutch version. If you leave it empty, Dutch visitors see the English text.
+      - name: image
+        type: object
+        label: Concert photo
+        description: A photo for this concert (optional).
+        fields: &a2
+          - name: src
+            type: image
+            label: Photo
+            description: Choose a photo from the library or upload a new one.
+            required: true
+          - name: alt
+            type: object
+            label: Describe the photo
+            description: "Describe the photo for blind visitors. Example: The choir in green dresses on a lit stage"
+            fields:
+              - name: en
+                type: string
+                label: English
+                description: "English text. Describe the photo for blind visitors. Example: The choir in green dresses on a lit stage"
+                required: true
+              - name: nl
+                type: string
+                label: Nederlands
+                description: The Dutch version. If you leave it empty, Dutch visitors see the English text.
+          - name: caption
+            type: object
+            label: Caption
+            description: "Short text shown with the photo (optional). Example: Concert in Utrecht, 2022"
+            fields:
+              - name: en
+                type: string
+                label: English
+                description: "English text. Short text shown with the photo (optional). Example: Concert in Utrecht, 2022"
+              - name: nl
+                type: string
+                label: Nederlands
+                description: The Dutch version. If you leave it empty, Dutch visitors see the English text.
+          - name: credit
+            type: string
+            label: Photographer
+            description: "Who took the photo (optional). Example: Anna de Vries"
+          - name: focus
+            type: select
+            label: Important point
+            description: "Where the most important part of the photo is, so it is never cut off. Example: Top (for faces)"
+            options:
+              placeholder: Automatic (middle)
+              values:
+                - value: center
+                  label: Middle
+                - value: top
+                  label: Top (for faces)
+                - value: bottom
+                  label: Bottom
+                - value: left
+                  label: Left
+                - value: right
+                  label: Right
+                - value: 50% 20%
+                  label: Upper middle (faces on stage)
+      - name: status
+        type: select
+        label: Status
+        description: "Change this if the concert is cancelled or moved. Example: Postponed"
+        default: scheduled
+        options:
+          values:
+            - value: scheduled
+              label: Going ahead
+            - value: cancelled
+              label: Cancelled
+            - value: postponed
+              label: Postponed
+  - name: videos
+    label: Videos
+    type: file
+    path: src/content/videos.json
+    format: json
+    fields:
+      - name: films
+        type: object
+        label: Films
+        description: Films about TARAB. Use the add button to add one, then paste the YouTube link.
+        fields: &a1
+          - name: youtube
+            type: string
+            label: YouTube link
+            description: "Paste the link from the YouTube address bar. Example: https://www.youtube.com/watch?v=IahgjImYUpw"
+            required: true
+          - name: title
+            type: object
+            label: Title
+            description: "The title shown to visitors. Example: Muwashah Lamma Bada"
+            fields:
+              - name: en
+                type: string
+                label: English
+                description: "English text. The title shown to visitors. Example: Muwashah Lamma Bada"
+                required: true
+              - name: nl
+                type: string
+                label: Nederlands
+                description: The Dutch version. If you leave it empty, Dutch visitors see the English text.
+          - name: arabic
+            type: string
+            label: Title in Arabic
+            description: "The original Arabic title (optional). Example: لما بدا"
+          - name: translit
+            type: string
+            label: Arabic title in Latin letters
+            description: "How the Arabic title is spelled in Latin letters (optional). Example: Lamma Bada"
+          - name: kind
+            type: object
+            label: Type
+            description: "What kind of piece it is (optional). Example: Muwashah"
+            fields:
+              - name: en
+                type: string
+                label: English
+                description: "English text. What kind of piece it is (optional). Example: Muwashah"
+              - name: nl
+                type: string
+                label: Nederlands
+                description: The Dutch version. If you leave it empty, Dutch visitors see the English text.
+          - name: by
+            type: object
+            label: Made by
+            description: "Who made the film (optional). Example: A film by De Stadscoalitie"
+            fields:
+              - name: en
+                type: string
+                label: English
+                description: "English text. Who made the film (optional). Example: A film by De Stadscoalitie"
+              - name: nl
+                type: string
+                label: Nederlands
+                description: The Dutch version. If you leave it empty, Dutch visitors see the English text.
+          - name: maqam
+            type: string
+            label: Maqam
+            description: "The musical mode, if you want to show it (optional). Example: Hijaz"
+          - name: year
+            type: number
+            label: Year
+            description: "The year it was recorded (optional). Example: 2024"
+            options:
+              min: 1900
+              max: 2100
+          - name: poster
+            type: image
+            label: Own cover image
+            description: Leave empty to use the YouTube cover. Choose a photo only if you want a different cover.
+          - name: home
+            type: boolean
+            label: Show on the homepage
+            description: "Switch off to keep this video off the homepage. Example: on"
+            default: true
+        list: true
+      - name: performances
+        type: object
+        label: Choir performances
+        description: Songs the choir performs. Use the add button to add one, then paste the YouTube link.
+        fields: *a1
+        list: true
+      - name: maestro
+        type: object
+        label: The Maestro plays
+        description: Videos of the Maestro playing. Use the add button to add one, then paste the YouTube link.
+        fields: *a1
+        list: true
+  - name: photos
+    label: Photos
+    type: file
+    path: src/content/gallery.json
+    format: json
+    fields:
+      - name: photos
+        type: object
+        label: Gallery photos
+        description: The photos in the gallery. Drag to change the order. The first seven also show on the homepage.
+        fields: *a2
+        list: true
+  - name: partners
+    label: Partners
+    type: file
+    path: src/content/partners.json
+    format: json
+    fields:
+      - name: partners
+        type: object
+        label: Partners
+        description: The organisations that support TARAB. Drag to change the order.
+        fields:
+          - name: name
+            type: string
+            label: Name
+            description: "The name of the organisation. Example: Gemeente Rotterdam"
+            required: true
+          - name: role
+            type: object
+            label: What they do for TARAB
+            description: "A few words about the partnership. Example: Main supporter"
+            fields:
+              - name: en
+                type: string
+                label: English
+                description: "English text. A few words about the partnership. Example: Main supporter"
+                required: true
+              - name: nl
+                type: string
+                label: Nederlands
+                description: The Dutch version. If you leave it empty, Dutch visitors see the English text.
+          - name: url
+            type: string
+            label: Website
+            description: "Paste their website link (optional). Example: https://www.example.com"
+            pattern: *a3
+          - name: logo
+            type: image
+            label: Logo
+            description: Their logo (optional).
+        list: true
+  - name: quotes
+    label: Quotes
+    type: file
+    path: src/content/quotes.json
+    format: json
+    fields:
+      - name: quotes
+        type: object
+        label: Quotes
+        description: What singers and visitors say. Drag to change the order.
+        fields:
+          - name: quote
+            type: object
+            label: Quote
+            description: "What the person said. Example: Singing together feels like coming home"
+            fields:
+              - name: en
+                type: text
+                label: English
+                description: "English text. What the person said. Example: Singing together feels like coming home"
+                required: true
+              - name: nl
+                type: text
+                label: Nederlands
+                description: The Dutch version. If you leave it empty, Dutch visitors see the English text.
+          - name: name
+            type: string
+            label: Name
+            description: "Who said it. Example: Layla"
+            required: true
+          - name: role
+            type: object
+            label: Their role
+            description: "Example: Soprano, TARAB Choir"
+            fields:
+              - name: en
+                type: string
+                label: English
+                description: "English text. Example: Soprano, TARAB Choir"
+                required: true
+              - name: nl
+                type: string
+                label: Nederlands
+                description: The Dutch version. If you leave it empty, Dutch visitors see the English text.
+        list: true
+  - name: homepage
+    label: Homepage
+    type: group
+    items:
+      - name: home-sections
+        label: Show or hide sections
+        type: file
+        path: src/content/home/sections.json
+        format: json
+        fields:
+          - name: tarab
+            type: boolean
+            label: What "tarab" means
+            description: "Switch off to hide this section and its menu link from the website. Example: on"
+            default: true
+          - name: who
+            type: boolean
+            label: Who we are
+            description: "Switch off to hide this section and its menu link from the website. Example: on"
+            default: true
+          - name: choir
+            type: boolean
+            label: The choir
+            description: "Switch off to hide this section and its menu link from the website. Example: on"
+            default: true
+          - name: rehearsal
+            type: boolean
+            label: In rehearsal
+            description: "Switch off to hide this section and its menu link from the website. Example: on"
+            default: true
+          - name: orchestra
+            type: boolean
+            label: The orchestra
+            description: "Switch off to hide this section and its menu link from the website. Example: on"
+            default: true
+          - name: concerts
+            type: boolean
+            label: Concerts
+            description: "Switch off to hide this section and its menu link from the website. Example: on"
+            default: true
+          - name: media
+            type: boolean
+            label: Videos ("Hear the choir")
+            description: "Switch off to hide this section and its menu link from the website. Example: on"
+            default: true
+          - name: gallery
+            type: boolean
+            label: Gallery
+            description: "Switch off to hide this section and its menu link from the website. Example: on"
+            default: true
+          - name: partners
+            type: boolean
+            label: Partners
+            description: "Switch off to hide this section and its menu link from the website. Example: on"
+            default: true
+      - name: home-hero
+        label: Opening screen
+        type: file
+        path: src/content/home/hero.json
+        format: json
+        fields:
+          - name: kicker
+            type: object
+            label: Small line above the headline
+            description: "Example: Choir and cultural foundation, Rotterdam"
+            fields:
+              - name: en
+                type: string
+                label: English
+                description: "English text. Example: Choir and cultural foundation, Rotterdam"
+                required: true
+              - name: nl
+                type: string
+                label: Nederlands
+                description: The Dutch version. If you leave it empty, Dutch visitors see the English text.
+          - name: title
+            type: object
+            label: Headline
+            description: The big headline on the first screen.
+            fields:
+              - name: text
+                type: object
+                label: Headline
+                description: "The full headline. Example: Rapture shines through us"
+                fields:
+                  - name: en
+                    type: string
+                    label: English
+                    description: "English text. The full headline. Example: Rapture shines through us"
+                    required: true
+                  - name: nl
+                    type: string
+                    label: Nederlands
+                    description: The Dutch version. If you leave it empty, Dutch visitors see the English text.
+              - name: accent
+                type: object
+                label: Gold word
+                description: "One word from the headline that is shown in gold. Copy it exactly. Example: through"
+                fields:
+                  - name: en
+                    type: string
+                    label: English
+                    description: "English text. One word from the headline that is shown in gold. Copy it exactly. Example: through"
+                    required: true
+                  - name: nl
+                    type: string
+                    label: Nederlands
+                    description: The Dutch version. If you leave it empty, Dutch visitors see the English text.
+          - name: sub
+            type: object
+            label: Intro line
+            description: "Shown under the headline. Type {voices} to show the number of singers in words. Example: Songs sung by {voices} voices"
+            fields:
+              - name: en
+                type: text
+                label: English
+                description: "English text. Shown under the headline. Type {voices} to show the number of singers in words. Example: Songs sung by {voices} voices"
+                required: true
+              - name: nl
+                type: text
+                label: Nederlands
+                description: The Dutch version. If you leave it empty, Dutch visitors see the English text.
+          - name: subPhone
+            type: object
+            label: Intro line on phones
+            description: "A shorter version for small screens. Example: Songs from Andalusia to the Middle East."
+            fields:
+              - name: en
+                type: string
+                label: English
+                description: "English text. A shorter version for small screens. Example: Songs from Andalusia to the Middle East."
+                required: true
+              - name: nl
+                type: string
+                label: Nederlands
+                description: The Dutch version. If you leave it empty, Dutch visitors see the English text.
+          - name: photo
+            type: object
+            label: Photo
+            description: Shown before the video starts, or instead of it.
+            required: true
+            fields: *a2
+          - &a4
+            name: loop
+            type: boolean
+            label: Play the concert video over this photo
+            description: "Switch off to show only the photo. Example: on"
+            default: true
+      - name: home-tarab
+        label: What "tarab" means
+        type: file
+        path: src/content/home/tarab.json
+        format: json
+        fields:
+          - name: gram
+            type: object
+            label: Word type
+            description: "Small line under the word. Example: noun, Arabic"
+            fields:
+              - name: en
+                type: string
+                label: English
+                description: "English text. Small line under the word. Example: noun, Arabic"
+                required: true
+              - name: nl
+                type: string
+                label: Nederlands
+                description: The Dutch version. If you leave it empty, Dutch visitors see the English text.
+          - name: senses
+            type: object
+            label: Meanings
+            description: "Each meaning of the word on its own line. Use the add button below for more. Example: Musical ecstasy"
+            fields:
+              - name: en
+                type: text
+                label: English
+                description: "English text. Each meaning of the word on its own line. Use the add button below for more. Example: Musical ecstasy"
+                required: true
+              - name: nl
+                type: text
+                label: Nederlands
+                description: The Dutch version. If you leave it empty, Dutch visitors see the English text.
+            list:
+              min: 1
+          - name: body
+            type: object
+            label: Text
+            description: "The explanation. Example: Tarab is the feeling that music lifts you."
+            fields:
+              - name: en
+                type: text
+                label: English
+                description: "English text. The explanation. Example: Tarab is the feeling that music lifts you."
+                required: true
+              - name: nl
+                type: text
+                label: Nederlands
+                description: The Dutch version. If you leave it empty, Dutch visitors see the English text.
+          - name: beam
+            type: image
+            label: Background light
+            description: A soft decorative light behind the text. Usually you do not need to change this.
+            required: true
+      - name: home-who
+        label: Who we are
+        type: file
+        path: src/content/home/who.json
+        format: json
+        fields:
+          - name: title
+            type: object
+            label: Section title
+            description: "Example: Who we are"
+            fields:
+              - name: en
+                type: string
+                label: English
+                description: "English text. Example: Who we are"
+                required: true
+              - name: nl
+                type: string
+                label: Nederlands
+                description: The Dutch version. If you leave it empty, Dutch visitors see the English text.
+          - name: statement
+            type: object
+            label: Statement
+            description: The large sentence at the top of the section.
+            fields:
+              - name: text
+                type: object
+                label: Headline
+                description: "The full headline. Example: Rapture shines through us"
+                fields:
+                  - name: en
+                    type: string
+                    label: English
+                    description: "English text. The full headline. Example: Rapture shines through us"
+                    required: true
+                  - name: nl
+                    type: string
+                    label: Nederlands
+                    description: The Dutch version. If you leave it empty, Dutch visitors see the English text.
+              - name: accent
+                type: object
+                label: Gold word
+                description: "One word from the headline that is shown in gold. Copy it exactly. Example: through"
+                fields:
+                  - name: en
+                    type: string
+                    label: English
+                    description: "English text. One word from the headline that is shown in gold. Copy it exactly. Example: through"
+                    required: true
+                  - name: nl
+                    type: string
+                    label: Nederlands
+                    description: The Dutch version. If you leave it empty, Dutch visitors see the English text.
+          - name: body
+            type: object
+            label: Text
+            description: Who TARAB is.
+            fields:
+              - name: en
+                type: text
+                label: English
+                description: English text. Who TARAB is.
+                required: true
+              - name: nl
+                type: text
+                label: Nederlands
+                description: The Dutch version. If you leave it empty, Dutch visitors see the English text.
+          - name: focus
+            type: object
+            label: What we focus on
+            description: "One or two sentences. Example: We bring old music to new ears."
+            fields:
+              - name: en
+                type: text
+                label: English
+                description: "English text. One or two sentences. Example: We bring old music to new ears."
+                required: true
+              - name: nl
+                type: text
+                label: Nederlands
+                description: The Dutch version. If you leave it empty, Dutch visitors see the English text.
+          - name: photo
+            type: object
+            label: Photo
+            description: Shown with this section.
+            required: true
+            fields: *a2
+          - *a4
+          - name: repertoireTitle
+            type: object
+            label: Title of the song list
+            description: "Example: Our repertoire"
+            fields:
+              - name: en
+                type: string
+                label: English
+                description: "English text. Example: Our repertoire"
+                required: true
+              - name: nl
+                type: string
+                label: Nederlands
+                description: The Dutch version. If you leave it empty, Dutch visitors see the English text.
+          - name: repertoire
+            type: object
+            label: Songs and styles
+            description: "One line for each style or song. Use the add button below for more. Example: Andalusian muwashahat"
+            fields:
+              - name: en
+                type: string
+                label: English
+                description: "English text. One line for each style or song. Use the add button below for more. Example: Andalusian muwashahat"
+                required: true
+              - name: nl
+                type: string
+                label: Nederlands
+                description: The Dutch version. If you leave it empty, Dutch visitors see the English text.
+            list: true
+      - name: home-maestro
+        label: The Maestro
+        type: file
+        path: src/content/home/maestro.json
+        format: json
+        fields:
+          - name: label
+            type: object
+            label: Small label
+            description: "Example: The Maestro"
+            fields:
+              - name: en
+                type: string
+                label: English
+                description: "English text. Example: The Maestro"
+                required: true
+              - name: nl
+                type: string
+                label: Nederlands
+                description: The Dutch version. If you leave it empty, Dutch visitors see the English text.
+          - name: title
+            type: object
+            label: Headline
+            description: The headline of this section.
+            fields:
+              - name: text
+                type: object
+                label: Headline
+                description: "The full headline. Example: Rapture shines through us"
+                fields:
+                  - name: en
+                    type: string
+                    label: English
+                    description: "English text. The full headline. Example: Rapture shines through us"
+                    required: true
+                  - name: nl
+                    type: string
+                    label: Nederlands
+                    description: The Dutch version. If you leave it empty, Dutch visitors see the English text.
+              - name: accent
+                type: object
+                label: Gold word
+                description: "One word from the headline that is shown in gold. Copy it exactly. Example: through"
+                fields:
+                  - name: en
+                    type: string
+                    label: English
+                    description: "English text. One word from the headline that is shown in gold. Copy it exactly. Example: through"
+                    required: true
+                  - name: nl
+                    type: string
+                    label: Nederlands
+                    description: The Dutch version. If you leave it empty, Dutch visitors see the English text.
+          - name: intro
+            type: object
+            label: Short introduction
+            description: "Always visible. Example: Majed Sarai Edin is a conductor and composer."
+            fields:
+              - name: en
+                type: text
+                label: English
+                description: "English text. Always visible. Example: Majed Sarai Edin is a conductor and composer."
+                required: true
+              - name: nl
+                type: text
+                label: Nederlands
+                description: The Dutch version. If you leave it empty, Dutch visitors see the English text.
+          - name: more
+            type: object
+            label: More of his story
+            description: Extra paragraphs, shown behind "Read his full story" on phones. Use the add button below for another paragraph.
+            fields:
+              - name: en
+                type: text
+                label: English
+                description: English text. Extra paragraphs, shown behind "Read his full story" on phones. Use the add button below for another paragraph.
+                required: true
+              - name: nl
+                type: text
+                label: Nederlands
+                description: The Dutch version. If you leave it empty, Dutch visitors see the English text.
+            list: true
+          - name: portrait
+            type: object
+            label: Portrait
+            description: A photo of the Maestro.
+            required: true
+            fields: *a2
+          - name: careerTitle
+            type: object
+            label: Title of the career list
+            description: "Example: Career"
+            fields:
+              - name: en
+                type: string
+                label: English
+                description: "English text. Example: Career"
+                required: true
+              - name: nl
+                type: string
+                label: Nederlands
+                description: The Dutch version. If you leave it empty, Dutch visitors see the English text.
+          - name: timeline
+            type: object
+            label: Career
+            description: The career, step by step. Drag to change the order.
+            fields:
+              - name: from
+                type: number
+                label: From year
+                description: "The year it started. Example: 1998"
+                required: true
+                options:
+                  min: 1900
+                  max: 2100
+              - name: to
+                type: number
+                label: To year
+                description: "The year it ended. Leave empty if it continues. Example: 2004"
+                options:
+                  min: 1900
+                  max: 2100
+              - name: label
+                type: object
+                label: What happened
+                description: "Example: Studied at the conservatory in Damascus"
+                fields:
+                  - name: en
+                    type: string
+                    label: English
+                    description: "English text. Example: Studied at the conservatory in Damascus"
+                    required: true
+                  - name: nl
+                    type: string
+                    label: Nederlands
+                    description: The Dutch version. If you leave it empty, Dutch visitors see the English text.
+            list: true
+          - name: starsTitle
+            type: object
+            label: Title of the "shared the stage with" list
+            description: "Example: Shared the stage with"
+            fields:
+              - name: en
+                type: string
+                label: English
+                description: "English text. Example: Shared the stage with"
+                required: true
+              - name: nl
+                type: string
+                label: Nederlands
+                description: The Dutch version. If you leave it empty, Dutch visitors see the English text.
+          - name: stars
+            type: string
+            label: Names
+            description: "One name per line. Use the add button below for more. Example: Marcel Khalife"
+            list: true
+          - name: play
+            type: object
+            label: The Maestro plays
+            description: The small block above the Maestro videos.
+            fields:
+              - name: title
+                type: object
+                label: Headline
+                description: The headline of this block.
+                fields:
+                  - name: text
+                    type: object
+                    label: Headline
+                    description: "The full headline. Example: Rapture shines through us"
+                    fields:
+                      - name: en
+                        type: string
+                        label: English
+                        description: "English text. The full headline. Example: Rapture shines through us"
+                        required: true
+                      - name: nl
+                        type: string
+                        label: Nederlands
+                        description: The Dutch version. If you leave it empty, Dutch visitors see the English text.
+                  - name: accent
+                    type: object
+                    label: Gold word
+                    description: "One word from the headline that is shown in gold. Copy it exactly. Example: through"
+                    fields:
+                      - name: en
+                        type: string
+                        label: English
+                        description: "English text. One word from the headline that is shown in gold. Copy it exactly. Example: through"
+                        required: true
+                      - name: nl
+                        type: string
+                        label: Nederlands
+                        description: The Dutch version. If you leave it empty, Dutch visitors see the English text.
+              - name: lead
+                type: object
+                label: Intro
+                description: One or two sentences.
+                fields:
+                  - name: en
+                    type: text
+                    label: English
+                    description: English text. One or two sentences.
+                    required: true
+                  - name: nl
+                    type: text
+                    label: Nederlands
+                    description: The Dutch version. If you leave it empty, Dutch visitors see the English text.
+              - name: photo
+                type: object
+                label: Photo
+                description: Shown with this block.
+                required: true
+                fields: *a2
+          - name: work
+            type: object
+            label: At work
+            description: The "at work" photos.
+            fields:
+              - name: title
+                type: object
+                label: Headline
+                description: The headline of this block.
+                fields:
+                  - name: text
+                    type: object
+                    label: Headline
+                    description: "The full headline. Example: Rapture shines through us"
+                    fields:
+                      - name: en
+                        type: string
+                        label: English
+                        description: "English text. The full headline. Example: Rapture shines through us"
+                        required: true
+                      - name: nl
+                        type: string
+                        label: Nederlands
+                        description: The Dutch version. If you leave it empty, Dutch visitors see the English text.
+                  - name: accent
+                    type: object
+                    label: Gold word
+                    description: "One word from the headline that is shown in gold. Copy it exactly. Example: through"
+                    fields:
+                      - name: en
+                        type: string
+                        label: English
+                        description: "English text. One word from the headline that is shown in gold. Copy it exactly. Example: through"
+                        required: true
+                      - name: nl
+                        type: string
+                        label: Nederlands
+                        description: The Dutch version. If you leave it empty, Dutch visitors see the English text.
+              - name: items
+                type: object
+                label: Photos
+                description: Photos of the Maestro at work. Drag to change the order.
+                fields:
+                  - name: photo
+                    type: object
+                    label: Photo
+                    description: The photo.
+                    required: true
+                    fields: *a2
+                  - name: when
+                    type: object
+                    label: When
+                    description: "Example: Rehearsal, 2024"
+                    fields:
+                      - name: en
+                        type: string
+                        label: English
+                        description: "English text. Example: Rehearsal, 2024"
+                        required: true
+                      - name: nl
+                        type: string
+                        label: Nederlands
+                        description: The Dutch version. If you leave it empty, Dutch visitors see the English text.
+                list: true
+      - name: home-choir
+        label: The choir
+        type: file
+        path: src/content/home/choir.json
+        format: json
+        fields:
+          - name: voices
+            type: number
+            label: Number of voices
+            description: "How many singers are in the choir. Example: 40"
+            required: true
+            options:
+              min: 1
+          - name: voicesLine
+            type: object
+            label: Line about the voices
+            description: "Example: voices, one sound"
+            fields:
+              - name: en
+                type: string
+                label: English
+                description: "English text. Example: voices, one sound"
+                required: true
+              - name: nl
+                type: string
+                label: Nederlands
+                description: The Dutch version. If you leave it empty, Dutch visitors see the English text.
+          - name: title
+            type: object
+            label: Title
+            description: "Example: The TARAB Choir"
+            fields:
+              - name: en
+                type: string
+                label: English
+                description: "English text. Example: The TARAB Choir"
+                required: true
+              - name: nl
+                type: string
+                label: Nederlands
+                description: The Dutch version. If you leave it empty, Dutch visitors see the English text.
+          - name: panorama
+            type: object
+            label: Wide photo
+            description: The wide photo of the choir.
+            required: true
+            fields: *a2
+          - name: body
+            type: object
+            label: Text
+            description: About the choir.
+            fields:
+              - name: en
+                type: text
+                label: English
+                description: English text. About the choir.
+                required: true
+              - name: nl
+                type: text
+                label: Nederlands
+                description: The Dutch version. If you leave it empty, Dutch visitors see the English text.
+          - name: groupPhoto
+            type: object
+            label: Group photo
+            description: A photo of the whole group.
+            required: true
+            fields: *a2
+          - name: dressPhoto
+            type: object
+            label: Photo of the dresses
+            description: A close-up of the costumes.
+            required: true
+            fields: *a2
+      - name: home-rehearsal
+        label: In rehearsal
+        type: file
+        path: src/content/home/rehearsal.json
+        format: json
+        fields:
+          - name: title
+            type: object
+            label: Headline
+            description: The headline of this section.
+            fields:
+              - name: text
+                type: object
+                label: Headline
+                description: "The full headline. Example: Rapture shines through us"
+                fields:
+                  - name: en
+                    type: string
+                    label: English
+                    description: "English text. The full headline. Example: Rapture shines through us"
+                    required: true
+                  - name: nl
+                    type: string
+                    label: Nederlands
+                    description: The Dutch version. If you leave it empty, Dutch visitors see the English text.
+              - name: accent
+                type: object
+                label: Gold word
+                description: "One word from the headline that is shown in gold. Copy it exactly. Example: through"
+                fields:
+                  - name: en
+                    type: string
+                    label: English
+                    description: "English text. One word from the headline that is shown in gold. Copy it exactly. Example: through"
+                    required: true
+                  - name: nl
+                    type: string
+                    label: Nederlands
+                    description: The Dutch version. If you leave it empty, Dutch visitors see the English text.
+          - name: lead
+            type: object
+            label: Intro
+            description: One or two sentences.
+            fields:
+              - name: en
+                type: text
+                label: English
+                description: English text. One or two sentences.
+                required: true
+              - name: nl
+                type: text
+                label: Nederlands
+                description: The Dutch version. If you leave it empty, Dutch visitors see the English text.
+          - name: body
+            type: object
+            label: Text
+            description: About the rehearsals.
+            fields:
+              - name: en
+                type: text
+                label: English
+                description: English text. About the rehearsals.
+                required: true
+              - name: nl
+                type: text
+                label: Nederlands
+                description: The Dutch version. If you leave it empty, Dutch visitors see the English text.
+          - name: mainPhoto
+            type: object
+            label: Main photo
+            description: The large photo.
+            required: true
+            fields: *a2
+          - name: secondPhoto
+            type: object
+            label: Second photo
+            description: The smaller photo.
+            required: true
+            fields: *a2
+      - name: home-orchestra
+        label: The orchestra
+        type: file
+        path: src/content/home/orchestra.json
+        format: json
+        fields:
+          - name: title
+            type: object
+            label: Headline
+            description: The headline of this section.
+            fields:
+              - name: text
+                type: object
+                label: Headline
+                description: "The full headline. Example: Rapture shines through us"
+                fields:
+                  - name: en
+                    type: string
+                    label: English
+                    description: "English text. The full headline. Example: Rapture shines through us"
+                    required: true
+                  - name: nl
+                    type: string
+                    label: Nederlands
+                    description: The Dutch version. If you leave it empty, Dutch visitors see the English text.
+              - name: accent
+                type: object
+                label: Gold word
+                description: "One word from the headline that is shown in gold. Copy it exactly. Example: through"
+                fields:
+                  - name: en
+                    type: string
+                    label: English
+                    description: "English text. One word from the headline that is shown in gold. Copy it exactly. Example: through"
+                    required: true
+                  - name: nl
+                    type: string
+                    label: Nederlands
+                    description: The Dutch version. If you leave it empty, Dutch visitors see the English text.
+          - name: body
+            type: object
+            label: Text
+            description: About the TARAB Orchestra.
+            fields:
+              - name: en
+                type: text
+                label: English
+                description: English text. About the TARAB Orchestra.
+                required: true
+              - name: nl
+                type: text
+                label: Nederlands
+                description: The Dutch version. If you leave it empty, Dutch visitors see the English text.
+          - name: photos
+            type: object
+            label: Photos
+            description: The photo strip. Drag to change the order.
+            fields: *a2
+            list: true
+      - name: home-concerts
+        label: Concerts section text
+        type: file
+        path: src/content/home/concerts.json
+        format: json
+        fields:
+          - name: title
+            type: object
+            label: Headline
+            description: The headline above the concert list. The concerts themselves come from "Concerts".
+            fields:
+              - name: text
+                type: object
+                label: Headline
+                description: "The full headline. Example: Rapture shines through us"
+                fields:
+                  - name: en
+                    type: string
+                    label: English
+                    description: "English text. The full headline. Example: Rapture shines through us"
+                    required: true
+                  - name: nl
+                    type: string
+                    label: Nederlands
+                    description: The Dutch version. If you leave it empty, Dutch visitors see the English text.
+              - name: accent
+                type: object
+                label: Gold word
+                description: "One word from the headline that is shown in gold. Copy it exactly. Example: through"
+                fields:
+                  - name: en
+                    type: string
+                    label: English
+                    description: "English text. One word from the headline that is shown in gold. Copy it exactly. Example: through"
+                    required: true
+                  - name: nl
+                    type: string
+                    label: Nederlands
+                    description: The Dutch version. If you leave it empty, Dutch visitors see the English text.
+          - name: intro
+            type: object
+            label: Intro
+            description: "Example: Past and upcoming concerts."
+            fields:
+              - name: en
+                type: text
+                label: English
+                description: "English text. Example: Past and upcoming concerts."
+                required: true
+              - name: nl
+                type: text
+                label: Nederlands
+                description: The Dutch version. If you leave it empty, Dutch visitors see the English text.
+      - name: home-media
+        label: Videos section text
+        type: file
+        path: src/content/home/media.json
+        format: json
+        fields:
+          - name: title
+            type: object
+            label: Headline
+            description: The headline above the videos. The videos themselves come from "Videos".
+            fields:
+              - name: text
+                type: object
+                label: Headline
+                description: "The full headline. Example: Rapture shines through us"
+                fields:
+                  - name: en
+                    type: string
+                    label: English
+                    description: "English text. The full headline. Example: Rapture shines through us"
+                    required: true
+                  - name: nl
+                    type: string
+                    label: Nederlands
+                    description: The Dutch version. If you leave it empty, Dutch visitors see the English text.
+              - name: accent
+                type: object
+                label: Gold word
+                description: "One word from the headline that is shown in gold. Copy it exactly. Example: through"
+                fields:
+                  - name: en
+                    type: string
+                    label: English
+                    description: "English text. One word from the headline that is shown in gold. Copy it exactly. Example: through"
+                    required: true
+                  - name: nl
+                    type: string
+                    label: Nederlands
+                    description: The Dutch version. If you leave it empty, Dutch visitors see the English text.
+          - name: body
+            type: object
+            label: Text
+            description: Intro under the headline.
+            fields:
+              - name: en
+                type: text
+                label: English
+                description: English text. Intro under the headline.
+                required: true
+              - name: nl
+                type: text
+                label: Nederlands
+                description: The Dutch version. If you leave it empty, Dutch visitors see the English text.
+          - name: stageTitle
+            type: object
+            label: Title of the video block
+            description: "Example: On stage"
+            fields:
+              - name: en
+                type: string
+                label: English
+                description: "English text. Example: On stage"
+                required: true
+              - name: nl
+                type: string
+                label: Nederlands
+                description: The Dutch version. If you leave it empty, Dutch visitors see the English text.
+          - name: stageLead
+            type: object
+            label: Intro of the video block
+            description: One sentence.
+            fields:
+              - name: en
+                type: text
+                label: English
+                description: English text. One sentence.
+                required: true
+              - name: nl
+                type: text
+                label: Nederlands
+                description: The Dutch version. If you leave it empty, Dutch visitors see the English text.
+      - name: home-gallery
+        label: Gallery section text
+        type: file
+        path: src/content/home/gallery.json
+        format: json
+        fields:
+          - name: title
+            type: object
+            label: Headline
+            description: The headline above the photos. The photos themselves come from "Photos".
+            fields:
+              - name: text
+                type: object
+                label: Headline
+                description: "The full headline. Example: Rapture shines through us"
+                fields:
+                  - name: en
+                    type: string
+                    label: English
+                    description: "English text. The full headline. Example: Rapture shines through us"
+                    required: true
+                  - name: nl
+                    type: string
+                    label: Nederlands
+                    description: The Dutch version. If you leave it empty, Dutch visitors see the English text.
+              - name: accent
+                type: object
+                label: Gold word
+                description: "One word from the headline that is shown in gold. Copy it exactly. Example: through"
+                fields:
+                  - name: en
+                    type: string
+                    label: English
+                    description: "English text. One word from the headline that is shown in gold. Copy it exactly. Example: through"
+                    required: true
+                  - name: nl
+                    type: string
+                    label: Nederlands
+                    description: The Dutch version. If you leave it empty, Dutch visitors see the English text.
+      - name: home-partners
+        label: Partners section text
+        type: file
+        path: src/content/home/partners.json
+        format: json
+        fields:
+          - name: title
+            type: object
+            label: Title
+            description: "Example: Our partners"
+            fields:
+              - name: en
+                type: string
+                label: English
+                description: "English text. Example: Our partners"
+                required: true
+              - name: nl
+                type: string
+                label: Nederlands
+                description: The Dutch version. If you leave it empty, Dutch visitors see the English text.
+          - name: lead
+            type: object
+            label: Intro
+            description: "Type {Partners} to show the number of partners in words. Example: {Partners} organisations support us"
+            fields:
+              - name: en
+                type: text
+                label: English
+                description: "English text. Type {Partners} to show the number of partners in words. Example: {Partners} organisations support us"
+                required: true
+              - name: nl
+                type: text
+                label: Nederlands
+                description: The Dutch version. If you leave it empty, Dutch visitors see the English text.
+          - name: photo
+            type: object
+            label: Photo
+            description: Shown with this section.
+            required: true
+            fields: *a2
+      - name: home-contact
+        label: Contact section text
+        type: file
+        path: src/content/home/contact.json
+        format: json
+        fields:
+          - name: title
+            type: object
+            label: Headline
+            description: The headline of the contact section. Email and phone come from "Settings".
+            fields:
+              - name: text
+                type: object
+                label: Headline
+                description: "The full headline. Example: Rapture shines through us"
+                fields:
+                  - name: en
+                    type: string
+                    label: English
+                    description: "English text. The full headline. Example: Rapture shines through us"
+                    required: true
+                  - name: nl
+                    type: string
+                    label: Nederlands
+                    description: The Dutch version. If you leave it empty, Dutch visitors see the English text.
+              - name: accent
+                type: object
+                label: Gold word
+                description: "One word from the headline that is shown in gold. Copy it exactly. Example: through"
+                fields:
+                  - name: en
+                    type: string
+                    label: English
+                    description: "English text. One word from the headline that is shown in gold. Copy it exactly. Example: through"
+                    required: true
+                  - name: nl
+                    type: string
+                    label: Nederlands
+                    description: The Dutch version. If you leave it empty, Dutch visitors see the English text.
+          - name: lead
+            type: object
+            label: Intro
+            description: "Example: We would love to hear from you."
+            fields:
+              - name: en
+                type: text
+                label: English
+                description: "English text. Example: We would love to hear from you."
+                required: true
+              - name: nl
+                type: text
+                label: Nederlands
+                description: The Dutch version. If you leave it empty, Dutch visitors see the English text.
+          - name: place
+            type: object
+            label: Where we are
+            description: "Example: Based in Rotterdam, performing everywhere"
+            fields:
+              - name: en
+                type: string
+                label: English
+                description: "English text. Example: Based in Rotterdam, performing everywhere"
+                required: true
+              - name: nl
+                type: string
+                label: Nederlands
+                description: The Dutch version. If you leave it empty, Dutch visitors see the English text.
+  - name: pages
+    label: Pages
+    type: group
+    items:
+      - name: page-anbi
+        label: ANBI information
+        type: file
+        path: src/content/pages/anbi.json
+        format: json
+        fields:
+          - name: title
+            type: object
+            label: Page title
+            description: "Example: Privacy"
+            fields:
+              - name: en
+                type: string
+                label: English
+                description: "English text. Example: Privacy"
+                required: true
+              - name: nl
+                type: string
+                label: Nederlands
+                description: The Dutch version. If you leave it empty, Dutch visitors see the English text.
+          - name: body
+            type: object
+            label: Page text
+            description: Write the text of the page. Use the bar above for headings, bold, links and lists.
+            fields:
+              - name: en
+                type: rich-text
+                label: English
+                description: English text. Write the text of the page. Use the bar above for headings, bold, links and lists.
+                required: true
+                options: &a5
+                  format: html
+              - name: nl
+                type: rich-text
+                label: Nederlands
+                description: The Dutch version. If you leave it empty, Dutch visitors see the English text.
+                options: *a5
+      - name: page-privacy
+        label: Privacy
+        type: file
+        path: src/content/pages/privacy.json
+        format: json
+        fields:
+          - name: title
+            type: object
+            label: Page title
+            description: "Example: Privacy"
+            fields:
+              - name: en
+                type: string
+                label: English
+                description: "English text. Example: Privacy"
+                required: true
+              - name: nl
+                type: string
+                label: Nederlands
+                description: The Dutch version. If you leave it empty, Dutch visitors see the English text.
+          - name: body
+            type: object
+            label: Page text
+            description: Write the text of the page. Use the bar above for headings, bold, links and lists.
+            fields:
+              - name: en
+                type: rich-text
+                label: English
+                description: English text. Write the text of the page. Use the bar above for headings, bold, links and lists.
+                required: true
+                options: &a6
+                  format: html
+              - name: nl
+                type: rich-text
+                label: Nederlands
+                description: The Dutch version. If you leave it empty, Dutch visitors see the English text.
+                options: *a6
+  - name: settings
+    label: Settings
+    type: file
+    path: src/content/settings.json
+    format: json
+    fields:
+      - name: orgName
+        type: string
+        label: Name of the organisation
+        description: "Example: TARAB Arts"
+        required: true
+      - name: legalName
+        type: string
+        label: Official name of the foundation
+        description: "Example: Stichting TARAB"
+        required: true
+      - name: email
+        type: string
+        label: Email address
+        description: "Shown on the website. Example: info@tarabarts.com"
+        required: true
+        pattern:
+          regex: ^\S+@\S+\.\S+$
+          message: Fill in a valid email address
+      - name: phone
+        type: object
+        label: Phone number
+        description: The number visitors can call.
+        fields:
+          - name: display
+            type: string
+            label: Phone number as shown
+            description: "Write it as people should read it. Example: +31 6 40764788"
+            required: true
+          - name: e164
+            type: string
+            label: Phone number for tapping
+            description: "The same number without spaces, starting with +. Example: +31640764788"
+            required: true
+            pattern:
+              regex: ^\+\d{8,15}$
+              message: Write it like +31640764788, with no spaces
+      - name: city
+        type: string
+        label: City
+        description: "Example: Rotterdam"
+        required: true
+      - name: country
+        type: string
+        label: Country code
+        description: "The two-letter code. Example: NL"
+        default: NL
+        pattern:
+          regex: ^[A-Z]{2}$
+          message: Use two capital letters, like NL
+      - name: founder
+        type: object
+        label: Founder
+        description: The founder and chief conductor.
+        fields:
+          - name: name
+            type: string
+            label: Name
+            description: "Example: Majed Sarai Edin"
+            required: true
+          - name: jobTitle
+            type: string
+            label: Job title
+            description: "Example: Chief conductor"
+          - name: role
+            type: string
+            label: Role in the foundation
+            description: "Example: Founder and chief conductor"
+      - name: foundingYear
+        type: number
+        label: Year founded
+        description: "Example: 2022"
+        options:
+          min: 1900
+          max: 2100
+      - name: socials
+        type: object
+        label: Social media
+        description: Links to your pages on social media. Use the add button below for another one.
+        fields:
+          - name: label
+            type: string
+            label: Name
+            description: "Example: Facebook"
+            required: true
+          - name: url
+            type: string
+            label: Link
+            description: "Paste the full link. Example: https://www.facebook.com/tarabarts"
+            required: true
+            pattern:
+              regex: ^https?://\S+$
+              message: Paste the full link, starting with https://
+        list: true
+      - name: otherProfiles
+        type: string
+        label: Other websites about TARAB
+        description: "Links to other pages about TARAB, one per line. Example: https://www.youtube.com/@tarab6560"
+        pattern: *a3
+        list: true
+      - name: youtubeChannel
+        type: string
+        label: YouTube channel link
+        description: "Paste the full link of the YouTube channel. Example: https://www.youtube.com/@majedsaraydeen7241"
+        required: true
+        pattern:
+          regex: ^https?://\S+$
+          message: Paste the full link, starting with https://
+      - name: genres
+        type: string
+        label: Music styles
+        description: "The styles of music you perform, one per line. Example: Andalusian"
+        list: true
+      - name: seo
+        type: object
+        label: Google and sharing
+        description: How the website looks in Google and when shared on WhatsApp or Facebook.
+        fields:
+          - name: title
+            type: object
+            label: Title in Google
+            description: "Keep it under 60 characters. Example: TARAB Arts, choir from Rotterdam"
+            fields:
+              - name: en
+                type: string
+                label: English
+                description: "English text. Keep it under 60 characters. Example: TARAB Arts, choir from Rotterdam"
+                required: true
+              - name: nl
+                type: string
+                label: Nederlands
+                description: The Dutch version. If you leave it empty, Dutch visitors see the English text.
+          - name: description
+            type: object
+            label: Description in Google
+            description: "One or two sentences. Example: A choir singing the music of the Middle East and Andalusia"
+            fields:
+              - name: en
+                type: text
+                label: English
+                description: "English text. One or two sentences. Example: A choir singing the music of the Middle East and Andalusia"
+                required: true
+              - name: nl
+                type: text
+                label: Nederlands
+                description: The Dutch version. If you leave it empty, Dutch visitors see the English text.
+          - name: shareTitle
+            type: object
+            label: Title when shared
+            description: "Example: TARAB Arts"
+            fields:
+              - name: en
+                type: string
+                label: English
+                description: "English text. Example: TARAB Arts"
+                required: true
+              - name: nl
+                type: string
+                label: Nederlands
+                description: The Dutch version. If you leave it empty, Dutch visitors see the English text.
+          - name: shareDescription
+            type: object
+            label: Description when shared
+            description: One sentence.
+            fields:
+              - name: en
+                type: text
+                label: English
+                description: English text. One sentence.
+                required: true
+              - name: nl
+                type: text
+                label: Nederlands
+                description: The Dutch version. If you leave it empty, Dutch visitors see the English text.
+      - name: ogImage
+        type: object
+        label: Photo when shared
+        description: The photo shown when the website is shared on WhatsApp or Facebook.
+        required: true
+        fields: *a2
+      - name: credits
+        type: object
+        label: Credits
+        description: "Photo and website credits shown in the footer (optional). Example: Photos by Anna de Vries"
+        fields:
+          - name: en
+            type: string
+            label: English
+            description: "English text. Photo and website credits shown in the footer (optional). Example: Photos by Anna de Vries"
+          - name: nl
+            type: string
+            label: Nederlands
+            description: The Dutch version. If you leave it empty, Dutch visitors see the English text.
+  - name: ui
+    label: Buttons and labels
+    type: file
+    path: src/content/ui.json
+    format: json
+    fields:
+      - name: nav
+        type: object
+        label: Top menu
+        description: Texts of buttons and labels in the "Top menu" part of the website.
+        fields:
+          - name: next
+            type: object
+            label: Next concert
+            description: "The text of this label on the website. Example: Next concert"
+            fields:
+              - name: en
+                type: string
+                label: English
+                description: "English text. The text of this label on the website. Example: Next concert"
+                required: true
+              - name: nl
+                type: string
+                label: Nederlands
+                description: The Dutch version. If you leave it empty, Dutch visitors see the English text.
+          - name: about
+            type: object
+            label: About
+            description: "The text of this label on the website. Example: About"
+            fields:
+              - name: en
+                type: string
+                label: English
+                description: "English text. The text of this label on the website. Example: About"
+                required: true
+              - name: nl
+                type: string
+                label: Nederlands
+                description: The Dutch version. If you leave it empty, Dutch visitors see the English text.
+          - name: maestro
+            type: object
+            label: Maestro
+            description: "The text of this label on the website. Example: Maestro"
+            fields:
+              - name: en
+                type: string
+                label: English
+                description: "English text. The text of this label on the website. Example: Maestro"
+                required: true
+              - name: nl
+                type: string
+                label: Nederlands
+                description: The Dutch version. If you leave it empty, Dutch visitors see the English text.
+          - name: choir
+            type: object
+            label: Choir
+            description: "The text of this label on the website. Example: Choir"
+            fields:
+              - name: en
+                type: string
+                label: English
+                description: "English text. The text of this label on the website. Example: Choir"
+                required: true
+              - name: nl
+                type: string
+                label: Nederlands
+                description: The Dutch version. If you leave it empty, Dutch visitors see the English text.
+          - name: orchestra
+            type: object
+            label: Orchestra
+            description: "The text of this label on the website. Example: Orchestra"
+            fields:
+              - name: en
+                type: string
+                label: English
+                description: "English text. The text of this label on the website. Example: Orchestra"
+                required: true
+              - name: nl
+                type: string
+                label: Nederlands
+                description: The Dutch version. If you leave it empty, Dutch visitors see the English text.
+          - name: concerts
+            type: object
+            label: Concerts
+            description: "The text of this label on the website. Example: Concerts"
+            fields:
+              - name: en
+                type: string
+                label: English
+                description: "English text. The text of this label on the website. Example: Concerts"
+                required: true
+              - name: nl
+                type: string
+                label: Nederlands
+                description: The Dutch version. If you leave it empty, Dutch visitors see the English text.
+          - name: media
+            type: object
+            label: Videos
+            description: "The text of this label on the website. Example: Media"
+            fields:
+              - name: en
+                type: string
+                label: English
+                description: "English text. The text of this label on the website. Example: Media"
+                required: true
+              - name: nl
+                type: string
+                label: Nederlands
+                description: The Dutch version. If you leave it empty, Dutch visitors see the English text.
+          - name: partners
+            type: object
+            label: Partners
+            description: "The text of this label on the website. Example: Partners"
+            fields:
+              - name: en
+                type: string
+                label: English
+                description: "English text. The text of this label on the website. Example: Partners"
+                required: true
+              - name: nl
+                type: string
+                label: Nederlands
+                description: The Dutch version. If you leave it empty, Dutch visitors see the English text.
+          - name: contact
+            type: object
+            label: Contact
+            description: "The text of this label on the website. Example: Contact"
+            fields:
+              - name: en
+                type: string
+                label: English
+                description: "English text. The text of this label on the website. Example: Contact"
+                required: true
+              - name: nl
+                type: string
+                label: Nederlands
+                description: The Dutch version. If you leave it empty, Dutch visitors see the English text.
+          - name: menu
+            type: object
+            label: Menu button
+            description: "The text of this label on the website. Example: Menu"
+            fields:
+              - name: en
+                type: string
+                label: English
+                description: "English text. The text of this label on the website. Example: Menu"
+                required: true
+              - name: nl
+                type: string
+                label: Nederlands
+                description: The Dutch version. If you leave it empty, Dutch visitors see the English text.
+          - name: close
+            type: object
+            label: Close button
+            description: "The text of this label on the website. Example: Close"
+            fields:
+              - name: en
+                type: string
+                label: English
+                description: "English text. The text of this label on the website. Example: Close"
+                required: true
+              - name: nl
+                type: string
+                label: Nederlands
+                description: The Dutch version. If you leave it empty, Dutch visitors see the English text.
+      - name: hero
+        type: object
+        label: Opening screen
+        description: Texts of buttons and labels in the "Opening screen" part of the website.
+        fields:
+          - name: next
+            type: object
+            label: Label for the next concert
+            description: "The text of this label on the website. Example: Next concert"
+            fields:
+              - name: en
+                type: string
+                label: English
+                description: "English text. The text of this label on the website. Example: Next concert"
+                required: true
+              - name: nl
+                type: string
+                label: Nederlands
+                description: The Dutch version. If you leave it empty, Dutch visitors see the English text.
+          - name: past
+            type: object
+            label: Label when there is no next concert
+            description: "The text of this label on the website. Example: Past concerts"
+            fields:
+              - name: en
+                type: string
+                label: English
+                description: "English text. The text of this label on the website. Example: Past concerts"
+                required: true
+              - name: nl
+                type: string
+                label: Nederlands
+                description: The Dutch version. If you leave it empty, Dutch visitors see the English text.
+          - name: hintPointer
+            type: object
+            label: Scroll hint on computers
+            description: "The text of this label on the website. Example: Run your pointer across the strings"
+            fields:
+              - name: en
+                type: string
+                label: English
+                description: "English text. The text of this label on the website. Example: Run your pointer across the strings"
+                required: true
+              - name: nl
+                type: string
+                label: Nederlands
+                description: The Dutch version. If you leave it empty, Dutch visitors see the English text.
+          - name: hintTouch
+            type: object
+            label: Scroll hint on phones
+            description: "The text of this label on the website. Example: Tap a string"
+            fields:
+              - name: en
+                type: string
+                label: English
+                description: "English text. The text of this label on the website. Example: Tap a string"
+                required: true
+              - name: nl
+                type: string
+                label: Nederlands
+                description: The Dutch version. If you leave it empty, Dutch visitors see the English text.
+      - name: next
+        type: object
+        label: Next concert band
+        description: Texts of buttons and labels in the "Next concert band" part of the website.
+        fields:
+          - name: title
+            type: object
+            label: Title of the band
+            description: "The text of this label on the website. Example: Next on stage"
+            fields:
+              - name: en
+                type: string
+                label: English
+                description: "English text. The text of this label on the website. Example: Next on stage"
+                required: true
+              - name: nl
+                type: string
+                label: Nederlands
+                description: The Dutch version. If you leave it empty, Dutch visitors see the English text.
+          - name: tickets
+            type: object
+            label: Tickets button
+            description: "The text of this label on the website. Example: Tickets for {date}"
+            fields:
+              - name: en
+                type: string
+                label: English
+                description: "English text. The text of this label on the website. Example: Tickets for {date}"
+                required: true
+              - name: nl
+                type: string
+                label: Nederlands
+                description: The Dutch version. If you leave it empty, Dutch visitors see the English text.
+          - name: ticketLink
+            type: object
+            label: Tickets link text
+            description: "The text of this label on the website. Example: Tickets"
+            fields:
+              - name: en
+                type: string
+                label: English
+                description: "English text. The text of this label on the website. Example: Tickets"
+                required: true
+              - name: nl
+                type: string
+                label: Nederlands
+                description: The Dutch version. If you leave it empty, Dutch visitors see the English text.
+          - name: soon
+            type: object
+            label: Text when the date is not yet known
+            description: "The text of this label on the website. Example: The ticket link is added as soon as sales open."
+            fields:
+              - name: en
+                type: string
+                label: English
+                description: "English text. The text of this label on the website. Example: The ticket link is added as soon as sales open."
+                required: true
+              - name: nl
+                type: string
+                label: Nederlands
+                description: The Dutch version. If you leave it empty, Dutch visitors see the English text.
+      - name: maestro
+        type: object
+        label: The Maestro
+        description: Texts of buttons and labels in the "The Maestro" part of the website.
+        fields:
+          - name: more
+            type: object
+            label: Read more button
+            description: "The text of this label on the website. Example: Read his full story"
+            fields:
+              - name: en
+                type: string
+                label: English
+                description: "English text. The text of this label on the website. Example: Read his full story"
+                required: true
+              - name: nl
+                type: string
+                label: Nederlands
+                description: The Dutch version. If you leave it empty, Dutch visitors see the English text.
+          - name: less
+            type: object
+            label: Read less button
+            description: "The text of this label on the website. Example: Show less"
+            fields:
+              - name: en
+                type: string
+                label: English
+                description: "English text. The text of this label on the website. Example: Show less"
+                required: true
+              - name: nl
+                type: string
+                label: Nederlands
+                description: The Dutch version. If you leave it empty, Dutch visitors see the English text.
+          - name: listen
+            type: object
+            label: Listen button
+            description: "The text of this label on the website. Example: Listen"
+            fields:
+              - name: en
+                type: string
+                label: English
+                description: "English text. The text of this label on the website. Example: Listen"
+                required: true
+              - name: nl
+                type: string
+                label: Nederlands
+                description: The Dutch version. If you leave it empty, Dutch visitors see the English text.
+          - name: and
+            type: object
+            label: Word between two names
+            description: "The text of this label on the website. Example: and"
+            fields:
+              - name: en
+                type: string
+                label: English
+                description: "English text. The text of this label on the website. Example: and"
+                required: true
+              - name: nl
+                type: string
+                label: Nederlands
+                description: The Dutch version. If you leave it empty, Dutch visitors see the English text.
+      - name: choir
+        type: object
+        label: The choir
+        description: Texts of buttons and labels in the "The choir" part of the website.
+        fields:
+          - name: link
+            type: object
+            label: Link to meet the singers
+            description: "The text of this label on the website. Example: Meet the singers"
+            fields:
+              - name: en
+                type: string
+                label: English
+                description: "English text. The text of this label on the website. Example: Meet the singers"
+                required: true
+              - name: nl
+                type: string
+                label: Nederlands
+                description: The Dutch version. If you leave it empty, Dutch visitors see the English text.
+      - name: orchestra
+        type: object
+        label: The orchestra
+        description: Texts of buttons and labels in the "The orchestra" part of the website.
+        fields:
+          - name: prev
+            type: object
+            label: Previous button
+            description: "The text of this label on the website. Example: Earlier photos"
+            fields:
+              - name: en
+                type: string
+                label: English
+                description: "English text. The text of this label on the website. Example: Earlier photos"
+                required: true
+              - name: nl
+                type: string
+                label: Nederlands
+                description: The Dutch version. If you leave it empty, Dutch visitors see the English text.
+          - name: next
+            type: object
+            label: Next button
+            description: "The text of this label on the website. Example: More photos"
+            fields:
+              - name: en
+                type: string
+                label: English
+                description: "English text. The text of this label on the website. Example: More photos"
+                required: true
+              - name: nl
+                type: string
+                label: Nederlands
+                description: The Dutch version. If you leave it empty, Dutch visitors see the English text.
+      - name: concerts
+        type: object
+        label: Concerts
+        description: Texts of buttons and labels in the "Concerts" part of the website.
+        fields:
+          - name: all
+            type: object
+            label: Show all button
+            description: "The text of this label on the website. Example: All past concerts"
+            fields:
+              - name: en
+                type: string
+                label: English
+                description: "English text. The text of this label on the website. Example: All past concerts"
+                required: true
+              - name: nl
+                type: string
+                label: Nederlands
+                description: The Dutch version. If you leave it empty, Dutch visitors see the English text.
+          - name: fewer
+            type: object
+            label: Show fewer button
+            description: "The text of this label on the website. Example: Show fewer"
+            fields:
+              - name: en
+                type: string
+                label: English
+                description: "English text. The text of this label on the website. Example: Show fewer"
+                required: true
+              - name: nl
+                type: string
+                label: Nederlands
+                description: The Dutch version. If you leave it empty, Dutch visitors see the English text.
+          - name: with
+            type: object
+            label: Word before the guests
+            description: "The text of this label on the website. Example: With"
+            fields:
+              - name: en
+                type: string
+                label: English
+                description: "English text. The text of this label on the website. Example: With"
+                required: true
+              - name: nl
+                type: string
+                label: Nederlands
+                description: The Dutch version. If you leave it empty, Dutch visitors see the English text.
+          - name: tbc
+            type: object
+            label: Text when the date is to be announced
+            description: "The text of this label on the website. Example: Date to confirm"
+            fields:
+              - name: en
+                type: string
+                label: English
+                description: "English text. The text of this label on the website. Example: Date to confirm"
+                required: true
+              - name: nl
+                type: string
+                label: Nederlands
+                description: The Dutch version. If you leave it empty, Dutch visitors see the English text.
+          - name: yearOnly
+            type: object
+            label: Text when only the year is known
+            description: "The text of this label on the website. Example: Early in the year"
+            fields:
+              - name: en
+                type: string
+                label: English
+                description: "English text. The text of this label on the website. Example: Early in the year"
+                required: true
+              - name: nl
+                type: string
+                label: Nederlands
+                description: The Dutch version. If you leave it empty, Dutch visitors see the English text.
+          - name: also
+            type: object
+            label: Heading for concerts without a date
+            description: "The text of this label on the website. Example: Also"
+            fields:
+              - name: en
+                type: string
+                label: English
+                description: "English text. The text of this label on the website. Example: Also"
+                required: true
+              - name: nl
+                type: string
+                label: Nederlands
+                description: The Dutch version. If you leave it empty, Dutch visitors see the English text.
+      - name: media
+        type: object
+        label: Videos
+        description: Texts of buttons and labels in the "Videos" part of the website.
+        fields:
+          - name: playFilm
+            type: object
+            label: Play film button
+            description: "The text of this label on the website. Example: Play the film"
+            fields:
+              - name: en
+                type: string
+                label: English
+                description: "English text. The text of this label on the website. Example: Play the film"
+                required: true
+              - name: nl
+                type: string
+                label: Nederlands
+                description: The Dutch version. If you leave it empty, Dutch visitors see the English text.
+          - name: channel
+            type: object
+            label: YouTube channel link
+            description: "The text of this label on the website. Example: All videos on YouTube"
+            fields:
+              - name: en
+                type: string
+                label: English
+                description: "English text. The text of this label on the website. Example: All videos on YouTube"
+                required: true
+              - name: nl
+                type: string
+                label: Nederlands
+                description: The Dutch version. If you leave it empty, Dutch visitors see the English text.
+          - name: prev
+            type: object
+            label: Previous button
+            description: "The text of this label on the website. Example: Back"
+            fields:
+              - name: en
+                type: string
+                label: English
+                description: "English text. The text of this label on the website. Example: Back"
+                required: true
+              - name: nl
+                type: string
+                label: Nederlands
+                description: The Dutch version. If you leave it empty, Dutch visitors see the English text.
+          - name: next
+            type: object
+            label: Next button
+            description: "The text of this label on the website. Example: More performances"
+            fields:
+              - name: en
+                type: string
+                label: English
+                description: "English text. The text of this label on the website. Example: More performances"
+                required: true
+              - name: nl
+                type: string
+                label: Nederlands
+                description: The Dutch version. If you leave it empty, Dutch visitors see the English text.
+          - name: note
+            type: object
+            label: Note under the videos
+            description: "The text of this label on the website. Example: Videos play from YouTube in privacy-enhanced mode, and only once you press play."
+            fields:
+              - name: en
+                type: string
+                label: English
+                description: "English text. The text of this label on the website. Example: Videos play from YouTube in privacy-enhanced mode, and only once you press play."
+                required: true
+              - name: nl
+                type: string
+                label: Nederlands
+                description: The Dutch version. If you leave it empty, Dutch visitors see the English text.
+      - name: player
+        type: object
+        label: Video player
+        description: Texts of buttons and labels in the "Video player" part of the website.
+        fields:
+          - name: close
+            type: object
+            label: Close button
+            description: "The text of this label on the website. Example: Close"
+            fields:
+              - name: en
+                type: string
+                label: English
+                description: "English text. The text of this label on the website. Example: Close"
+                required: true
+              - name: nl
+                type: string
+                label: Nederlands
+                description: The Dutch version. If you leave it empty, Dutch visitors see the English text.
+          - name: by
+            type: object
+            label: Word before the maker
+            description: "The text of this label on the website. Example: Maestro Majed Sarai Edin, ney"
+            fields:
+              - name: en
+                type: string
+                label: English
+                description: "English text. The text of this label on the website. Example: Maestro Majed Sarai Edin, ney"
+                required: true
+              - name: nl
+                type: string
+                label: Nederlands
+                description: The Dutch version. If you leave it empty, Dutch visitors see the English text.
+      - name: gallery
+        type: object
+        label: Gallery
+        description: Texts of buttons and labels in the "Gallery" part of the website.
+        fields:
+          - name: link
+            type: object
+            label: Link to all photos
+            description: "The text of this label on the website. Example: See all photos"
+            fields:
+              - name: en
+                type: string
+                label: English
+                description: "English text. The text of this label on the website. Example: See all photos"
+                required: true
+              - name: nl
+                type: string
+                label: Nederlands
+                description: The Dutch version. If you leave it empty, Dutch visitors see the English text.
+      - name: contact
+        type: object
+        label: Contact and footer
+        description: Texts of buttons and labels in the "Contact and footer" part of the website.
+        fields:
+          - name: email
+            type: object
+            label: Email label
+            description: "The text of this label on the website. Example: Email TARAB"
+            fields:
+              - name: en
+                type: string
+                label: English
+                description: "English text. The text of this label on the website. Example: Email TARAB"
+                required: true
+              - name: nl
+                type: string
+                label: Nederlands
+                description: The Dutch version. If you leave it empty, Dutch visitors see the English text.
+          - name: call
+            type: object
+            label: Call label
+            description: "The text of this label on the website. Example: Call {phone}"
+            fields:
+              - name: en
+                type: string
+                label: English
+                description: "English text. The text of this label on the website. Example: Call {phone}"
+                required: true
+              - name: nl
+                type: string
+                label: Nederlands
+                description: The Dutch version. If you leave it empty, Dutch visitors see the English text.
+          - name: follow
+            type: object
+            label: Follow us label
+            description: "The text of this label on the website. Example: Follow"
+            fields:
+              - name: en
+                type: string
+                label: English
+                description: "English text. The text of this label on the website. Example: Follow"
+                required: true
+              - name: nl
+                type: string
+                label: Nederlands
+                description: The Dutch version. If you leave it empty, Dutch visitors see the English text.
+          - name: foundation
+            type: object
+            label: Foundation label
+            description: "The text of this label on the website. Example: Foundation"
+            fields:
+              - name: en
+                type: string
+                label: English
+                description: "English text. The text of this label on the website. Example: Foundation"
+                required: true
+              - name: nl
+                type: string
+                label: Nederlands
+                description: The Dutch version. If you leave it empty, Dutch visitors see the English text.
+          - name: anbi
+            type: object
+            label: ANBI link
+            description: "The text of this label on the website. Example: ANBI / Foundation info"
+            fields:
+              - name: en
+                type: string
+                label: English
+                description: "English text. The text of this label on the website. Example: ANBI / Foundation info"
+                required: true
+              - name: nl
+                type: string
+                label: Nederlands
+                description: The Dutch version. If you leave it empty, Dutch visitors see the English text.
+          - name: privacy
+            type: object
+            label: Privacy link
+            description: "The text of this label on the website. Example: Privacy"
+            fields:
+              - name: en
+                type: string
+                label: English
+                description: "English text. The text of this label on the website. Example: Privacy"
+                required: true
+              - name: nl
+                type: string
+                label: Nederlands
+                description: The Dutch version. If you leave it empty, Dutch visitors see the English text.
+          - name: top
+            type: object
+            label: Back to top link
+            description: "The text of this label on the website. Example: Back to top"
+            fields:
+              - name: en
+                type: string
+                label: English
+                description: "English text. The text of this label on the website. Example: Back to top"
+                required: true
+              - name: nl
+                type: string
+                label: Nederlands
+                description: The Dutch version. If you leave it empty, Dutch visitors see the English text.
