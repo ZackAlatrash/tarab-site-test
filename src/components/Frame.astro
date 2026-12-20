@@ -1,0 +1,61 @@
+---
+/**
+ * D's `.frame`: a clipped box whose ::before shows a blurred 20 px copy (--lq) while the photo loads.
+ * Emits AVIF + WebP sources at the given widths (fallback in the upload's own format).
+ * Extra attributes (data-loop, data-open, aria-*, …) go on the .frame element, as in D.
+ * The focal point is exposed as --pos; a zero-specificity rule maps it to object-position so
+ * D's per-slot (phone) object-position rules still win.
+ */
+import type { HTMLAttributes } from 'astro/types';
+import { Picture } from 'astro:assets';
+import { t, type Locale } from '../lib/i18n';
+import { resolveUpload, blurDataUrl, focusToPosition, type Photo } from '../lib/images';
+
+type Props = Omit<HTMLAttributes<'div'>, 'class'> & {
+  photo: Photo;
+  locale: Locale;
+  widths: number[];
+  sizes: string;
+  class?: string;
+  loading?: 'lazy' | 'eager';
+  fetchpriority?: 'high';
+};
+
+const {
+  photo,
+  locale,
+  widths,
+  sizes,
+  class: className,
+  loading = 'lazy',
+  fetchpriority,
+  style: extraStyle,
+  ...rest
+} = Astro.props;
+
+const image = resolveUpload(photo.src);
+const lq = await blurDataUrl(photo.src);
+const pos = focusToPosition(photo.focus);
+// Never upscale: cap the requested widths at the upload's own width (which then joins the set).
+const finalWidths = [...new Set(widths.map((w) => Math.min(w, image.width)))].sort((a, b) => a - b);
+const more = typeof extraStyle === 'string' && extraStyle.trim() ? `; ${extraStyle}` : '';
+const style = `--lq:url(${lq}); --pos: ${pos}${more}`;
+---
+
+<div class:list={['frame', className]} style={style} {...rest}>
+  <Picture
+    src={image}
+    formats={['avif', 'webp']}
+    widths={finalWidths}
+    sizes={sizes}
+    alt={t(photo.alt, locale)}
+    loading={fetchpriority === 'high' ? 'eager' : loading}
+    decoding="async"
+    fetchpriority={fetchpriority}
+  />
+</div>
+
+<style is:global>
+  :where(.frame > picture) { display: contents; }
+  :where(.frame > picture > img, .frame > img) { object-position: var(--pos, 50% 50%); }
+</style>
