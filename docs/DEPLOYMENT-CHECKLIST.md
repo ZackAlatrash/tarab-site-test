@@ -17,14 +17,12 @@ Nothing below has been done yet. The site has been built and tested locally only
 6. Pages CMS (app.pagescms.org): sign in with GitHub as the repo owner, open the repo, invite the friend by email.
 7. Point tarabarts.com at the Pages project.
 
-## Check live in Pages CMS before handing over
-- Concert file names are created as expected (the date in the name is the creation date, not the concert date).
-- List columns, sorting and search work with the dotted field paths in `.pages.yml`.
-- An optional concert photo can be left empty without the form demanding its inner fields.
-- Picking a year-only or month-only concert date works.
-- The YouTube link and email patterns are applied in the form.
-- A test save of every sidebar screen, including "Buttons and labels", followed by a successful build.
-- Whether Pages CMS removes `false` values on save (booleans have defaults, so this should be harmless).
+## Checked live in Pages CMS (21 Dec 2026, private test repo)
+- Saving Settings, Videos and Buttons and labels keeps hidden fields and only drops empty Dutch boxes; the site builds from the saved files.
+- A new concert with only a name saves without asking for photo details; its file name uses the creation date; the site builds with it.
+- Deleting a concert works; single screens offer no delete.
+- List columns, sorting, search and folded list names work with the dotted field paths.
+- Still worth a look with the friend: the YouTube link, phone and email checks in the form.
 
 ## Content still to supply
 - ANBI page: real RSIN, KvK number, board members and policy text (placeholders say "[to be supplied]").
