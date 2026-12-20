@@ -1,0 +1,48 @@
+{
+  "voices": 30,
+  "voicesLine": {
+    "en": "voices from many traditions",
+    "nl": "stemmen uit vele tradities"
+  },
+  "title": {
+    "en": "The TARAB Choir",
+    "nl": "Het TARAB Koor"
+  },
+  "panorama": {
+    "src": "uploads/choir-panorama-zwolle-odeon.jpg",
+    "alt": {
+      "en": "The TARAB Choir in embroidered green and gold dresses and linen shirts, singing behind musicians on violin, cello, oud and qanun",
+      "nl": "Het TARAB Koor in groen-gouden geborduurde jurken en linnen hemden, zingend achter musici op viool, cello, oud en qanun"
+    },
+    "caption": {
+      "en": "The TARAB Choir and ensemble, Schouwburg Odeon, Zwolle, 2024",
+      "nl": "Het TARAB Koor en ensemble, Schouwburg Odeon, Zwolle, 2024"
+    }
+  },
+  "body": {
+    "en": "Founded in the Netherlands in 2022, together with De Stadscoalitie, Verhalenhuis Belvédère and the Nederlands Blazers Ensemble. Its voices range from conservatory-trained soloists to people who grew up with muwashahat at home.",
+    "nl": "In 2022 in Nederland opgericht, samen met De Stadscoalitie, Verhalenhuis Belvédère en het Nederlands Blazers Ensemble. De stemmen lopen uiteen van conservatoriumgeschoolde solisten tot mensen die thuis met muwashahat zijn opgegroeid."
+  },
+  "groupPhoto": {
+    "src": "uploads/choir-group-new-year-set.jpg",
+    "alt": {
+      "en": "The full choir posing on the ornate New Year’s Concert set, women in purple blouses, men in mustard shirts",
+      "nl": "Het voltallige koor poseert op het rijk versierde decor van het Nieuwjaarsconcert, de vrouwen in paarse blouses, de mannen in mosterdgele overhemden"
+    },
+    "caption": {
+      "en": "The choir on the New Year’s Concert set",
+      "nl": "Het koor op het decor van het Nieuwjaarsconcert"
+    }
+  },
+  "dressPhoto": {
+    "src": "uploads/choir-dress-black-gold.jpg",
+    "alt": {
+      "en": "The choir in two rows in front of a black stage curtain, the women in black dresses with gold embroidery",
+      "nl": "Het koor in twee rijen voor een zwart podiumdoek, de vrouwen in zwarte jurken met goudborduursel"
+    },
+    "caption": {
+      "en": "Black and gold: the choir’s concert dress",
+      "nl": "Zwart en goud: de concertkleding van het koor"
+    }
+  }
+}

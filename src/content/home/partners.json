@@ -1,0 +1,21 @@
+{
+  "title": {
+    "en": "Partners",
+    "nl": "Partners"
+  },
+  "lead": {
+    "en": "{Partners} organisations that help make TARAB possible. The first three founded the choir with us.",
+    "nl": "{Partners} organisaties die TARAB mede mogelijk maken. De eerste drie richtten het koor samen met ons op."
+  },
+  "photo": {
+    "src": "uploads/partners-new-year-lights.jpg",
+    "alt": {
+      "en": "The choir in purple and gold on the New Year’s Concert set under beams of stage light, the Nederlands Blazers Ensemble playing in front",
+      "nl": "Het koor in paars en goud op het decor van het Nieuwjaarsconcert onder lichtbundels, met het Nederlands Blazers Ensemble vooraan"
+    },
+    "caption": {
+      "en": "With the Nederlands Blazers Ensemble, New Year’s Concert",
+      "nl": "Met het Nederlands Blazers Ensemble, Nieuwjaarsconcert"
+    }
+  }
+}

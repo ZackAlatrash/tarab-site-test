@@ -1,0 +1,16 @@
+{
+  "date": "2027-03-13",
+  "time": "20:00",
+  "datePrecision": "day",
+  "title": {
+    "en": "Sample concert: an evening of muwashahat",
+    "nl": "Voorbeeldconcert: een avond muwashahat"
+  },
+  "venue": {
+    "en": "Venue to be announced",
+    "nl": "Locatie volgt"
+  },
+  "ticketUrl": "#",
+  "status": "scheduled",
+  "visible": false
+}

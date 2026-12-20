@@ -1,0 +1,157 @@
+{
+  "films": [
+    {
+      "youtube": "https://www.youtube.com/watch?v=IahgjImYUpw",
+      "title": {
+        "en": "Discover Tarab Choir",
+        "nl": "Discover Tarab Choir"
+      },
+      "by": {
+        "en": "A film by De Stadscoalitie",
+        "nl": "Een film van De Stadscoalitie"
+      },
+      "home": true
+    },
+    {
+      "youtube": "https://www.youtube.com/watch?v=WRfPQa6yBBQ",
+      "title": {
+        "en": "The Story of Tarab Choir: a new beginning",
+        "nl": "The Story of Tarab Choir: een nieuw begin"
+      },
+      "by": {
+        "en": "Documentary, 2022",
+        "nl": "Documentaire, 2022"
+      },
+      "home": true
+    }
+  ],
+  "performances": [
+    {
+      "youtube": "https://www.youtube.com/watch?v=bHIvF3CK7Mk",
+      "title": {
+        "en": "O morning visitor",
+        "nl": "O ochtendbezoeker"
+      },
+      "arabic": "موشح يا زائري في الضحى",
+      "translit": "Ya Za’iri fi al-Duha",
+      "kind": {
+        "en": "Muwashah",
+        "nl": "Muwashah"
+      },
+      "year": 2024,
+      "home": true
+    },
+    {
+      "youtube": "https://www.youtube.com/watch?v=c9oBDxsmuck",
+      "title": {
+        "en": "O cup-bearer",
+        "nl": "O schenker"
+      },
+      "arabic": "موشح أيها الساقي",
+      "translit": "Ayyuha al-Saqi",
+      "kind": {
+        "en": "Muwashah",
+        "nl": "Muwashah"
+      },
+      "year": 2024,
+      "home": true
+    },
+    {
+      "youtube": "https://www.youtube.com/watch?v=EtxvE1Q5Mo0",
+      "title": {
+        "en": "My homeland calls me",
+        "nl": "Mijn land roept mij"
+      },
+      "arabic": "بلدي تناديني",
+      "translit": "Baladi Tunadini",
+      "kind": {
+        "en": "Song",
+        "nl": "Lied"
+      },
+      "year": 2024,
+      "home": true
+    },
+    {
+      "youtube": "https://www.youtube.com/watch?v=0Ho9Vw3bA80",
+      "title": {
+        "en": "Word by word",
+        "nl": "Woord voor woord"
+      },
+      "arabic": "كلمه كلمه",
+      "translit": "Kilma Kilma",
+      "kind": {
+        "en": "Song",
+        "nl": "Lied"
+      },
+      "year": 2025,
+      "home": true
+    },
+    {
+      "youtube": "https://www.youtube.com/watch?v=aFJd6Wli97Y",
+      "title": {
+        "en": "In concert",
+        "nl": "In concert"
+      },
+      "kind": {
+        "en": "TARAB Choir",
+        "nl": "TARAB Koor"
+      },
+      "home": true
+    },
+    {
+      "youtube": "https://www.youtube.com/watch?v=v7Kx6XNNEBo",
+      "title": {
+        "en": "TARAB Choir 2026",
+        "nl": "TARAB Koor 2026"
+      },
+      "kind": {
+        "en": "Concert",
+        "nl": "Concert"
+      },
+      "year": 2026,
+      "home": true
+    }
+  ],
+  "maestro": [
+    {
+      "youtube": "https://www.youtube.com/watch?v=Yfl1pDmxIns",
+      "title": {
+        "en": "Improvisation in maqam Rast",
+        "nl": "Improvisatie in maqam Rast"
+      },
+      "arabic": "راست",
+      "maqam": "Rast",
+      "home": true
+    },
+    {
+      "youtube": "https://www.youtube.com/watch?v=j0_yxGInchw",
+      "title": {
+        "en": "Maqam Hijaz on the ney",
+        "nl": "Maqam Hijaz op de ney"
+      },
+      "arabic": "حجاز",
+      "maqam": "Hijaz",
+      "home": true
+    },
+    {
+      "youtube": "https://www.youtube.com/watch?v=efMvlQucCN8",
+      "title": {
+        "en": "Improvisation in maqam Bayati",
+        "nl": "Improvisatie in maqam Bayati"
+      },
+      "arabic": "بياتي",
+      "maqam": "Bayati",
+      "home": true
+    },
+    {
+      "youtube": "https://www.youtube.com/watch?v=jiUX05kbO4M",
+      "title": {
+        "en": "Taqasim, an improvisation",
+        "nl": "Taqasim, een improvisatie"
+      },
+      "arabic": "تقاسيم",
+      "maqam": "Taqasim",
+      "home": true
+    }
+  ]
+}

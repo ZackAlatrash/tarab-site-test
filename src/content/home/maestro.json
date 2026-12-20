@@ -1,0 +1,212 @@
+{
+  "label": {
+    "en": "Founder and chief conductor",
+    "nl": "Oprichter en chef-dirigent"
+  },
+  "title": {
+    "text": {
+      "en": "Maestro Majed Sarai Edin",
+      "nl": "Maestro Majed Sarai Edin"
+    },
+    "accent": {
+      "en": "Maestro",
+      "nl": "Maestro"
+    }
+  },
+  "intro": {
+    "en": "A Syrian-born conductor, flautist and ney player who specialises in classical Arabic music. Raised in a family of musicians, he graduated from the Higher Institute of Music in Damascus in 1995, in flute and the direction of Arab ensembles.",
+    "nl": "Dirigent, fluitist en neyspeler, geboren in Syrië en gespecialiseerd in klassieke Arabische muziek. Hij groeide op in een familie van musici en studeerde in 1995 af aan het Hoger Instituut voor Muziek in Damascus, in fluit en het leiden van Arabische ensembles."
+  },
+  "more": [
+    {
+      "en": "In 2005 he founded the TARAB Orchestra, seventy professional musicians, and gave concerts with it in Lebanon, Jordan, Tunisia, Algeria, Morocco, Bahrain, Qatar, Kuwait, the UAE, Oman and Egypt.",
+      "nl": "In 2005 richtte hij het TARAB Orkest op, zeventig professionele musici, en gaf ermee concerten in Libanon, Jordanië, Tunesië, Algerije, Marokko, Bahrein, Qatar, Koeweit, de Emiraten, Oman en Egypte."
+    },
+    {
+      "en": "The war forced him to leave Syria and everything he had built there. In Rotterdam he now passes that knowledge on to a new generation of immigrant and Dutch musicians.",
+      "nl": "Door de oorlog moest hij Syrië verlaten, en alles wat hij daar had opgebouwd. In Rotterdam geeft hij die kennis nu door aan een nieuwe generatie nieuwkomers en Nederlandse musici."
+    }
+  ],
+  "portrait": {
+    "src": "uploads/maestro-portrait-tuxedo.jpg",
+    "alt": {
+      "en": "Maestro Majed Sarai Edin in a tuxedo and bow tie, smiling towards the camera, baton in one hand and the other held out to the orchestra",
+      "nl": "Maestro Majed Sarai Edin in smoking met vlinderdas, glimlachend naar de camera, de dirigeerstok in de ene hand en de andere uitgestoken naar het orkest"
+    },
+    "caption": {
+      "en": "Maestro Majed Sarai Edin conducting the TARAB Orchestra",
+      "nl": "Maestro Majed Sarai Edin dirigeert het TARAB Orkest"
+    }
+  },
+  "careerTitle": {
+    "en": "Career",
+    "nl": "Loopbaan"
+  },
+  "timeline": [
+    {
+      "from": 1993,
+      "to": 1998,
+      "label": {
+        "en": "Flautist, Syrian Symphony Orchestra",
+        "nl": "Fluitist, Syrisch Symfonieorkest"
+      }
+    },
+    {
+      "from": 1996,
+      "to": 1999,
+      "label": {
+        "en": "Led the Higher Institute’s Arab Music Ensemble",
+        "nl": "Leidde het Arabisch Muziekensemble van het instituut"
+      }
+    },
+    {
+      "from": 2000,
+      "to": 2003,
+      "label": {
+        "en": "Head of its Arab Music Department",
+        "nl": "Hoofd van de afdeling Arabische muziek"
+      }
+    },
+    {
+      "from": 2003,
+      "label": {
+        "en": "Founded the Ornina arts centre for music, theatre and ballet",
+        "nl": "Richtte Ornina op, een kunstcentrum voor muziek, theater en ballet"
+      }
+    },
+    {
+      "from": 2005,
+      "label": {
+        "en": "Founded the TARAB Orchestra in Damascus",
+        "nl": "Richtte het TARAB Orkest op in Damascus"
+      }
+    },
+    {
+      "from": 2022,
+      "label": {
+        "en": "Founded the TARAB Choir in the Netherlands",
+        "nl": "Richtte het TARAB Koor op in Nederland"
+      }
+    }
+  ],
+  "starsTitle": {
+    "en": "He shared the stage with",
+    "nl": "Hij stond op het podium met"
+  },
+  "stars": [
+    "Sabah Fakhri",
+    "Mayada El Hennawy",
+    "Lotfi Bouchnak",
+    "Karima Skalli",
+    "Moeen Sharif"
+  ],
+  "play": {
+    "title": {
+      "text": {
+        "en": "Hear him play",
+        "nl": "Hoor hem spelen"
+      },
+      "accent": {
+        "en": "play",
+        "nl": "spelen"
+      }
+    },
+    "lead": {
+      "en": "Taqasim: solo improvisations on the ney, from 2017. Each one explores a single maqam, the mode that gives a piece of Arabic music its colour.",
+      "nl": "Taqasim: solo-improvisaties op de ney, uit 2017. Elk verkent één maqam, de toonladder die een Arabisch muziekstuk zijn kleur geeft."
+    },
+    "photo": {
+      "src": "uploads/ney-maestro-playing.jpg",
+      "alt": {
+        "en": "Maestro Majed Sarai Edin playing the ney in a church, eyes lowered, in a grey jacket and glasses",
+        "nl": "Maestro Majed Sarai Edin speelt ney in een kerk, ogen neergeslagen, in grijs colbert en met bril"
+      },
+      "caption": {
+        "en": "Maqam Hijaz on the ney, 2017",
+        "nl": "Maqam Hijaz op de ney, 2017"
+      }
+    }
+  },
+  "work": {
+    "title": {
+      "text": {
+        "en": "At work, from Damascus to Zwolle",
+        "nl": "Aan het werk, van Damascus tot Zwolle"
+      },
+      "accent": {
+        "en": "Damascus",
+        "nl": "Damascus"
+      }
+    },
+    "items": [
+      {
+        "photo": {
+          "src": "uploads/work-01-conducting-sabah-fakhri.jpg",
+          "alt": {
+            "en": "Majed Sarai Edin in a black suit conducting with both arms raised and his baton high",
+            "nl": "Majed Sarai Edin in zwart pak dirigeert met beide armen omhoog en de dirigeerstok hoog"
+          },
+          "caption": {
+            "en": "Conducting the TARAB Orchestra",
+            "nl": "Dirigeert het TARAB Orkest"
+          }
+        },
+        "when": {
+          "en": "With Sabah Fakhri",
+          "nl": "Met Sabah Fakhri"
+        }
+      },
+      {
+        "photo": {
+          "src": "uploads/work-02-doha-festival.jpg",
+          "alt": {
+            "en": "Majed Sarai Edin in a grey suit, seen from behind with arms raised, conducting the orchestra and guest singers under blue light",
+            "nl": "Majed Sarai Edin in grijs pak, van achteren gezien met geheven armen, dirigeert orkest en gastzangers onder blauw licht"
+          },
+          "caption": {
+            "en": "The TARAB Orchestra with guest stars",
+            "nl": "Het TARAB Orkest met gastartiesten"
+          }
+        },
+        "when": {
+          "en": "On tour",
+          "nl": "Op tournee"
+        }
+      },
+      {
+        "photo": {
+          "src": "uploads/work-03-zwolle-cream-suit.jpg",
+          "alt": {
+            "en": "Majed Sarai Edin in a cream suit conducting the choir and ensemble on a red-lit stage",
+            "nl": "Majed Sarai Edin in een crèmekleurig pak dirigeert koor en ensemble op een rood verlicht podium"
+          },
+          "caption": {
+            "en": "Conducting the TARAB Choir and ensemble at Schouwburg Odeon",
+            "nl": "Het TARAB Koor en ensemble in Schouwburg Odeon"
+          }
+        },
+        "when": {
+          "en": "Zwolle, 2024",
+          "nl": "Zwolle, 2024"
+        }
+      },
+      {
+        "photo": {
+          "src": "uploads/work-04-rehearsal-arms-raised.jpg",
+          "alt": {
+            "en": "Maestro Majed Sarai Edin, grey hair and glasses, in a white shirt, one arm raised as he leads singers and musicians in a rehearsal in a café hall",
+            "nl": "Maestro Majed Sarai Edin, grijs haar en bril, in wit overhemd, met één arm omhoog terwijl hij zangers en musici leidt tijdens een repetitie in een cafézaal"
+          },
+          "caption": {
+            "en": "Leading the singers, score in hand",
+            "nl": "Leidt de zangers, partituur in de hand"
+          }
+        },
+        "when": {
+          "en": "In rehearsal",
+          "nl": "Op de repetitie"
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "title": { "en": "Concert without a date", "nl": "Concert zonder datum" },
+  "datePrecision": "day",
+  "venue": { "en": "LantarenVenster", "nl": "" },
+  "city": "Rotterdam",
+  "visible": true
+}

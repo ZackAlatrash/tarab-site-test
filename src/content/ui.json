@@ -1,0 +1,258 @@
+{
+  "nav": {
+    "next": {
+      "en": "Next concert",
+      "nl": "Volgend concert"
+    },
+    "about": {
+      "en": "About",
+      "nl": "Over ons"
+    },
+    "maestro": {
+      "en": "Maestro",
+      "nl": "Maestro"
+    },
+    "choir": {
+      "en": "Choir",
+      "nl": "Koor"
+    },
+    "orchestra": {
+      "en": "Orchestra",
+      "nl": "Orkest"
+    },
+    "concerts": {
+      "en": "Concerts",
+      "nl": "Concerten"
+    },
+    "media": {
+      "en": "Media",
+      "nl": "Media"
+    },
+    "partners": {
+      "en": "Partners",
+      "nl": "Partners"
+    },
+    "contact": {
+      "en": "Contact",
+      "nl": "Contact"
+    },
+    "menu": {
+      "en": "Menu",
+      "nl": "Menu"
+    },
+    "close": {
+      "en": "Close",
+      "nl": "Sluiten"
+    }
+  },
+  "hero": {
+    "next": {
+      "en": "Next concert",
+      "nl": "Volgend concert"
+    },
+    "past": {
+      "en": "Past concerts",
+      "nl": "Eerdere concerten"
+    },
+    "hintPointer": {
+      "en": "Run your pointer across the strings",
+      "nl": "Beweeg je cursor over de snaren"
+    },
+    "hintTouch": {
+      "en": "Tap a string",
+      "nl": "Tik op een snaar"
+    }
+  },
+  "next": {
+    "title": {
+      "en": "Next on stage",
+      "nl": "Binnenkort op het podium"
+    },
+    "tickets": {
+      "en": "Tickets for {date}",
+      "nl": "Kaarten voor {date}"
+    },
+    "ticketLink": {
+      "en": "Tickets",
+      "nl": "Kaarten"
+    },
+    "soon": {
+      "en": "The ticket link is added as soon as sales open.",
+      "nl": "De link naar de kaartverkoop volgt zodra die opent."
+    }
+  },
+  "maestro": {
+    "more": {
+      "en": "Read his full story",
+      "nl": "Lees zijn hele verhaal"
+    },
+    "less": {
+      "en": "Show less",
+      "nl": "Minder tonen"
+    },
+    "listen": {
+      "en": "Listen",
+      "nl": "Luister"
+    },
+    "and": {
+      "en": "and",
+      "nl": "en"
+    }
+  },
+  "choir": {
+    "link": {
+      "en": "Meet the singers",
+      "nl": "Maak kennis met de zangers"
+    }
+  },
+  "orchestra": {
+    "prev": {
+      "en": "Earlier photos",
+      "nl": "Eerdere foto’s"
+    },
+    "next": {
+      "en": "More photos",
+      "nl": "Meer foto’s"
+    }
+  },
+  "concerts": {
+    "all": {
+      "en": "All past concerts",
+      "nl": "Alle concerten"
+    },
+    "fewer": {
+      "en": "Show fewer",
+      "nl": "Minder tonen"
+    },
+    "with": {
+      "en": "With",
+      "nl": "Met"
+    },
+    "tbc": {
+      "en": "Date to confirm",
+      "nl": "Datum volgt"
+    },
+    "yearOnly": {
+      "en": "Early in the year",
+      "nl": "Begin van het jaar"
+    },
+    "also": {
+      "en": "Also",
+      "nl": "Ook"
+    }
+  },
+  "media": {
+    "playFilm": {
+      "en": "Play the film",
+      "nl": "Speel de film af"
+    },
+    "channel": {
+      "en": "All videos on YouTube",
+      "nl": "Alle video’s op YouTube"
+    },
+    "prev": {
+      "en": "Back",
+      "nl": "Terug"
+    },
+    "next": {
+      "en": "More performances",
+      "nl": "Meer optredens"
+    },
+    "note": {
+      "en": "Videos play from YouTube in privacy-enhanced mode, and only once you press play.",
+      "nl": "Video’s spelen af via YouTube in privacyvriendelijke modus, en pas als je op afspelen drukt."
+    }
+  },
+  "player": {
+    "close": {
+      "en": "Close",
+      "nl": "Sluiten"
+    },
+    "by": {
+      "en": "Maestro Majed Sarai Edin, ney",
+      "nl": "Maestro Majed Sarai Edin, ney"
+    }
+  },
+  "gallery": {
+    "link": {
+      "en": "See all photos",
+      "nl": "Alle foto’s bekijken"
+    }
+  },
+  "contact": {
+    "email": {
+      "en": "Email TARAB",
+      "nl": "Mail TARAB"
+    },
+    "call": {
+      "en": "Call {phone}",
+      "nl": "Bel {phone}"
+    },
+    "follow": {
+      "en": "Follow",
+      "nl": "Volgen"
+    },
+    "foundation": {
+      "en": "Foundation",
+      "nl": "Stichting"
+    },
+    "anbi": {
+      "en": "ANBI / Foundation info",
+      "nl": "ANBI / Stichtingsinfo"
+    },
+    "privacy": {
+      "en": "Privacy",
+      "nl": "Privacy"
+    },
+    "top": {
+      "en": "Back to top",
+      "nl": "Terug naar boven"
+    }
+  },
+  "screenReader": {
+    "skip": {
+      "en": "Skip to content",
+      "nl": "Naar de inhoud"
+    },
+    "navLabel": {
+      "en": "Main",
+      "nl": "Hoofdmenu"
+    },
+    "home": {
+      "en": "TARAB Arts, home",
+      "nl": "TARAB Arts, startpagina"
+    },
+    "language": {
+      "en": "Language",
+      "nl": "Taal"
+    },
+    "tarabMeans": {
+      "en": "What tarab means: ",
+      "nl": "Wat tarab betekent: "
+    },
+    "rangeTo": {
+      "en": "to",
+      "nl": "tot"
+    },
+    "quotes": {
+      "en": "What the singers say",
+      "nl": "Wat de zangers zeggen"
+    },
+    "orchestraStrip": {
+      "en": "Photos from the TARAB Orchestra years",
+      "nl": "Foto’s uit de jaren van het TARAB Orkest"
+    },
+    "performances": {
+      "en": "Performances by the TARAB Choir",
+      "nl": "Optredens van het TARAB Koor"
+    },
+    "player": {
+      "en": "Video player",
+      "nl": "Videospeler"
+    },
+    "logo": {
+      "en": "TARAB logo: the word tarab in gold Arabic calligraphy shaped around an oud neck",
+      "nl": "Logo van TARAB: het woord tarab in gouden Arabische kalligrafie, gevormd rond de hals van een oud"
+    }
+  }
+}

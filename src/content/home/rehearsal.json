@@ -1,0 +1,38 @@
+{
+  "title": {
+    "text": {
+      "en": "In rehearsal",
+      "nl": "Op de repetitie"
+    },
+    "accent": {
+      "en": "rehearsal",
+      "nl": "repetitie"
+    }
+  },
+  "lead": {
+    "en": "Every song is chosen for its artistic and historical value, apart from touristic folklore.",
+    "nl": "Elk lied wordt gekozen om zijn artistieke en historische waarde, ver van toeristische folklore."
+  },
+  "body": {
+    "en": "Learning, rehearsing and performing together is also how the singers bring in their own heritage and build a sense of belonging.",
+    "nl": "Samen leren, repeteren en optreden is ook hoe de zangers hun eigen erfgoed inbrengen en zich ergens thuis gaan voelen."
+  },
+  "mainPhoto": {
+    "src": "uploads/rehearsal-oud-qanun.jpg",
+    "alt": {
+      "en": "Rehearsal in a café hall: musicians on oud, qanun and ney in front, the singers standing behind them with their scores",
+      "nl": "Repetitie in een cafézaal: musici op oud, qanun en ney vooraan, de zangers met hun partituren erachter"
+    }
+  },
+  "secondPhoto": {
+    "src": "uploads/rehearsal-circle-from-above.jpg",
+    "alt": {
+      "en": "Seen from above: singers standing in a wide circle on a tiled floor, a frame drum and a ney among them",
+      "nl": "Van bovenaf gezien: zangers in een grote kring op een tegelvloer, met een lijsttrom en een ney ertussen"
+    },
+    "caption": {
+      "en": "Singers and musicians in a rehearsal circle",
+      "nl": "Zangers en musici in een repetitiekring"
+    }
+  }
+}

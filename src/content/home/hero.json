@@ -1,0 +1,36 @@
+{
+  "kicker": {
+    "en": "Choir and cultural foundation, Rotterdam",
+    "nl": "Koor en culturele stichting, Rotterdam"
+  },
+  "title": {
+    "text": {
+      "en": "Rapture shines through us",
+      "nl": "Vervoering straalt door ons heen"
+    },
+    "accent": {
+      "en": "through",
+      "nl": "door"
+    }
+  },
+  "sub": {
+    "en": "Middle Eastern, North African and Andalusian musical heritage, sung by {voices} voices under Maestro Majed Sarai Edin.",
+    "nl": "Muzikaal erfgoed uit het Midden-Oosten, Noord-Afrika en Andalusië, gezongen door {voices} stemmen onder leiding van maestro Majed Sarai Edin."
+  },
+  "subPhone": {
+    "en": "Songs from Andalusia to the Middle East.",
+    "nl": "Liederen van Andalusië tot het Midden-Oosten."
+  },
+  "photo": {
+    "src": "uploads/hero-choir-stage.jpg",
+    "alt": {
+      "en": "The TARAB Choir in green and gold embroidered dresses and the ensemble on a green-lit stage, Maestro Majed Sarai Edin conducting",
+      "nl": "Het TARAB Koor in groen-gouden geborduurde jurken en het ensemble op een groen verlicht podium, maestro Majed Sarai Edin dirigeert"
+    },
+    "caption": {
+      "en": "Muwashah Ayyuha al-Saqi, the TARAB Choir and ensemble",
+      "nl": "Muwashah Ayyuha al-Saqi, het TARAB Koor en ensemble"
+    }
+  },
+  "loop": true
+}

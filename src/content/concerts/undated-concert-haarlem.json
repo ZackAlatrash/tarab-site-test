@@ -1,0 +1,17 @@
+{
+  "datePrecision": "unknown",
+  "title": {
+    "en": "Concert in Haarlem",
+    "nl": "Concert in Haarlem"
+  },
+  "city": "Haarlem",
+  "image": {
+    "src": "uploads/concert-04-haarlem.jpg",
+    "alt": {
+      "en": "The choir on stage in Haarlem under violet light, seen from the audience",
+      "nl": "Het koor op het podium in Haarlem in violet licht, gezien vanuit de zaal"
+    }
+  },
+  "status": "scheduled",
+  "visible": true
+}

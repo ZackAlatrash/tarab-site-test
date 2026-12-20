@@ -1,0 +1,39 @@
+{
+  "partners": [
+    {
+      "name": "Nederlands Blazers Ensemble",
+      "role": {
+        "en": "Founding partner, and with us on stage at TivoliVredenburg, Podium Mozaïek and the Concertgebouw.",
+        "nl": "Partner vanaf het begin, en samen met ons op het podium in TivoliVredenburg, Podium Mozaïek en het Concertgebouw."
+      }
+    },
+    {
+      "name": "De Stadscoalitie",
+      "role": {
+        "en": "Founding partner. Unlocks talent, enriches cultural life and connects people.",
+        "nl": "Partner vanaf het begin. Ontsluit talent, verrijkt het culturele leven en verbindt mensen."
+      }
+    },
+    {
+      "name": "Verhalenhuis Belvédère",
+      "role": {
+        "en": "Founding partner. Connects people with each other and with the city through art, culture and personal stories.",
+        "nl": "Partner vanaf het begin. Verbindt mensen met elkaar en met de stad via kunst, cultuur en persoonlijke verhalen."
+      }
+    },
+    {
+      "name": "Droom en Daad Foundation",
+      "role": {
+        "en": "Since 2017, making Rotterdam stronger and more beautiful through arts and culture.",
+        "nl": "Maakt Rotterdam sinds 2017 sterker en mooier met kunst en cultuur."
+      }
+    },
+    {
+      "name": "Stichting Toverfluit",
+      "role": {
+        "en": "Supports young refugees in making the most of their talents and building their own future.",
+        "nl": "Steunt jonge vluchtelingen om hun talenten te benutten en zelf hun toekomst op te bouwen."
+      }
+    }
+  ]
+}

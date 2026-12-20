@@ -1,0 +1,24 @@
+{
+  "title": {
+    "text": {
+      "en": "Hear the choir",
+      "nl": "Hoor het koor"
+    },
+    "accent": {
+      "en": "choir",
+      "nl": "koor"
+    }
+  },
+  "body": {
+    "en": "Two films about how the choir began, and the songs it sings today.",
+    "nl": "Twee films over hoe het koor begon, en de liederen die het vandaag zingt."
+  },
+  "stageTitle": {
+    "en": "On stage",
+    "nl": "Op het podium"
+  },
+  "stageLead": {
+    "en": "Muwashahat and songs, with the original Arabic title.",
+    "nl": "Muwashahat en liederen, met de oorspronkelijke Arabische titel."
+  }
+}

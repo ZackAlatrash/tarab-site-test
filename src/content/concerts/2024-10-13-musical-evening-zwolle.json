@@ -1,0 +1,26 @@
+{
+  "date": "2024-10-13",
+  "datePrecision": "day",
+  "title": {
+    "en": "Musical Evening in Zwolle",
+    "nl": "Muzikale avond in Zwolle"
+  },
+  "venue": {
+    "en": "Schouwburg Odeon",
+    "nl": ""
+  },
+  "city": "Zwolle",
+  "with": {
+    "en": "Mira and Wasim Arsalan",
+    "nl": "Mira en Wasim Arsalan"
+  },
+  "image": {
+    "src": "uploads/concert-01-zwolle-singers.jpg",
+    "alt": {
+      "en": "Singers of the TARAB Choir in embroidered green and gold dresses on the red-lit stage of Schouwburg Odeon, Zwolle",
+      "nl": "Zangeressen van het TARAB Koor in groen-gouden geborduurde jurken op het rood verlichte podium van Schouwburg Odeon, Zwolle"
+    }
+  },
+  "status": "scheduled",
+  "visible": true
+}

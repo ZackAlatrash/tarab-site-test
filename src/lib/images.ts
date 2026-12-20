@@ -10,16 +10,10 @@ import path from 'node:path';
 import { existsSync } from 'node:fs';
 import sharp from 'sharp';
 import type { ImageMetadata } from 'astro';
-import type { T } from './i18n';
+import type { Photo } from './schemas';
 
-/** Structurally identical to the zod-derived photo type in the content schema (Task 2). */
-export type Photo = {
-  src: string; // 'uploads/<file>'
-  alt: T;
-  caption?: T;
-  credit?: string;
-  focus?: string; // 'top' | 'NN% NN%' | ... (see focusToPosition)
-};
+/** A photo slot as stored in content: { src: 'uploads/<file>', alt, caption?, credit?, focus? } (see PhotoSchema). */
+export type { Photo };
 
 // Image files only: the folder also holds SEED.md, which must not be imported.
 const uploads = import.meta.glob<ImageMetadata>(

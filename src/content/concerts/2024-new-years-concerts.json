@@ -1,0 +1,14 @@
+{
+  "date": "2024-01-01",
+  "datePrecision": "year",
+  "title": {
+    "en": "New Year’s concerts",
+    "nl": "Nieuwjaarsconcerten"
+  },
+  "with": {
+    "en": "the Nederlands Blazers Ensemble",
+    "nl": "het Nederlands Blazers Ensemble"
+  },
+  "status": "scheduled",
+  "visible": true
+}

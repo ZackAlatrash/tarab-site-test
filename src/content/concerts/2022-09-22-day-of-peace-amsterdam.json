@@ -1,0 +1,19 @@
+{
+  "date": "2022-09-22",
+  "datePrecision": "day",
+  "title": {
+    "en": "International Day of Peace",
+    "nl": "Internationale Dag van de Vrede"
+  },
+  "venue": {
+    "en": "Podium Mozaïek",
+    "nl": ""
+  },
+  "city": "Amsterdam",
+  "with": {
+    "en": "the Nederlands Blazers Ensemble",
+    "nl": "het Nederlands Blazers Ensemble"
+  },
+  "status": "scheduled",
+  "visible": true
+}

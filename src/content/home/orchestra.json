@@ -1,0 +1,106 @@
+{
+  "title": {
+    "text": {
+      "en": "Where it began: the TARAB Orchestra",
+      "nl": "Waar het begon: het TARAB Orkest"
+    },
+    "accent": {
+      "en": "Orchestra",
+      "nl": "Orkest"
+    }
+  },
+  "body": {
+    "en": "Damascus, 2005. The orchestra carried classical Arabic music across the Middle East and North Africa, often with the great voices of the tradition as guests.",
+    "nl": "Damascus, 2005. Het orkest bracht klassieke Arabische muziek door het Midden-Oosten en Noord-Afrika, vaak met de grote stemmen uit de traditie als gast."
+  },
+  "photos": [
+    {
+      "src": "uploads/orchestra-01-sabah-fakhri.jpg",
+      "alt": {
+        "en": "Sabah Fakhri at the microphone, gesturing towards Majed Sarai Edin, who smiles beside the conductor’s stand",
+        "nl": "Sabah Fakhri aan de microfoon, met een gebaar naar Majed Sarai Edin, die glimlachend naast de dirigentenlessenaar staat"
+      },
+      "caption": {
+        "en": "Sabah Fakhri and Majed Sarai Edin",
+        "nl": "Sabah Fakhri en Majed Sarai Edin"
+      }
+    },
+    {
+      "src": "uploads/orchestra-02-karima-skalli.jpg",
+      "alt": {
+        "en": "Karima Skalli in a gold embroidered gown shaking hands with Majed Sarai Edin, baton in hand, in front of the orchestra",
+        "nl": "Karima Skalli in een goudgeborduurde jurk schudt de hand van Majed Sarai Edin, dirigeerstok in de hand, voor het orkest"
+      },
+      "caption": {
+        "en": "Karima Skalli and Majed Sarai Edin, Doha, 2010",
+        "nl": "Karima Skalli en Majed Sarai Edin, Doha, 2010"
+      }
+    },
+    {
+      "src": "uploads/orchestra-03-lotfi-bouchnak-applause.jpg",
+      "alt": {
+        "en": "Lotfi Bouchnak applauding the audience, with Majed Sarai Edin in a grey jacket beside him and the orchestra behind",
+        "nl": "Lotfi Bouchnak applaudisseert voor het publiek, met Majed Sarai Edin in grijs colbert naast hem en het orkest erachter"
+      },
+      "caption": {
+        "en": "Lotfi Bouchnak and Majed Sarai Edin, Doha, 2010",
+        "nl": "Lotfi Bouchnak en Majed Sarai Edin, Doha, 2010"
+      }
+    },
+    {
+      "src": "uploads/orchestra-04-lotfi-bouchnak-singing.jpg",
+      "alt": {
+        "en": "Lotfi Bouchnak singing in a red scarf while Majed Sarai Edin, in a grey suit, conducts the orchestra beneath the festival banner",
+        "nl": "Lotfi Bouchnak zingt met een rode sjaal terwijl Majed Sarai Edin in grijs pak het orkest dirigeert onder het festivalspandoek"
+      },
+      "caption": {
+        "en": "Oriental Music Festival, Doha, 2010",
+        "nl": "Festival voor Oosterse Muziek, Doha, 2010"
+      }
+    },
+    {
+      "src": "uploads/orchestra-05-mayada-greeting.jpg",
+      "alt": {
+        "en": "Mayada El Hennawy greeting Majed Sarai Edin at the front of the full orchestra on a dark stage",
+        "nl": "Mayada El Hennawy begroet Majed Sarai Edin vooraan bij het voltallige orkest op een donker podium"
+      },
+      "caption": {
+        "en": "Mayada El Hennawy and Majed Sarai Edin",
+        "nl": "Mayada El Hennawy en Majed Sarai Edin"
+      }
+    },
+    {
+      "src": "uploads/orchestra-06-mayada-singing.jpg",
+      "alt": {
+        "en": "Mayada El Hennawy singing at the front of the full orchestra, the conductor on a red podium in the foreground",
+        "nl": "Mayada El Hennawy zingt vooraan bij het voltallige orkest, de dirigent op een rode bok op de voorgrond"
+      },
+      "caption": {
+        "en": "Mayada El Hennawy with the TARAB Orchestra",
+        "nl": "Mayada El Hennawy met het TARAB Orkest"
+      }
+    },
+    {
+      "src": "uploads/orchestra-07-semicircle.jpg",
+      "alt": {
+        "en": "The TARAB Orchestra in a semicircle on a dark stage lit in amber and green, Majed Sarai Edin on the podium",
+        "nl": "Het TARAB Orkest in een halve cirkel op een donker podium in amber en groen licht, Majed Sarai Edin op de bok"
+      },
+      "caption": {
+        "en": "The TARAB Orchestra, Majed Sarai Edin conducting",
+        "nl": "Het TARAB Orkest, onder leiding van Majed Sarai Edin"
+      }
+    },
+    {
+      "src": "uploads/orchestra-08-full-stage.jpg",
+      "alt": {
+        "en": "The full orchestra and singers on a wide dark stage, Majed Sarai Edin in a pool of light on the podium",
+        "nl": "Het voltallige orkest en de zangers op een breed donker podium, Majed Sarai Edin in een lichtcirkel op de bok"
+      },
+      "caption": {
+        "en": "The TARAB Orchestra in concert",
+        "nl": "Het TARAB Orkest in concert"
+      }
+    }
+  ]
+}

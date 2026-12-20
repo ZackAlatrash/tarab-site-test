@@ -1,0 +1,53 @@
+{
+  "photos": [
+    {
+      "src": "uploads/gallery-01-costumes-desert.jpg",
+      "alt": {
+        "en": "The choir in colourful dresses and the orchestra performing in front of a projected desert landscape",
+        "nl": "Het koor in kleurrijke jurken en het orkest voor een geprojecteerd woestijnlandschap"
+      }
+    },
+    {
+      "src": "uploads/gallery-02-singers-seated.jpg",
+      "alt": {
+        "en": "The singers relaxed and laughing together on a stage set, seated and lying on the floor in purple light",
+        "nl": "De zangers ontspannen en lachend samen op een podiumdecor, zittend en liggend op de vloer in paars licht"
+      }
+    },
+    {
+      "src": "uploads/gallery-03-hall-tall.jpg",
+      "alt": {
+        "en": "A packed concert hall in warm light, the choir in rows on stage behind the musicians",
+        "nl": "Een volle concertzaal in warm licht, het koor in rijen op het podium achter de musici"
+      }
+    },
+    {
+      "src": "uploads/gallery-04-palm-stage.jpg",
+      "alt": {
+        "en": "Musicians on a stage washed in violet light in front of a projection of palm trees",
+        "nl": "Musici op een podium in violet licht voor een projectie van palmbomen"
+      }
+    },
+    {
+      "src": "uploads/gallery-05-black-gold-line.jpg",
+      "alt": {
+        "en": "The choir standing in a line in black dresses with gold trim under blue stage light",
+        "nl": "Het koor op een rij in zwarte jurken met gouden biezen onder blauw podiumlicht"
+      }
+    },
+    {
+      "src": "uploads/gallery-06-haarlem-wide.jpg",
+      "alt": {
+        "en": "Wide view of the choir on stage in Haarlem, singers in light dresses in front of the hall’s seating",
+        "nl": "Wijd beeld van het koor op het podium in Haarlem, zangeressen in lichte jurken voor de stoelen van de zaal"
+      }
+    },
+    {
+      "src": "uploads/gallery-07-choir-blue-hall.jpg",
+      "alt": {
+        "en": "Singers of the choir in blue and violet light in a classic concert hall with organ pipes behind",
+        "nl": "Zangers van het koor in blauw en violet licht in een klassieke concertzaal met orgelpijpen erachter"
+      }
+    }
+  ]
+}

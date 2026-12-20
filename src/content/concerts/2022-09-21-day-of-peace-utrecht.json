@@ -1,0 +1,26 @@
+{
+  "date": "2022-09-21",
+  "datePrecision": "day",
+  "title": {
+    "en": "International Day of Peace",
+    "nl": "Internationale Dag van de Vrede"
+  },
+  "venue": {
+    "en": "TivoliVredenburg",
+    "nl": ""
+  },
+  "city": "Utrecht",
+  "with": {
+    "en": "the Nederlands Blazers Ensemble",
+    "nl": "het Nederlands Blazers Ensemble"
+  },
+  "image": {
+    "src": "uploads/concert-03-utrecht-tivoli.jpg",
+    "alt": {
+      "en": "A full hall at TivoliVredenburg in green stage light, the choir and ensemble in front of a large screen",
+      "nl": "Een volle zaal in TivoliVredenburg in groen licht, koor en ensemble voor een groot scherm"
+    }
+  },
+  "status": "scheduled",
+  "visible": true
+}

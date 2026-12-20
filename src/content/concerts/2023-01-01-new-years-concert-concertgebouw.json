@@ -1,0 +1,26 @@
+{
+  "date": "2023-01-01",
+  "datePrecision": "day",
+  "title": {
+    "en": "New Year’s Concert",
+    "nl": "Nieuwjaarsconcert"
+  },
+  "venue": {
+    "en": "Concertgebouw",
+    "nl": ""
+  },
+  "city": "Amsterdam",
+  "with": {
+    "en": "the Nederlands Blazers Ensemble",
+    "nl": "het Nederlands Blazers Ensemble"
+  },
+  "image": {
+    "src": "uploads/concert-02-new-year-concertgebouw.jpg",
+    "alt": {
+      "en": "The choir and the Nederlands Blazers Ensemble in purple light, seen from the hall",
+      "nl": "Het koor en het Nederlands Blazers Ensemble in paars licht, gezien vanuit de zaal"
+    }
+  },
+  "status": "scheduled",
+  "visible": true
+}

@@ -1,0 +1,66 @@
+{
+  "orgName": "TARAB Arts",
+  "legalName": "Stichting TARAB",
+  "email": "info@tarabarts.com",
+  "phone": {
+    "display": "+31 6 40764788",
+    "e164": "+31640764788"
+  },
+  "city": "Rotterdam",
+  "country": "NL",
+  "founder": {
+    "name": "Majed Sarai Edin",
+    "jobTitle": "Chief conductor",
+    "role": "Founder and chief conductor"
+  },
+  "foundingYear": 2022,
+  "socials": [
+    {
+      "label": "Facebook",
+      "url": "https://www.facebook.com/profile.php?id=100083035345471"
+    },
+    {
+      "label": "YouTube",
+      "url": "https://www.youtube.com/@majedsaraydeen7241"
+    }
+  ],
+  "otherProfiles": [
+    "https://www.youtube.com/@tarab6560"
+  ],
+  "youtubeChannel": "https://www.youtube.com/@majedsaraydeen7241",
+  "genres": [
+    "Arabic classical music",
+    "Andalusian music",
+    "Muwashahat",
+    "Choral music"
+  ],
+  "seo": {
+    "title": {
+      "en": "TARAB Arts | Choir and cultural foundation, Rotterdam",
+      "nl": "TARAB Arts | Koor en culturele stichting, Rotterdam"
+    },
+    "description": {
+      "en": "TARAB is a Rotterdam choir and cultural foundation led by Maestro Majed Sarai Edin, performing Middle Eastern, North African and Andalusian musical heritage.",
+      "nl": "TARAB is een Rotterdams koor en culturele stichting onder leiding van maestro Majed Sarai Edin, met muzikaal erfgoed uit het Midden-Oosten, Noord-Afrika en Andalusië."
+    },
+    "shareTitle": {
+      "en": "TARAB Arts | Rapture shines through us",
+      "nl": ""
+    },
+    "shareDescription": {
+      "en": "Choir and cultural foundation in Rotterdam. Middle Eastern, North African and Andalusian musical heritage, led by Maestro Majed Sarai Edin.",
+      "nl": ""
+    }
+  },
+  "ogImage": {
+    "src": "uploads/og-choir-red-stage.jpg",
+    "alt": {
+      "en": "The TARAB Choir singing on an ornate red stage set",
+      "nl": ""
+    }
+  },
+  "credits": {
+    "en": "Photography: Foppe Schut, Peter Lodder, Firas Kalousie, Joop Reijngoud, Hala Al Murwawi, Amr Lakmoush",
+    "nl": "Fotografie: Foppe Schut, Peter Lodder, Firas Kalousie, Joop Reijngoud, Hala Al Murwawi, Amr Lakmoush"
+  }
+}

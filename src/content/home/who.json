@@ -1,0 +1,62 @@
+{
+  "title": {
+    "en": "Who we are",
+    "nl": "Wie we zijn"
+  },
+  "statement": {
+    "text": {
+      "en": "Singers of seven nationalities, bringing forgotten songs back to the stage.",
+      "nl": "Zangers van zeven nationaliteiten, die vergeten liederen terugbrengen op het podium."
+    },
+    "accent": {
+      "en": "forgotten",
+      "nl": "vergeten"
+    }
+  },
+  "body": {
+    "en": "Stichting TARAB is a Rotterdam foundation that brings people together through performance, music education and cultural exchange. Its singers have Syrian, Kurdish, Syriac, Druze, Moroccan, Tunisian, Turkish and Dutch roots, and each voice brings its own character to a shared heritage.",
+    "nl": "Stichting TARAB is een Rotterdamse stichting die mensen samenbrengt via concerten, muziekonderwijs en culturele uitwisseling. De zangers hebben Syrische, Koerdische, Aramese, Druzische, Marokkaanse, Tunesische, Turkse en Nederlandse wortels, en elke stem geeft een eigen kleur aan een gedeeld erfgoed."
+  },
+  "focus": {
+    "en": "The choir looks for compositions from the first half of the 20th century that were forgotten or misrepresented over time. Dialects and influences run from Andalusia, through North Africa, to the Middle East.",
+    "nl": "Het koor zoekt composities uit de eerste helft van de twintigste eeuw die in de vergetelheid raakten of in de loop der tijd verkeerd werden vertolkt. Dialecten en invloeden lopen van Andalusië, via Noord-Afrika, tot in het Midden-Oosten."
+  },
+  "photo": {
+    "src": "uploads/who-singers-closeup.jpg",
+    "alt": {
+      "en": "Women of the TARAB Choir in green and gold embroidered dresses, singing from their scores",
+      "nl": "Zangeressen van het TARAB Koor in groen-gouden geborduurde jurken, zingend uit hun partituur"
+    },
+    "caption": {
+      "en": "Voices of the choir, mid-song",
+      "nl": "Stemmen van het koor, midden in een lied"
+    }
+  },
+  "loop": true,
+  "repertoireTitle": {
+    "en": "Repertoire",
+    "nl": "Repertoire"
+  },
+  "repertoire": [
+    {
+      "en": "Andalusian muwashahat",
+      "nl": "Andalusische muwashahat"
+    },
+    {
+      "en": "Arabic tarab classics",
+      "nl": "Arabische tarabklassiekers"
+    },
+    {
+      "en": "Aramaic and Syriac songs",
+      "nl": "Liederen in het Aramees en Syrisch"
+    },
+    {
+      "en": "Folk and traditional songs",
+      "nl": "Volksmuziek en traditionele liederen"
+    },
+    {
+      "en": "Fusion",
+      "nl": "Fusion"
+    }
+  ]
+}

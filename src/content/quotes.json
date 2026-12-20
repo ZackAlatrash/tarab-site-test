@@ -1,0 +1,26 @@
+{
+  "quotes": [
+    {
+      "quote": {
+        "en": "You have music for listening, but you have music for the heart. That’s muwashahat.",
+        "nl": "Er is muziek om naar te luisteren, en er is muziek voor het hart. Dat is muwashahat."
+      },
+      "name": "Ahmed Ashram",
+      "role": {
+        "en": "singer",
+        "nl": "zanger"
+      }
+    },
+    {
+      "quote": {
+        "en": "I believe that we as a choir can contribute to making Arabic music known in the Netherlands and in Western Europe.",
+        "nl": "Ik geloof dat wij als koor Arabische muziek bekender kunnen maken in Nederland en in West-Europa."
+      },
+      "name": "Matanja van der Wart",
+      "role": {
+        "en": "singer",
+        "nl": "zangeres"
+      }
+    }
+  ]
+}
