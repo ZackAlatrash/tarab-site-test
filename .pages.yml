@@ -740,7 +740,7 @@ content:
                   - name: en
                     type: string
                     label: English
-                    description: One word from the headline that is shown in gold. Copy it exactly. The gold word must appear in the headline, or it will show without gold.
+                    description: One word from the headline that is shown in gold. Copy it exactly. If it is not in the headline, the headline shows without gold.
                   - name: nl
                     type: string
                     label: Nederlands
@@ -752,7 +752,7 @@ content:
               - name: en
                 type: text
                 label: English
-                description: "Shown under the headline. Type {voices} to show the number of singers in words. Example: Songs sung by {voices} voices"
+                description: Shown under the headline. Type {voices} to show the number of singers in words.
                 required: true
               - name: nl
                 type: text
@@ -789,7 +789,7 @@ content:
                   - name: en
                     type: string
                     label: English
-                    description: "What is in the photo, for blind visitors. Example: The choir in green dresses on a lit stage"
+                    description: What is in the photo, for blind visitors.
                     required: true
                   - name: nl
                     type: string
@@ -851,7 +851,7 @@ content:
               - name: en
                 type: string
                 label: English
-                description: "Small line under the word. Example: noun, Arabic"
+                description: Small line under the word.
                 required: true
               - name: nl
                 type: string
@@ -864,7 +864,7 @@ content:
               - name: en
                 type: text
                 label: English
-                description: "Each meaning of the word on its own line. Use the add button below for more. Example: Musical ecstasy"
+                description: Each meaning of the word on its own line. Use the add button below for more.
                 required: true
               - name: nl
                 type: text
@@ -882,7 +882,7 @@ content:
               - name: en
                 type: text
                 label: English
-                description: "The explanation. Example: Tarab is the feeling that music lifts you."
+                description: The explanation.
                 required: true
               - name: nl
                 type: text
@@ -938,7 +938,7 @@ content:
                   - name: en
                     type: string
                     label: English
-                    description: "One word from the headline that is shown in gold. Copy it exactly. The gold word must appear in the headline, or it will show without gold. Example: through"
+                    description: One word from the headline that is shown in gold. Copy it exactly. If it is not in the headline, the headline shows without gold.
                   - name: nl
                     type: string
                     label: Nederlands
@@ -963,7 +963,7 @@ content:
               - name: en
                 type: text
                 label: English
-                description: "One or two sentences. Example: We bring old music to new ears."
+                description: One or two sentences.
                 required: true
               - name: nl
                 type: text
@@ -987,7 +987,7 @@ content:
                   - name: en
                     type: string
                     label: English
-                    description: "What is in the photo, for blind visitors. Example: The choir in green dresses on a lit stage"
+                    description: What is in the photo, for blind visitors.
                     required: true
                   - name: nl
                     type: string
@@ -1041,7 +1041,6 @@ content:
               - name: en
                 type: string
                 label: English
-                description: "Example: Our repertoire"
                 required: true
               - name: nl
                 type: string
@@ -1054,7 +1053,7 @@ content:
               - name: en
                 type: string
                 label: English
-                description: "One line for each style or song. Use the add button below for more. Example: Andalusian muwashahat"
+                description: One line for each style or song. Use the add button below for more.
                 required: true
               - name: nl
                 type: string
@@ -1079,7 +1078,6 @@ content:
               - name: en
                 type: string
                 label: English
-                description: "Example: The Maestro"
                 required: true
               - name: nl
                 type: string
@@ -1110,7 +1108,7 @@ content:
                   - name: en
                     type: string
                     label: English
-                    description: "One word from the headline that is shown in gold. Copy it exactly. The gold word must appear in the headline, or it will show without gold. Example: through"
+                    description: One word from the headline that is shown in gold. Copy it exactly. If it is not in the headline, the headline shows without gold.
                   - name: nl
                     type: string
                     label: Nederlands
@@ -1122,7 +1120,7 @@ content:
               - name: en
                 type: text
                 label: English
-                description: "Always visible. Example: Majed Sarai Edin is a conductor and composer."
+                description: Always visible.
                 required: true
               - name: nl
                 type: text
@@ -1163,7 +1161,7 @@ content:
                   - name: en
                     type: string
                     label: English
-                    description: "What is in the photo, for blind visitors. Example: The choir in green dresses on a lit stage"
+                    description: What is in the photo, for blind visitors.
                     required: true
                   - name: nl
                     type: string
@@ -1261,7 +1259,6 @@ content:
               - name: en
                 type: string
                 label: English
-                description: "Example: Shared the stage with"
                 required: true
               - name: nl
                 type: string
@@ -1270,7 +1267,7 @@ content:
           - name: stars
             type: string
             label: Names
-            description: "One name per line. Use the add button below for more. Example: Marcel Khalife"
+            description: One name per line. Use the add button below for more.
             list: true
           - name: play
             type: object
@@ -1302,7 +1299,7 @@ content:
                       - name: en
                         type: string
                         label: English
-                        description: "One word from the headline that is shown in gold. Copy it exactly. The gold word must appear in the headline, or it will show without gold. Example: through"
+                        description: One word from the headline that is shown in gold. Copy it exactly. If it is not in the headline, the headline shows without gold.
                       - name: nl
                         type: string
                         label: Nederlands
@@ -1338,7 +1335,7 @@ content:
                       - name: en
                         type: string
                         label: English
-                        description: "What is in the photo, for blind visitors. Example: The choir in green dresses on a lit stage"
+                        description: What is in the photo, for blind visitors.
                         required: true
                       - name: nl
                         type: string
@@ -1415,7 +1412,7 @@ content:
                       - name: en
                         type: string
                         label: English
-                        description: "One word from the headline that is shown in gold. Copy it exactly. The gold word must appear in the headline, or it will show without gold. Example: through"
+                        description: One word from the headline that is shown in gold. Copy it exactly. If it is not in the headline, the headline shows without gold.
                       - name: nl
                         type: string
                         label: Nederlands
@@ -1513,7 +1510,7 @@ content:
           - name: voices
             type: number
             label: Number of voices
-            description: "How many singers are in the choir. Example: 40"
+            description: How many singers are in the choir.
             required: true
             options:
               min: 1
@@ -1524,7 +1521,6 @@ content:
               - name: en
                 type: string
                 label: English
-                description: "Example: voices, one sound"
                 required: true
               - name: nl
                 type: string
@@ -1560,7 +1556,7 @@ content:
                   - name: en
                     type: string
                     label: English
-                    description: "What is in the photo, for blind visitors. Example: The choir in green dresses on a lit stage"
+                    description: What is in the photo, for blind visitors.
                     required: true
                   - name: nl
                     type: string
@@ -1633,7 +1629,7 @@ content:
                   - name: en
                     type: string
                     label: English
-                    description: "What is in the photo, for blind visitors. Example: The choir in green dresses on a lit stage"
+                    description: What is in the photo, for blind visitors.
                     required: true
                   - name: nl
                     type: string
@@ -1693,7 +1689,7 @@ content:
                   - name: en
                     type: string
                     label: English
-                    description: "What is in the photo, for blind visitors. Example: The choir in green dresses on a lit stage"
+                    description: What is in the photo, for blind visitors.
                     required: true
                   - name: nl
                     type: string
@@ -1768,7 +1764,7 @@ content:
                   - name: en
                     type: string
                     label: English
-                    description: "One word from the headline that is shown in gold. Copy it exactly. The gold word must appear in the headline, or it will show without gold. Example: through"
+                    description: One word from the headline that is shown in gold. Copy it exactly. If it is not in the headline, the headline shows without gold.
                   - name: nl
                     type: string
                     label: Nederlands
@@ -1817,7 +1813,7 @@ content:
                   - name: en
                     type: string
                     label: English
-                    description: "What is in the photo, for blind visitors. Example: The choir in green dresses on a lit stage"
+                    description: What is in the photo, for blind visitors.
                     required: true
                   - name: nl
                     type: string
@@ -1830,7 +1826,7 @@ content:
                   - name: en
                     type: string
                     label: English
-                    description: "Short text shown with the photo (optional). Example: Concert in Utrecht, 2022"
+                    description: Short text shown with the photo (optional).
                   - name: nl
                     type: string
                     label: Nederlands
@@ -1878,7 +1874,7 @@ content:
                   - name: en
                     type: string
                     label: English
-                    description: "What is in the photo, for blind visitors. Example: The choir in green dresses on a lit stage"
+                    description: What is in the photo, for blind visitors.
                     required: true
                   - name: nl
                     type: string
@@ -1953,7 +1949,7 @@ content:
                   - name: en
                     type: string
                     label: English
-                    description: "One word from the headline that is shown in gold. Copy it exactly. The gold word must appear in the headline, or it will show without gold. Example: through"
+                    description: One word from the headline that is shown in gold. Copy it exactly. If it is not in the headline, the headline shows without gold.
                   - name: nl
                     type: string
                     label: Nederlands
@@ -2067,7 +2063,7 @@ content:
                   - name: en
                     type: string
                     label: English
-                    description: "One word from the headline that is shown in gold. Copy it exactly. The gold word must appear in the headline, or it will show without gold. Example: through"
+                    description: One word from the headline that is shown in gold. Copy it exactly. If it is not in the headline, the headline shows without gold.
                   - name: nl
                     type: string
                     label: Nederlands
@@ -2079,7 +2075,6 @@ content:
               - name: en
                 type: text
                 label: English
-                description: "Example: Past and upcoming concerts."
                 required: true
               - name: nl
                 type: text
@@ -2118,7 +2113,7 @@ content:
                   - name: en
                     type: string
                     label: English
-                    description: "One word from the headline that is shown in gold. Copy it exactly. The gold word must appear in the headline, or it will show without gold. Example: through"
+                    description: One word from the headline that is shown in gold. Copy it exactly. If it is not in the headline, the headline shows without gold.
                   - name: nl
                     type: string
                     label: Nederlands
@@ -2194,7 +2189,7 @@ content:
                   - name: en
                     type: string
                     label: English
-                    description: "One word from the headline that is shown in gold. Copy it exactly. The gold word must appear in the headline, or it will show without gold. Example: through"
+                    description: One word from the headline that is shown in gold. Copy it exactly. If it is not in the headline, the headline shows without gold.
                   - name: nl
                     type: string
                     label: Nederlands
@@ -2214,7 +2209,6 @@ content:
               - name: en
                 type: string
                 label: English
-                description: "Example: Our partners"
                 required: true
               - name: nl
                 type: string
@@ -2227,7 +2221,7 @@ content:
               - name: en
                 type: text
                 label: English
-                description: "Type {Partners} to show the number of partners in words. Example: {Partners} organisations support us"
+                description: Type {Partners} to show the number of partners in words.
                 required: true
               - name: nl
                 type: text
@@ -2251,7 +2245,7 @@ content:
                   - name: en
                     type: string
                     label: English
-                    description: "What is in the photo, for blind visitors. Example: The choir in green dresses on a lit stage"
+                    description: What is in the photo, for blind visitors.
                     required: true
                   - name: nl
                     type: string
@@ -2326,7 +2320,7 @@ content:
                   - name: en
                     type: string
                     label: English
-                    description: "One word from the headline that is shown in gold. Copy it exactly. The gold word must appear in the headline, or it will show without gold. Example: through"
+                    description: One word from the headline that is shown in gold. Copy it exactly. If it is not in the headline, the headline shows without gold.
                   - name: nl
                     type: string
                     label: Nederlands
@@ -2338,7 +2332,6 @@ content:
               - name: en
                 type: text
                 label: English
-                description: "Example: We would love to hear from you."
                 required: true
               - name: nl
                 type: text
@@ -2351,7 +2344,6 @@ content:
               - name: en
                 type: string
                 label: English
-                description: "Example: Based in Rotterdam, performing everywhere"
                 required: true
               - name: nl
                 type: string
@@ -2506,10 +2498,10 @@ content:
       - name: foundingYear
         type: number
         label: Year founded
-        description: Only used by Google, not shown on the page.
         options:
           min: 1900
           max: 2100
+        description: Only used by Google, not shown on the page.
       - name: socials
         type: object
         label: Social media
@@ -2565,7 +2557,7 @@ content:
               - name: en
                 type: string
                 label: English
-                description: "Keep it under 60 characters. Example: TARAB Arts, choir from Rotterdam"
+                description: Keep it under 60 characters.
                 required: true
               - name: nl
                 type: string
@@ -2578,7 +2570,7 @@ content:
               - name: en
                 type: text
                 label: English
-                description: "One or two sentences. Example: A choir singing the music of the Middle East and Andalusia"
+                description: One or two sentences.
                 required: true
               - name: nl
                 type: text
@@ -2591,7 +2583,6 @@ content:
               - name: en
                 type: string
                 label: English
-                description: "Example: TARAB Arts"
                 required: true
               - name: nl
                 type: string
@@ -2628,7 +2619,7 @@ content:
               - name: en
                 type: string
                 label: English
-                description: "What is in the photo, for blind visitors. Example: The choir in green dresses on a lit stage"
+                description: What is in the photo, for blind visitors.
                 required: true
               - name: nl
                 type: string
@@ -2641,7 +2632,7 @@ content:
               - name: en
                 type: string
                 label: English
-                description: "Short text shown with the photo (optional). Example: Concert in Utrecht, 2022"
+                description: Short text shown with the photo (optional).
               - name: nl
                 type: string
                 label: Nederlands
@@ -2679,7 +2670,7 @@ content:
           - name: en
             type: string
             label: English
-            description: "Photo and website credits shown in the footer (optional). Example: Photos by Anna de Vries"
+            description: Photo and website credits shown in the footer (optional).
           - name: nl
             type: string
             label: Nederlands
