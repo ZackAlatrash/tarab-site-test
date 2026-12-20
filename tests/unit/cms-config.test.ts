@@ -91,13 +91,37 @@ describe('compare()', () => {
   const yml = (fields: Field[]) => ({ content: [{ name: 'x', type: 'file', path: 'src/content/x.json', fields }] });
 
   it('passes when the CMS covers the required fields', () => {
-    expect(compare(yml([{ name: 'a', type: 'string' }]), schemas)).toEqual([]);
+    expect(compare(yml([{ name: 'a', type: 'string', required: true }]), schemas)).toEqual([]);
   });
   it('reports a field the schema does not know', () => {
     expect(compare(yml([{ name: 'a', type: 'string' }, { name: 'zzz', type: 'string' }]), schemas).join('\n')).toMatch(/zzz/);
   });
   it('reports a required schema field missing from the CMS', () => {
     expect(compare(yml([{ name: 'b', type: 'string' }]), schemas).join('\n')).toMatch(/a/);
+  });
+  it('catches a dropped required flag on a required leaf', () => {
+    const out = compare(yml([{ name: 'a', type: 'string' }]), { 'x.json': [{ path: 'a', required: true }] }).join('\n');
+    expect(out).toMatch(/"a" must be marked required/);
+  });
+  it('catches a required flag on a field the schema treats as optional', () => {
+    const out = compare(yml([{ name: 'a', type: 'string', required: true }, { name: 'b', type: 'string', required: true }]), schemas).join('\n');
+    expect(out).toMatch(/"b" is marked required/);
+  });
+  it('exempts leaves inside an optional object, and requires them in list items', () => {
+    const s = { 'x.json': [
+      { path: 'img', required: false }, { path: 'img.src', required: true },
+      { path: 'items', required: false }, { path: 'items[].name', required: true },
+    ] };
+    const ok = yml([
+      { name: 'img', type: 'object', fields: [{ name: 'src', type: 'image' }] },
+      { name: 'items', type: 'object', list: true, fields: [{ name: 'name', type: 'string', required: true }] },
+    ]);
+    expect(compare(ok, s)).toEqual([]);
+    const bad = yml([
+      { name: 'img', type: 'object', fields: [{ name: 'src', type: 'image', required: true }] },
+      { name: 'items', type: 'object', list: true, fields: [{ name: 'name', type: 'string' }] },
+    ]);
+    expect(compare(bad, s).join('\n')).toMatch(/img\.src.*optional[\s\S]*items\[\]\.name.*must be marked required/);
   });
   it('reports a content file the CMS does not edit', () => {
     expect(compare({ content: [] }, schemas).join('\n')).toMatch(/x\.json/);

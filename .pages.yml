@@ -43,7 +43,7 @@ content:
       - name: visible
         type: boolean
         label: Visible on the website
-        description: "Switch off to prepare a concert without showing it yet. Example: off while you wait for the ticket link"
+        description: Switch off to prepare a concert without showing it yet.
         default: true
       - name: datePrecision
         type: select
@@ -141,23 +141,21 @@ content:
       - name: image
         type: object
         label: Concert photo
-        description: A photo for this concert (optional).
-        fields: &a2
+        description: A photo for this concert (optional). If you add one, also describe it below.
+        fields:
           - name: src
             type: image
             label: Photo
             description: Choose a photo from the library or upload a new one.
-            required: true
           - name: alt
             type: object
             label: Describe the photo
-            description: "Describe the photo for blind visitors. Example: The choir in green dresses on a lit stage"
+            description: "Describe the photo for blind visitors (needed when you add a photo). Example: The choir in green dresses on a lit stage"
             fields:
               - name: en
                 type: string
                 label: English
-                description: "English text. Describe the photo for blind visitors. Example: The choir in green dresses on a lit stage"
-                required: true
+                description: "English text. Describe the photo for blind visitors (needed when you add a photo). Example: The choir in green dresses on a lit stage"
               - name: nl
                 type: string
                 label: Nederlands
@@ -179,7 +177,8 @@ content:
             type: string
             label: Photographer
             description: "Who took the photo (optional). Example: Anna de Vries"
-          - name: focus
+          - &a2
+            name: focus
             type: select
             label: Important point
             description: "Where the most important part of the photo is, so it is never cut off. Example: Top (for faces)"
@@ -293,7 +292,7 @@ content:
           - name: home
             type: boolean
             label: Show on the homepage
-            description: "Switch off to keep this video off the homepage. Example: on"
+            description: Switch off to keep this video off the homepage.
             default: true
         list: true
       - name: performances
@@ -318,7 +317,44 @@ content:
         type: object
         label: Gallery photos
         description: The photos in the gallery. Drag to change the order. The first seven also show on the homepage.
-        fields: *a2
+        fields:
+          - name: src
+            type: image
+            label: Photo
+            description: Choose a photo from the library or upload a new one.
+            required: true
+          - name: alt
+            type: object
+            label: Describe the photo
+            description: "Describe the photo for blind visitors. Example: The choir in green dresses on a lit stage"
+            fields:
+              - name: en
+                type: string
+                label: English
+                description: "English text. Describe the photo for blind visitors. Example: The choir in green dresses on a lit stage"
+                required: true
+              - name: nl
+                type: string
+                label: Nederlands
+                description: The Dutch version. If you leave it empty, Dutch visitors see the English text.
+          - name: caption
+            type: object
+            label: Caption
+            description: "Short text shown with the photo (optional). Example: Concert in Utrecht, 2022"
+            fields:
+              - name: en
+                type: string
+                label: English
+                description: "English text. Short text shown with the photo (optional). Example: Concert in Utrecht, 2022"
+              - name: nl
+                type: string
+                label: Nederlands
+                description: The Dutch version. If you leave it empty, Dutch visitors see the English text.
+          - name: credit
+            type: string
+            label: Photographer
+            description: "Who took the photo (optional). Example: Anna de Vries"
+          - *a2
         list: true
   - name: partners
     label: Partners
@@ -418,47 +454,47 @@ content:
           - name: tarab
             type: boolean
             label: What "tarab" means
-            description: "Switch off to hide this section and its menu link from the website. Example: on"
+            description: Switch off to hide this section and its menu link from the website.
             default: true
           - name: who
             type: boolean
             label: Who we are
-            description: "Switch off to hide this section and its menu link from the website. Example: on"
+            description: Switch off to hide this section and its menu link from the website.
             default: true
           - name: choir
             type: boolean
             label: The choir
-            description: "Switch off to hide this section and its menu link from the website. Example: on"
+            description: Switch off to hide this section and its menu link from the website.
             default: true
           - name: rehearsal
             type: boolean
             label: In rehearsal
-            description: "Switch off to hide this section and its menu link from the website. Example: on"
+            description: Switch off to hide this section and its menu link from the website.
             default: true
           - name: orchestra
             type: boolean
             label: The orchestra
-            description: "Switch off to hide this section and its menu link from the website. Example: on"
+            description: Switch off to hide this section and its menu link from the website.
             default: true
           - name: concerts
             type: boolean
             label: Concerts
-            description: "Switch off to hide this section and its menu link from the website. Example: on"
+            description: Switch off to hide this section and its menu link from the website.
             default: true
           - name: media
             type: boolean
             label: Videos ("Hear the choir")
-            description: "Switch off to hide this section and its menu link from the website. Example: on"
+            description: Switch off to hide this section and its menu link from the website.
             default: true
           - name: gallery
             type: boolean
             label: Gallery
-            description: "Switch off to hide this section and its menu link from the website. Example: on"
+            description: Switch off to hide this section and its menu link from the website.
             default: true
           - name: partners
             type: boolean
             label: Partners
-            description: "Switch off to hide this section and its menu link from the website. Example: on"
+            description: Switch off to hide this section and its menu link from the website.
             default: true
       - name: home-hero
         label: Opening screen
@@ -546,12 +582,49 @@ content:
             label: Photo
             description: Shown before the video starts, or instead of it.
             required: true
-            fields: *a2
+            fields:
+              - name: src
+                type: image
+                label: Photo
+                description: Choose a photo from the library or upload a new one.
+                required: true
+              - name: alt
+                type: object
+                label: Describe the photo
+                description: "Describe the photo for blind visitors. Example: The choir in green dresses on a lit stage"
+                fields:
+                  - name: en
+                    type: string
+                    label: English
+                    description: "English text. Describe the photo for blind visitors. Example: The choir in green dresses on a lit stage"
+                    required: true
+                  - name: nl
+                    type: string
+                    label: Nederlands
+                    description: The Dutch version. If you leave it empty, Dutch visitors see the English text.
+              - name: caption
+                type: object
+                label: Caption
+                description: "Short text shown with the photo (optional). Example: Concert in Utrecht, 2022"
+                fields:
+                  - name: en
+                    type: string
+                    label: English
+                    description: "English text. Short text shown with the photo (optional). Example: Concert in Utrecht, 2022"
+                  - name: nl
+                    type: string
+                    label: Nederlands
+                    description: The Dutch version. If you leave it empty, Dutch visitors see the English text.
+              - name: credit
+                type: string
+                label: Photographer
+                description: "Who took the photo (optional). Example: Anna de Vries"
+              - *a2
           - &a4
             name: loop
             type: boolean
             label: Play the concert video over this photo
-            description: "Switch off to show only the photo. Example: on"
+            description: Switch off to show only the photo.
             default: true
       - name: home-tarab
         label: What "tarab" means
@@ -694,7 +767,44 @@ content:
             label: Photo
             description: Shown with this section.
             required: true
-            fields: *a2
+            fields:
+              - name: src
+                type: image
+                label: Photo
+                description: Choose a photo from the library or upload a new one.
+                required: true
+              - name: alt
+                type: object
+                label: Describe the photo
+                description: "Describe the photo for blind visitors. Example: The choir in green dresses on a lit stage"
+                fields:
+                  - name: en
+                    type: string
+                    label: English
+                    description: "English text. Describe the photo for blind visitors. Example: The choir in green dresses on a lit stage"
+                    required: true
+                  - name: nl
+                    type: string
+                    label: Nederlands
+                    description: The Dutch version. If you leave it empty, Dutch visitors see the English text.
+              - name: caption
+                type: object
+                label: Caption
+                description: "Short text shown with the photo (optional). Example: Concert in Utrecht, 2022"
+                fields:
+                  - name: en
+                    type: string
+                    label: English
+                    description: "English text. Short text shown with the photo (optional). Example: Concert in Utrecht, 2022"
+                  - name: nl
+                    type: string
+                    label: Nederlands
+                    description: The Dutch version. If you leave it empty, Dutch visitors see the English text.
+              - name: credit
+                type: string
+                label: Photographer
+                description: "Who took the photo (optional). Example: Anna de Vries"
+              - *a2
           - *a4
           - name: repertoireTitle
             type: object
@@ -812,7 +922,44 @@ content:
             label: Portrait
             description: A photo of the Maestro.
             required: true
-            fields: *a2
+            fields:
+              - name: src
+                type: image
+                label: Photo
+                description: Choose a photo from the library or upload a new one.
+                required: true
+              - name: alt
+                type: object
+                label: Describe the photo
+                description: "Describe the photo for blind visitors. Example: The choir in green dresses on a lit stage"
+                fields:
+                  - name: en
+                    type: string
+                    label: English
+                    description: "English text. Describe the photo for blind visitors. Example: The choir in green dresses on a lit stage"
+                    required: true
+                  - name: nl
+                    type: string
+                    label: Nederlands
+                    description: The Dutch version. If you leave it empty, Dutch visitors see the English text.
+              - name: caption
+                type: object
+                label: Caption
+                description: "Short text shown with the photo (optional). Example: Concert in Utrecht, 2022"
+                fields:
+                  - name: en
+                    type: string
+                    label: English
+                    description: "English text. Short text shown with the photo (optional). Example: Concert in Utrecht, 2022"
+                  - name: nl
+                    type: string
+                    label: Nederlands
+                    description: The Dutch version. If you leave it empty, Dutch visitors see the English text.
+              - name: credit
+                type: string
+                label: Photographer
+                description: "Who took the photo (optional). Example: Anna de Vries"
+              - *a2
           - name: careerTitle
             type: object
             label: Title of the career list
@@ -938,7 +1085,44 @@ content:
                 label: Photo
                 description: Shown with this block.
                 required: true
-                fields: *a2
+                fields:
+                  - name: src
+                    type: image
+                    label: Photo
+                    description: Choose a photo from the library or upload a new one.
+                    required: true
+                  - name: alt
+                    type: object
+                    label: Describe the photo
+                    description: "Describe the photo for blind visitors. Example: The choir in green dresses on a lit stage"
+                    fields:
+                      - name: en
+                        type: string
+                        label: English
+                        description: "English text. Describe the photo for blind visitors. Example: The choir in green dresses on a lit stage"
+                        required: true
+                      - name: nl
+                        type: string
+                        label: Nederlands
+                        description: The Dutch version. If you leave it empty, Dutch visitors see the English text.
+                  - name: caption
+                    type: object
+                    label: Caption
+                    description: "Short text shown with the photo (optional). Example: Concert in Utrecht, 2022"
+                    fields:
+                      - name: en
+                        type: string
+                        label: English
+                        description: "English text. Short text shown with the photo (optional). Example: Concert in Utrecht, 2022"
+                      - name: nl
+                        type: string
+                        label: Nederlands
+                        description: The Dutch version. If you leave it empty, Dutch visitors see the English text.
+                  - name: credit
+                    type: string
+                    label: Photographer
+                    description: "Who took the photo (optional). Example: Anna de Vries"
+                  - *a2
           - name: work
             type: object
             label: At work
@@ -987,7 +1171,44 @@ content:
                     label: Photo
                     description: The photo.
                     required: true
-                    fields: *a2
+                    fields:
+                      - name: src
+                        type: image
+                        label: Photo
+                        description: Choose a photo from the library or upload a new one.
+                        required: true
+                      - name: alt
+                        type: object
+                        label: Describe the photo
+                        description: "Describe the photo for blind visitors. Example: The choir in green dresses on a lit stage"
+                        fields:
+                          - name: en
+                            type: string
+                            label: English
+                            description: "English text. Describe the photo for blind visitors. Example: The choir in green dresses on a lit stage"
+                            required: true
+                          - name: nl
+                            type: string
+                            label: Nederlands
+                            description: The Dutch version. If you leave it empty, Dutch visitors see the English text.
+                      - name: caption
+                        type: object
+                        label: Caption
+                        description: "Short text shown with the photo (optional). Example: Concert in Utrecht, 2022"
+                        fields:
+                          - name: en
+                            type: string
+                            label: English
+                            description: "English text. Short text shown with the photo (optional). Example: Concert in Utrecht, 2022"
+                          - name: nl
+                            type: string
+                            label: Nederlands
+                            description: The Dutch version. If you leave it empty, Dutch visitors see the English text.
+                      - name: credit
+                        type: string
+                        label: Photographer
+                        description: "Who took the photo (optional). Example: Anna de Vries"
+                      - *a2
                   - name: when
                     type: object
                     label: When
@@ -1049,7 +1270,44 @@ content:
             label: Wide photo
             description: The wide photo of the choir.
             required: true
-            fields: *a2
+            fields:
+              - name: src
+                type: image
+                label: Photo
+                description: Choose a photo from the library or upload a new one.
+                required: true
+              - name: alt
+                type: object
+                label: Describe the photo
+                description: "Describe the photo for blind visitors. Example: The choir in green dresses on a lit stage"
+                fields:
+                  - name: en
+                    type: string
+                    label: English
+                    description: "English text. Describe the photo for blind visitors. Example: The choir in green dresses on a lit stage"
+                    required: true
+                  - name: nl
+                    type: string
+                    label: Nederlands
+                    description: The Dutch version. If you leave it empty, Dutch visitors see the English text.
+              - name: caption
+                type: object
+                label: Caption
+                description: "Short text shown with the photo (optional). Example: Concert in Utrecht, 2022"
+                fields:
+                  - name: en
+                    type: string
+                    label: English
+                    description: "English text. Short text shown with the photo (optional). Example: Concert in Utrecht, 2022"
+                  - name: nl
+                    type: string
+                    label: Nederlands
+                    description: The Dutch version. If you leave it empty, Dutch visitors see the English text.
+              - name: credit
+                type: string
+                label: Photographer
+                description: "Who took the photo (optional). Example: Anna de Vries"
+              - *a2
           - name: body
             type: object
             label: Text
@@ -1069,13 +1327,87 @@ content:
             label: Group photo
             description: A photo of the whole group.
             required: true
-            fields: *a2
+            fields:
+              - name: src
+                type: image
+                label: Photo
+                description: Choose a photo from the library or upload a new one.
+                required: true
+              - name: alt
+                type: object
+                label: Describe the photo
+                description: "Describe the photo for blind visitors. Example: The choir in green dresses on a lit stage"
+                fields:
+                  - name: en
+                    type: string
+                    label: English
+                    description: "English text. Describe the photo for blind visitors. Example: The choir in green dresses on a lit stage"
+                    required: true
+                  - name: nl
+                    type: string
+                    label: Nederlands
+                    description: The Dutch version. If you leave it empty, Dutch visitors see the English text.
+              - name: caption
+                type: object
+                label: Caption
+                description: "Short text shown with the photo (optional). Example: Concert in Utrecht, 2022"
+                fields:
+                  - name: en
+                    type: string
+                    label: English
+                    description: "English text. Short text shown with the photo (optional). Example: Concert in Utrecht, 2022"
+                  - name: nl
+                    type: string
+                    label: Nederlands
+                    description: The Dutch version. If you leave it empty, Dutch visitors see the English text.
+              - name: credit
+                type: string
+                label: Photographer
+                description: "Who took the photo (optional). Example: Anna de Vries"
+              - *a2
           - name: dressPhoto
             type: object
             label: Photo of the dresses
             description: A close-up of the costumes.
             required: true
-            fields: *a2
+            fields:
+              - name: src
+                type: image
+                label: Photo
+                description: Choose a photo from the library or upload a new one.
+                required: true
+              - name: alt
+                type: object
+                label: Describe the photo
+                description: "Describe the photo for blind visitors. Example: The choir in green dresses on a lit stage"
+                fields:
+                  - name: en
+                    type: string
+                    label: English
+                    description: "English text. Describe the photo for blind visitors. Example: The choir in green dresses on a lit stage"
+                    required: true
+                  - name: nl
+                    type: string
+                    label: Nederlands
+                    description: The Dutch version. If you leave it empty, Dutch visitors see the English text.
+              - name: caption
+                type: object
+                label: Caption
+                description: "Short text shown with the photo (optional). Example: Concert in Utrecht, 2022"
+                fields:
+                  - name: en
+                    type: string
+                    label: English
+                    description: "English text. Short text shown with the photo (optional). Example: Concert in Utrecht, 2022"
+                  - name: nl
+                    type: string
+                    label: Nederlands
+                    description: The Dutch version. If you leave it empty, Dutch visitors see the English text.
+              - name: credit
+                type: string
+                label: Photographer
+                description: "Who took the photo (optional). Example: Anna de Vries"
+              - *a2
       - name: home-rehearsal
         label: In rehearsal
         type: file
@@ -1148,13 +1480,87 @@ content:
             label: Main photo
             description: The large photo.
             required: true
-            fields: *a2
+            fields:
+              - name: src
+                type: image
+                label: Photo
+                description: Choose a photo from the library or upload a new one.
+                required: true
+              - name: alt
+                type: object
+                label: Describe the photo
+                description: "Describe the photo for blind visitors. Example: The choir in green dresses on a lit stage"
+                fields:
+                  - name: en
+                    type: string
+                    label: English
+                    description: "English text. Describe the photo for blind visitors. Example: The choir in green dresses on a lit stage"
+                    required: true
+                  - name: nl
+                    type: string
+                    label: Nederlands
+                    description: The Dutch version. If you leave it empty, Dutch visitors see the English text.
+              - name: caption
+                type: object
+                label: Caption
+                description: "Short text shown with the photo (optional). Example: Concert in Utrecht, 2022"
+                fields:
+                  - name: en
+                    type: string
+                    label: English
+                    description: "English text. Short text shown with the photo (optional). Example: Concert in Utrecht, 2022"
+                  - name: nl
+                    type: string
+                    label: Nederlands
+                    description: The Dutch version. If you leave it empty, Dutch visitors see the English text.
+              - name: credit
+                type: string
+                label: Photographer
+                description: "Who took the photo (optional). Example: Anna de Vries"
+              - *a2
           - name: secondPhoto
             type: object
             label: Second photo
             description: The smaller photo.
             required: true
-            fields: *a2
+            fields:
+              - name: src
+                type: image
+                label: Photo
+                description: Choose a photo from the library or upload a new one.
+                required: true
+              - name: alt
+                type: object
+                label: Describe the photo
+                description: "Describe the photo for blind visitors. Example: The choir in green dresses on a lit stage"
+                fields:
+                  - name: en
+                    type: string
+                    label: English
+                    description: "English text. Describe the photo for blind visitors. Example: The choir in green dresses on a lit stage"
+                    required: true
+                  - name: nl
+                    type: string
+                    label: Nederlands
+                    description: The Dutch version. If you leave it empty, Dutch visitors see the English text.
+              - name: caption
+                type: object
+                label: Caption
+                description: "Short text shown with the photo (optional). Example: Concert in Utrecht, 2022"
+                fields:
+                  - name: en
+                    type: string
+                    label: English
+                    description: "English text. Short text shown with the photo (optional). Example: Concert in Utrecht, 2022"
+                  - name: nl
+                    type: string
+                    label: Nederlands
+                    description: The Dutch version. If you leave it empty, Dutch visitors see the English text.
+              - name: credit
+                type: string
+                label: Photographer
+                description: "Who took the photo (optional). Example: Anna de Vries"
+              - *a2
       - name: home-orchestra
         label: The orchestra
         type: file
@@ -1212,7 +1618,44 @@ content:
             type: object
             label: Photos
             description: The photo strip. Drag to change the order.
-            fields: *a2
+            fields:
+              - name: src
+                type: image
+                label: Photo
+                description: Choose a photo from the library or upload a new one.
+                required: true
+              - name: alt
+                type: object
+                label: Describe the photo
+                description: "Describe the photo for blind visitors. Example: The choir in green dresses on a lit stage"
+                fields:
+                  - name: en
+                    type: string
+                    label: English
+                    description: "English text. Describe the photo for blind visitors. Example: The choir in green dresses on a lit stage"
+                    required: true
+                  - name: nl
+                    type: string
+                    label: Nederlands
+                    description: The Dutch version. If you leave it empty, Dutch visitors see the English text.
+              - name: caption
+                type: object
+                label: Caption
+                description: "Short text shown with the photo (optional). Example: Concert in Utrecht, 2022"
+                fields:
+                  - name: en
+                    type: string
+                    label: English
+                    description: "English text. Short text shown with the photo (optional). Example: Concert in Utrecht, 2022"
+                  - name: nl
+                    type: string
+                    label: Nederlands
+                    description: The Dutch version. If you leave it empty, Dutch visitors see the English text.
+              - name: credit
+                type: string
+                label: Photographer
+                description: "Who took the photo (optional). Example: Anna de Vries"
+              - *a2
             list: true
       - name: home-concerts
         label: Concerts section text
@@ -1426,7 +1869,44 @@ content:
             label: Photo
             description: Shown with this section.
             required: true
-            fields: *a2
+            fields:
+              - name: src
+                type: image
+                label: Photo
+                description: Choose a photo from the library or upload a new one.
+                required: true
+              - name: alt
+                type: object
+                label: Describe the photo
+                description: "Describe the photo for blind visitors. Example: The choir in green dresses on a lit stage"
+                fields:
+                  - name: en
+                    type: string
+                    label: English
+                    description: "English text. Describe the photo for blind visitors. Example: The choir in green dresses on a lit stage"
+                    required: true
+                  - name: nl
+                    type: string
+                    label: Nederlands
+                    description: The Dutch version. If you leave it empty, Dutch visitors see the English text.
+              - name: caption
+                type: object
+                label: Caption
+                description: "Short text shown with the photo (optional). Example: Concert in Utrecht, 2022"
+                fields:
+                  - name: en
+                    type: string
+                    label: English
+                    description: "English text. Short text shown with the photo (optional). Example: Concert in Utrecht, 2022"
+                  - name: nl
+                    type: string
+                    label: Nederlands
+                    description: The Dutch version. If you leave it empty, Dutch visitors see the English text.
+              - name: credit
+                type: string
+                label: Photographer
+                description: "Who took the photo (optional). Example: Anna de Vries"
+              - *a2
       - name: home-contact
         label: Contact section text
         type: file
@@ -1756,7 +2236,44 @@ content:
         label: Photo when shared
         description: The photo shown when the website is shared on WhatsApp or Facebook.
         required: true
-        fields: *a2
+        fields:
+          - name: src
+            type: image
+            label: Photo
+            description: Choose a photo from the library or upload a new one.
+            required: true
+          - name: alt
+            type: object
+            label: Describe the photo
+            description: "Describe the photo for blind visitors. Example: The choir in green dresses on a lit stage"
+            fields:
+              - name: en
+                type: string
+                label: English
+                description: "English text. Describe the photo for blind visitors. Example: The choir in green dresses on a lit stage"
+                required: true
+              - name: nl
+                type: string
+                label: Nederlands
+                description: The Dutch version. If you leave it empty, Dutch visitors see the English text.
+          - name: caption
+            type: object
+            label: Caption
+            description: "Short text shown with the photo (optional). Example: Concert in Utrecht, 2022"
+            fields:
+              - name: en
+                type: string
+                label: English
+                description: "English text. Short text shown with the photo (optional). Example: Concert in Utrecht, 2022"
+              - name: nl
+                type: string
+                label: Nederlands
+                description: The Dutch version. If you leave it empty, Dutch visitors see the English text.
+          - name: credit
+            type: string
+            label: Photographer
+            description: "Who took the photo (optional). Example: Anna de Vries"
+          - *a2
       - name: credits
         type: object
         label: Credits
