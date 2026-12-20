@@ -1,0 +1,35 @@
+---
+import '../styles/site.css';
+import { localePath, otherLocale, type Locale } from '../lib/i18n';
+
+interface Props {
+  locale: Locale;
+  title: string;
+  description: string;
+  alternatePath: string;
+  ogImage?: string;
+}
+const { locale, title, description, alternatePath, ogImage = '/og.jpg' } = Astro.props;
+const noindex = import.meta.env.PUBLIC_NOINDEX === '1';
+const other = otherLocale(locale);
+---
+<!doctype html>
+<html lang={locale}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
+    <link rel="alternate" hreflang={locale} href={localePath(locale, alternatePath)} />
+    <link rel="alternate" hreflang={other} href={localePath(other, alternatePath)} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={ogImage} />
+    <link rel="icon" type="image/png" href="/favicon-32.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>
