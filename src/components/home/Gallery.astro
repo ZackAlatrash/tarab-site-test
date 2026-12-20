@@ -9,7 +9,7 @@ import type { Ui, Photo } from '../../lib/schemas';
 import { getHome } from '../../lib/content';
 import { headlineHtml } from '../../lib/text';
 import Frame from '../Frame.astro';
-import { galleryLayout, BENTO_SLOTS } from '../../lib/gallery';
+import { galleryLayout, gridSizes, BENTO_SLOTS } from '../../lib/gallery';
 
 interface Props { locale: Locale; ui: Ui; photos: Photo[] }
 const { locale, ui, photos } = Astro.props;
@@ -40,8 +40,8 @@ const shown = photos.slice(0, BENTO_SLOTS);
       </div>
     ) : (
       <div class:list={['gallery__grid', `gallery__grid--${shown.length}`]}>
-        {shown.map((p) => (
-          <figure data-open><Frame photo={p} locale={locale} widths={[480, 800, 1200, 1600]} sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 33vw" /></figure>
+        {shown.map((p, i) => (
+          <figure data-open><Frame photo={p} locale={locale} widths={[480, 800, 1200, 1600]} sizes={gridSizes(shown.length, i)} /></figure>
         ))}
       </div>
     )}
