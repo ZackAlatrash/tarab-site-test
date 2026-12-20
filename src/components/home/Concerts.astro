@@ -29,7 +29,8 @@ const groups = groupPast(past).map((g) => ({
       : { text: dateParts(c.date, locale).dm, iso: c.date };
     const place = [L(c.venue), c.city].filter(Boolean).join(', ');
     const meta = [place, L(c.with) ? `${L(ui.concerts.with)} ${L(c.with)}` : ''].filter(Boolean).join('. ');
-    return { c, i, extra: i >= PHONE_FIRST, when, meta, img: c.image ? resolveUpload(c.image.src) : null };
+    const status = c.status === 'cancelled' ? L(ui.concerts.cancelled) : c.status === 'postponed' ? L(ui.concerts.postponed) : '';
+    return { c, i, extra: i >= PHONE_FIRST, when, meta, status, img: c.image ? resolveUpload(c.image.src) : null };
   }),
 }));
 const withImg = groups.flatMap((g) => g.items).filter((x) => x.img);
@@ -50,10 +51,10 @@ const firstCap = withImg[0] ? capOf(withImg[0].c) : '';
             <div class="string" data-string aria-hidden="true"></div>
             <p class="yg__year">{g.year}</p>
             <ol class="yg__events">
-              {g.items.map(({ c, i, extra, when, meta, img }) => (
+              {g.items.map(({ c, i, extra, when, meta, status, img }) => (
                 <li class:list={['ev', { 'is-extra': extra, 'is-active': img && i === firstIdx }]} data-idx={img ? i : undefined}>
                   <div>
-                    <p class="ev__date">{when.iso ? <time datetime={when.iso}>{when.text}</time> : when.text}</p>
+                    <p class="ev__date">{when.iso ? <time datetime={when.iso}>{when.text}</time> : when.text}{status && <Fragment> <span aria-hidden="true">·</span> <em>{status}</em></Fragment>}</p>
                     <h3 class="ev__title">{L(c.title)}</h3>
                     {meta && <p class="ev__meta">{meta}</p>}
                   </div>

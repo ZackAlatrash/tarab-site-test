@@ -8,6 +8,8 @@ import { t, type Locale } from '../lib/i18n';
 import { getSettings, getSections, getUi, getConcerts, getHome, getVideos, getGallery, getPartners, getQuotes } from '../lib/content';
 import { navItems } from '../lib/nav';
 import { playerInfo } from '../lib/videos';
+import { heroSources, HERO_SIZES } from '../lib/hero';
+import { galleryLayout } from '../lib/gallery';
 import Header from './home/Header.astro';
 import Menu from './home/Menu.astro';
 import Hero from './home/Hero.astro';
@@ -31,6 +33,8 @@ const [settings, sections, ui, { upcoming, past }, choir, videos, gallery, { par
   getSettings(), getSections(), getUi(), getConcerts(), getHome('choir'), getVideos(), getGallery(), getPartners(), getQuotes(),
 ]);
 const L = (f: Parameters<typeof t>[0]) => t(f, locale);
+const heroPhoto = await heroSources((await getHome('hero')).photo);
+const showGallery = sections.gallery && galleryLayout(gallery.photos.length) !== 'none';
 const hasUpcoming = upcoming.length > 0;
 const onHome = <V extends { home?: boolean }>(list: V[]) => list.filter((v) => v.home !== false);
 const films = onHome(videos.films).slice(0, 2);
@@ -59,6 +63,8 @@ const json = JSON.stringify(data).replace(/</g, '\\u003c');
   <Fragment slot="head">
     <link rel="preload" href="/fonts/boska-400-normal.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/boska-400-italic.woff2" as="font" type="font/woff2" crossorigin />
+    {/* D preloaded its hero photo; same files as the hero <picture> (AVIF first, as the browser picks it) */}
+    <link rel="preload" as="image" type="image/avif" imagesrcset={heroPhoto.avif} imagesizes={HERO_SIZES} fetchpriority="high" />
     <script is:inline>
       (function () {
         var d = document.documentElement, q = new URLSearchParams(location.search);
@@ -87,7 +93,7 @@ const json = JSON.stringify(data).replace(/</g, '\\u003c');
     {sections.orchestra && <Orchestra locale={locale} ui={ui} />}
     {sections.concerts && <Concerts locale={locale} ui={ui} past={past} />}
     {sections.media && <Media locale={locale} ui={ui} settings={settings} films={films} performances={performances} />}
-    {sections.gallery && <Gallery locale={locale} ui={ui} photos={gallery.photos} />}
+    {showGallery && <Gallery locale={locale} ui={ui} photos={gallery.photos} />}
     {sections.partners && <Partners locale={locale} partners={partners} />}
   </main>
 

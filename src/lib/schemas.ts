@@ -31,6 +31,14 @@ export const TOptSchema = z.strictObject({
 const emptyToUndefined = (v: unknown) => (v === '' || v === null ? undefined : v);
 const optNumber = (n: z.ZodNumber) => z.preprocess(emptyToUndefined, n.optional());
 
+/**
+ * Web links. Only http(s) is accepted: z.url() would also accept `javascript:` and other schemes,
+ * which would run code when a visitor clicks the link.
+ */
+const WEB = /^https?:\/\/\S+$/;
+const WEB_OR_EMPTY = /^(|https?:\/\/\S+)$/;
+const webLink = (message: string) => z.string().regex(WEB, message);
+
 const UPLOAD = /^\/?uploads\/[^/]+\.[A-Za-z0-9]+$/;
 const uploadPath = z.string().regex(UPLOAD, 'Choose a photo from the media library');
 
@@ -156,8 +164,7 @@ export const PartnersSchema = z.strictObject({
       z.strictObject({
         name: filled('the partner name'),
         role: TSchema,
-        url: z.string().regex(/^(|https?:\/\/\S+)$/, 'Paste the full website link, starting with https://').optional(),
-        logo: uploadPath.optional(),
+        url: z.string().regex(WEB_OR_EMPTY, 'Paste the full website link, starting with https://').optional(),
       }),
     )
     .default([]),
@@ -189,9 +196,10 @@ export const SettingsSchema = z.strictObject({
     role: z.string().default(''),
   }),
   foundingYear: optNumber(z.number().int().min(1900).max(2100)),
-  socials: z.array(z.strictObject({ label: filled('the name of the site'), url: z.url('Paste the full link, starting with https://') })).default([]),
-  otherProfiles: z.array(z.url('Paste the full link, starting with https://')).default([]),
-  youtubeChannel: z.url('Paste the full YouTube channel link, starting with https://'),
+  socials: z.array(z.strictObject({ label: filled('the name of the site'), url: webLink('Paste the full link, starting with https://') })).default([]),
+  // the CMS lets a line be left empty; empty lines are skipped where the links are used
+  otherProfiles: z.array(z.string().regex(WEB_OR_EMPTY, 'Paste the full link, starting with https://')).default([]),
+  youtubeChannel: webLink('Paste the full YouTube channel link, starting with https://'),
   genres: z.array(z.string()).default([]),
   seo: z.strictObject({
     title: TSchema,
@@ -265,7 +273,7 @@ export const MaestroSchema = z.strictObject({
     .default([]),
   starsTitle: TSchema,
   stars: z.array(z.string()).default([]),
-  play: z.strictObject({ title: HeadlineSchema, lead: TSchema, photo: PhotoSchema }),
+  play: z.strictObject({ title: HeadlineSchema, lead: TSchema, photo: PhotoSchema, loop: loopSwitch }),
   work: z.strictObject({
     title: HeadlineSchema,
     items: z.array(z.strictObject({ photo: PhotoSchema, when: TSchema })).default([]),
@@ -331,7 +339,7 @@ export const UiSchema = z.strictObject({
   maestro: group('more', 'less', 'listen', 'and'),
   choir: group('link'),
   orchestra: group('prev', 'next'),
-  concerts: group('all', 'fewer', 'with', 'tbc', 'yearOnly', 'also'),
+  concerts: group('all', 'fewer', 'with', 'tbc', 'yearOnly', 'also', 'cancelled', 'postponed'),
   media: group('playFilm', 'channel', 'prev', 'next', 'note'),
   player: group('close', 'by'),
   gallery: group('link'),

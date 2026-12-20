@@ -64,12 +64,13 @@ const lastStar = stars[stars.length - 1];
     </div>
   )}
 
+  {taqasim.length > 0 && (
   <div class="wrap play" id="hear-maestro">
     <div class="play__head">
       <h3 class="play__title" data-split set:html={headlineHtml(d.play.title, locale)} />
       <p class="play__lead" data-reveal>{L(d.play.lead)}</p>
       <figure class="play__media" data-open>
-        <Frame photo={d.play.photo} locale={locale} widths={[640, 1000, 1400]} sizes="(max-width: 900px) 100vw, 50vw" data-loop="ney" />
+        <Frame photo={d.play.photo} locale={locale} widths={[640, 1000, 1400]} sizes="(max-width: 900px) 100vw, 50vw" data-loop={d.play.loop ? 'ney' : undefined} />
         {playCap && <figcaption class="caption">{playCap}</figcaption>}
       </figure>
     </div>
@@ -85,6 +86,7 @@ const lastStar = stars[stars.length - 1];
       ))}
     </ol>
   </div>
+  )}
 
   {d.work.items.length > 0 && (
     <div class="wrap work">

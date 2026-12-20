@@ -3,7 +3,7 @@ export type T = { en: string; nl: string };
 
 export function t(field: T | undefined, locale: Locale): string {
   if (!field) return '';
-  if (locale === 'nl' && field.nl) return field.nl;
+  if (locale === 'nl' && field.nl?.trim()) return field.nl; // spaces only count as empty
   return field.en ?? '';
 }
 

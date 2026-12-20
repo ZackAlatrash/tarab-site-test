@@ -171,3 +171,44 @@ describe('schemaFields', () => {
     expect(Object.keys(schemaFields).sort()).toEqual(Object.keys(contentFiles).sort());
   });
 });
+
+describe('links accept only http(s)', () => {
+  const settings = () => read(join(contentDir, 'settings.json'));
+  const bad = ['javascript:alert(1)', 'JAVASCRIPT:alert(1)', 'data:text/html,<script>alert(1)</script>', 'ftp://example.org'];
+  const S = contentFiles['settings.json'];
+  const P = contentFiles['partners.json'];
+  const C = contentFiles['concerts/*.json'];
+
+  it('rejects javascript: and other schemes in every link field', () => {
+    for (const url of bad) {
+      expect(S.safeParse({ ...settings(), youtubeChannel: url }).success, `youtubeChannel ${url}`).toBe(false);
+      expect(S.safeParse({ ...settings(), socials: [{ label: 'X', url }] }).success, `socials ${url}`).toBe(false);
+      expect(S.safeParse({ ...settings(), otherProfiles: [url] }).success, `otherProfiles ${url}`).toBe(false);
+      expect(P.safeParse({ partners: [{ name: 'X', role: { en: 'Y' }, url }] }).success, `partner ${url}`).toBe(false);
+      expect(C.safeParse({ date: '2027-01-01', title: { en: 'X' }, ticketUrl: url }).success, `ticket ${url}`).toBe(false);
+    }
+  });
+
+  it('still accepts https links', () => {
+    const r = S.safeParse({ ...settings(), youtubeChannel: 'https://www.youtube.com/@x', socials: [{ label: 'X', url: 'http://x.org' }] });
+    expect(messages(r)).toBe('');
+  });
+});
+
+describe('fix round 1 model changes', () => {
+  it('partners have no logo field any more', () => {
+    const r = contentFiles['partners.json'].safeParse({ partners: [{ name: 'X', role: { en: 'Y' }, logo: 'uploads/x.jpg' }] });
+    expect(r.success).toBe(false);
+  });
+  it('the Maestro ney clip has its own video switch, on by default', () => {
+    const m = read(join(contentDir, 'home/maestro.json'));
+    delete m.play.loop;
+    const r = contentFiles['home/maestro.json'].safeParse(m);
+    expect(r.success && (r.data as { play: { loop: boolean } }).play.loop).toBe(true);
+  });
+  it('ui has the cancelled and postponed labels', () => {
+    const ui = UiSchema.parse(read(join(contentDir, 'ui.json')));
+    expect(ui.concerts.cancelled).toEqual({ en: 'Cancelled', nl: 'Geannuleerd' });
+    expect(ui.concerts.postponed).toEqual({ en: 'Postponed', nl: 'Uitgesteld' });
+  });
+});

@@ -391,10 +391,6 @@ content:
             label: Website
             description: "Paste their website link (optional). Example: https://www.example.com"
             pattern: *a3
-          - name: logo
-            type: image
-            label: Logo
-            description: Their logo (optional).
         list: true
   - name: quotes
     label: Quotes
@@ -1123,6 +1119,11 @@ content:
                     label: Photographer
                     description: "Who took the photo (optional). Example: Anna de Vries"
                   - *a2
+              - name: loop
+                type: boolean
+                label: Play the short video of the Maestro over this photo
+                description: When this is on, a short silent video of the Maestro playing the ney runs over your photo after a moment. Turn it off if you want only your photo to show.
+                default: true
           - name: work
             type: object
             label: At work
@@ -2771,6 +2772,34 @@ content:
                 type: string
                 label: English
                 description: "English text. The text of this label on the website. Example: Also"
+                required: true
+              - name: nl
+                type: string
+                label: Nederlands
+                description: The Dutch version. If you leave it empty, Dutch visitors see the English text.
+          - name: cancelled
+            type: object
+            label: Label for a cancelled concert
+            description: "The text of this label on the website. Example: Cancelled"
+            fields:
+              - name: en
+                type: string
+                label: English
+                description: "English text. The text of this label on the website. Example: Cancelled"
+                required: true
+              - name: nl
+                type: string
+                label: Nederlands
+                description: The Dutch version. If you leave it empty, Dutch visitors see the English text.
+          - name: postponed
+            type: object
+            label: Label for a postponed concert
+            description: "The text of this label on the website. Example: Postponed"
+            fields:
+              - name: en
+                type: string
+                label: English
+                description: "English text. The text of this label on the website. Example: Postponed"
                 required: true
               - name: nl
                 type: string

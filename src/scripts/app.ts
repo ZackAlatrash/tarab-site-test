@@ -11,6 +11,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { SplitText } from 'gsap/SplitText';
 import Lenis from 'lenis';
 import { amsterdamDay } from '../lib/concerts';
+import { staleConcerts } from '../lib/prune';
 
 type Data = {
   videos: Record<string, { ar: string; title: string; by: string }>;
@@ -43,14 +44,15 @@ let lenis: Lenis | null = null;
 
 /* ---------------- upcoming: rendered at build, pruned here if the page is older than today ---------------- */
 /**
- * Removes "Next on stage" rows whose date is before `today` (YYYY-MM-DD, Amsterdam). If rows remain, the
- * hero shows the first of them; if none remain, D's no-next state applies (band, nav links, hero date and
- * stub gone; the hero's "Past concerts" link shown). Returns how many concerts are still upcoming.
+ * Removes "Next on stage" rows whose date is before `today` (YYYY-MM-DD, Amsterdam; the rule itself is
+ * `staleConcerts` in lib/prune.ts). If rows remain, the hero shows the first one that is not cancelled;
+ * if none remain, D's no-next state applies (band, nav links, hero date and stub gone; the hero's
+ * "Past concerts" link shown). Returns how many concerts are still listed.
  */
 export function pruneStaleConcerts(today: string): number {
-  const gigs = $$('.gig[data-date]');
-  const firstBefore = gigs[0];
-  gigs.forEach((g) => { if ((g.dataset.date || '') < today) g.remove(); });
+  const rows = $$('.gig[data-date]').map((el) => ({ el, date: el.dataset.date || '' }));
+  const heroRowBefore = rows.find((r) => r.el.dataset.status !== 'cancelled')?.el;
+  staleConcerts(rows, today).forEach((r) => r.el.remove());
   const left = $$('.gig[data-date]');
   if (!left.length) {
     html.classList.add('no-next');
@@ -58,9 +60,15 @@ export function pruneStaleConcerts(today: string): number {
     return 0;
   }
   html.classList.remove('no-next');
+  const first = left.find((g) => g.dataset.status !== 'cancelled');
+  if (!first) {
+    // only cancelled concerts are left: the hero points to the past concerts instead
+    $$('.hero__next, [data-hero-stub]').forEach((el) => el.remove());
+    $$('[data-no-next]').forEach((el) => el.removeAttribute('data-no-next'));
+    return left.length;
+  }
   $$('[data-no-next]').forEach((el) => el.remove());
-  const first = left[0];
-  if (first !== firstBefore) {
+  if (first !== heroRowBefore) {
     const date = $('[data-next-date]');
     if (date) date.textContent = first.dataset.full || '';
     let stub = $<HTMLAnchorElement>('[data-hero-stub]');

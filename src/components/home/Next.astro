@@ -16,18 +16,21 @@ const rows = upcoming.map((c) => {
   const p = dateParts(c.date!, locale);
   const where = [L(c.venue), c.city].filter(Boolean).join(', ');
   const meta = [p.weekday && c.time ? `${p.weekday}, ${c.time}` : '', where].filter(Boolean).join(' · ');
-  const url = c.ticketUrl?.trim() || '';
-  return { c, p, meta, url, rel: /^https?:/.test(url) ? 'noopener' : undefined, label: fill(L(ui.next.tickets), { date: p.dm }) };
+  // a cancelled concert keeps its row (with the label) but offers no tickets
+  const url = c.status === 'cancelled' ? '' : c.ticketUrl?.trim() || '';
+  const status = c.status === 'cancelled' ? L(ui.concerts.cancelled) : c.status === 'postponed' ? L(ui.concerts.postponed) : '';
+  return { c, p, meta, url, status, rel: /^https?:/.test(url) ? 'noopener' : undefined, label: fill(L(ui.next.tickets), { date: p.dm }) };
 });
 ---
 <section class="next" id="next" aria-labelledby="next-title" data-next-only>
   <div class="wrap next__grid">
     <h2 class="next__title" id="next-title">{L(ui.next.title)}</h2>
     <ol class="next__list" data-next-list>
-      {rows.map(({ c, p, meta, url, rel, label }) => (
-        <li class="gig" data-date={c.date} data-full={p.full} data-ticket={url} data-ticket-label={label}>
+      {rows.map(({ c, p, meta, url, rel, label, status }) => (
+        <li class="gig" data-date={c.date} data-status={c.status} data-full={p.full} data-ticket={url} data-ticket-label={label}>
           <p class="gig__date"><time datetime={c.date}><span class="gig__day">{p.day}</span></time><span class="gig__mon">{p.month}<br />{p.year}</span></p>
           <div>
+            {status && <p class="gig__sample">{status}</p>}
             <h3 class="gig__title">{L(c.title)}</h3>
             {meta && <p class="gig__meta">{meta}</p>}
             {L(c.note) && <p class="gig__note">{L(c.note)}</p>}
@@ -37,7 +40,7 @@ const rows = upcoming.map((c) => {
               <Fragment>
                 <a class="stub gig__stub" href={url} rel={rel}>{label}</a><a class="tlink gig__tlink" href={url} rel={rel}><span>{L(ui.next.ticketLink)}</span><span class="string" data-string aria-hidden="true"></span></a>
               </Fragment>
-            ) : (
+            ) : c.status === 'cancelled' ? null : (
               <p class="gig__soon">{L(ui.next.soon)}</p>
             )}
           </div>

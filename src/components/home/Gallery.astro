@@ -1,10 +1,15 @@
 ---
-/** 11 FROM THE STAGE: D's bento of the first seven gallery photos (fixed slots .b-a … .b-g). */
+/**
+ * 11 FROM THE STAGE: D's bento of the first seven gallery photos (fixed slots .b-a … .b-g).
+ * With one to six photos a simple grid replaces the bento so no cell stays empty (lib/gallery.ts);
+ * HomePage does not render this section at all when there are no photos.
+ */
 import { t, localePath, type Locale } from '../../lib/i18n';
 import type { Ui, Photo } from '../../lib/schemas';
 import { getHome } from '../../lib/content';
 import { headlineHtml } from '../../lib/text';
 import Frame from '../Frame.astro';
+import { galleryLayout, BENTO_SLOTS } from '../../lib/gallery';
 
 interface Props { locale: Locale; ui: Ui; photos: Photo[] }
 const { locale, ui, photos } = Astro.props;
@@ -18,7 +23,8 @@ const SLOTS = [
   { cls: 'b-f', sizes: '(max-width: 900px) 100vw, 48vw' },
   { cls: 'b-g', sizes: '(max-width: 900px) 50vw, 24vw' },
 ];
-const shown = photos.slice(0, SLOTS.length);
+const layout = galleryLayout(photos.length);
+const shown = photos.slice(0, BENTO_SLOTS);
 ---
 <section class="gallery" id="gallery" aria-labelledby="gallery-title">
   <div class="wrap">
@@ -26,10 +32,34 @@ const shown = photos.slice(0, SLOTS.length);
       <h2 class="display-m" id="gallery-title" data-split set:html={headlineHtml(d.title, locale)} />
       <a class="tlink" href={localePath(locale, '/gallery/')}><span>{t(ui.gallery.link, locale)}</span><span class="string" data-string aria-hidden="true"></span></a>
     </div>
-    <div class="bento">
-      {shown.map((p, i) => (
-        <figure class={SLOTS[i].cls} data-open><Frame photo={p} locale={locale} widths={[480, 800, 1200, 1600]} sizes={SLOTS[i].sizes} /></figure>
-      ))}
-    </div>
+    {layout === 'bento' ? (
+      <div class="bento">
+        {shown.map((p, i) => (
+          <figure class={SLOTS[i].cls} data-open><Frame photo={p} locale={locale} widths={[480, 800, 1200, 1600]} sizes={SLOTS[i].sizes} /></figure>
+        ))}
+      </div>
+    ) : (
+      <div class:list={['gallery__grid', `gallery__grid--${shown.length}`]}>
+        {shown.map((p) => (
+          <figure data-open><Frame photo={p} locale={locale} widths={[480, 800, 1200, 1600]} sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 33vw" /></figure>
+        ))}
+      </div>
+    )}
   </div>
 </section>
+
+<style is:global>
+  /* fallback for one to six photos, in D's terms: the bento's gaps, row height and image treatment */
+  .gallery__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: clamp(190px, 17vw, 300px); gap: 10px; }
+  .gallery__grid--1 { grid-template-columns: 1fr; grid-auto-rows: clamp(240px, 34vw, 600px); }
+  .gallery__grid--2, .gallery__grid--4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .gallery__grid--5 > figure:first-child { grid-column: span 2; }
+  .gallery__grid figure, .gallery__grid .frame { height: 100%; }
+  .gallery__grid img { transition: scale 1.4s var(--ease-out); }
+  @media (hover: hover) { .gallery__grid figure:hover img { scale: 1.035; } }
+  @media (max-width: 700px) {
+    .gallery__grid { grid-template-columns: 1fr 1fr; grid-auto-rows: 150px; gap: 8px; }
+    .gallery__grid--1 { grid-template-columns: 1fr; grid-auto-rows: 240px; }
+    .gallery__grid > figure:first-child:nth-last-child(odd) { grid-column: 1 / -1; grid-row: span 1; }
+  }
+</style>

@@ -19,7 +19,7 @@ const cap = L(d.photo.caption);
       <p class="partners__lead" data-reveal>{fill(L(d.lead), { partners: numberWord(partners.length, locale) })}</p>
       <ul class="partners__list">
         {partners.map((p) => (
-          <li><div class="string" data-string aria-hidden="true"></div><span class="partners__name">{p.name}</span><span class="partners__role">{L(p.role)}</span></li>
+          <li><div class="string" data-string aria-hidden="true"></div><span class="partners__name">{p.url?.trim() ? <a class="ulink" href={p.url.trim()} rel="noopener" target="_blank">{p.name}</a> : p.name}</span><span class="partners__role">{L(p.role)}</span></li>
         ))}
       </ul>
     </div>

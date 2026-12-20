@@ -22,6 +22,7 @@ const cap = (ws: number[], w: number) => [...new Set(ws.map((x) => Math.min(x, w
     <h2 class="display-m" id="media-title" data-split set:html={headlineHtml(d.title, locale)} />
     <p class="media__body" data-reveal>{L(d.body)}</p>
   </div>
+  {films.length > 0 && (
   <div class="wrap films" data-films>
     {films.map((v, i) => {
       const img = posterFor(v);
@@ -36,6 +37,9 @@ const cap = (ws: number[], w: number) => [...new Set(ws.map((x) => Math.min(x, w
       );
     })}
   </div>
+  )}
+  {performances.length > 0 && (
+  <Fragment>
   <div class="wrap stage__head">
     <div>
       <h3 class="stage__title">{L(d.stageTitle)}</h3>
@@ -59,6 +63,8 @@ const cap = (ws: number[], w: number) => [...new Set(ws.map((x) => Math.min(x, w
     })}
   </ul></div>
   <p class="wrap swipe__count swipe__count--m" data-swipe-count="rail" aria-hidden="true"></p>
+  </Fragment>
+  )}
   <div class="wrap media__foot">
     <a class="tlink" href={settings.youtubeChannel} rel="noopener" target="_blank"><span>{L(ui.media.channel)}</span><span class="ext" aria-hidden="true">↗</span><span class="string" data-string aria-hidden="true"></span></a>
     <p class="small media__note">{L(ui.media.note)}</p>

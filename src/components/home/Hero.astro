@@ -3,12 +3,12 @@
  * 1 HERO: a full-bleed concert photo (eager, high priority) with the gold string field over it.
  * The silent concert loop is wired only when the editor's "Play the concert video over this photo" is on.
  */
-import { Picture } from 'astro:assets';
 import { t, type Locale } from '../../lib/i18n';
 import type { Ui } from '../../lib/schemas';
 import type { Concert } from '../../lib/concerts';
 import { getHome } from '../../lib/content';
-import { resolveUpload, focusToPosition } from '../../lib/images';
+import { focusToPosition } from '../../lib/images';
+import { heroSources, HERO_SIZES } from '../../lib/hero';
 import { headlineHtml, fill, numberWord } from '../../lib/text';
 import { dateParts } from '../../lib/dates';
 
@@ -16,10 +16,10 @@ interface Props { locale: Locale; ui: Ui; upcoming: Concert[]; voices: number; s
 const { locale, ui, upcoming, voices, showPast } = Astro.props;
 const L = (f: Parameters<typeof t>[0]) => t(f, locale);
 const hero = await getHome('hero');
-const img = resolveUpload(hero.photo.src);
-const widths = [...new Set([960, 1600].map((w) => Math.min(w, img.width)))];
+const src = await heroSources(hero.photo);
 const pos = hero.photo.focus?.trim() ? focusToPosition(hero.photo.focus) : null;
-const first = upcoming[0];
+// the hero announces the first upcoming concert that is not cancelled
+const first = upcoming.find((c) => c.status !== 'cancelled');
 const p = first?.date ? dateParts(first.date, locale) : null;
 const ticket = first?.ticketUrl?.trim();
 const rel = ticket && /^https?:/.test(ticket) ? 'noopener' : undefined;
@@ -27,17 +27,21 @@ const caption = L(hero.photo.caption);
 ---
 <section class="hero" id="top" data-hero aria-labelledby="hero-title">
   <div class="hero__media" data-hero-media data-loop={hero.loop ? 'hero' : undefined}>
-    <Picture
-      src={img}
-      formats={['avif', 'webp']}
-      widths={widths}
-      sizes="100vw"
-      alt={L(hero.photo.alt)}
-      loading="eager"
-      fetchpriority="high"
-      decoding="async"
-      style={pos ? `--pos: ${pos}` : undefined}
-    />
+    <picture>
+      <source type="image/avif" srcset={src.avif} sizes={HERO_SIZES} />
+      <img
+        src={src.src}
+        srcset={src.webp}
+        sizes={HERO_SIZES}
+        width={src.width}
+        height={src.height}
+        alt={L(hero.photo.alt)}
+        loading="eager"
+        fetchpriority="high"
+        decoding="async"
+        style={pos ? `--pos: ${pos}` : undefined}
+      />
+    </picture>
   </div>
   <div class="hero__shade" aria-hidden="true"></div>
   <div class="hero__curtain" aria-hidden="true"><span></span><span></span></div>
@@ -60,7 +64,7 @@ const caption = L(hero.photo.caption);
           <a class="stub" href={ticket} rel={rel} data-next-only data-hero-stub>{fill(L(ui.next.tickets), { date: p?.dm ?? '' })}</a>
         )}
         {showPast && (
-          <a class="tlink" href="#concerts" data-no-next><span>{L(ui.hero.past)}</span><span class="string" data-string aria-hidden="true"></span></a>
+          <a class="tlink" href="#concerts" data-no-next={upcoming.length && !first ? undefined : ''}><span>{L(ui.hero.past)}</span><span class="string" data-string aria-hidden="true"></span></a>
         )}
       </div>
     </div>

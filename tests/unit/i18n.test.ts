@@ -22,3 +22,10 @@ describe('i18n', () => {
     expect(otherLocale('nl')).toBe('en');
   });
 });
+
+describe('t() with whitespace-only Dutch', () => {
+  it('falls back to English when the Dutch text is only spaces or line breaks', () => {
+    expect(t({ en: 'Hi', nl: '   ' }, 'nl')).toBe('Hi');
+    expect(t({ en: 'Hi', nl: '\n\t ' }, 'nl')).toBe('Hi');
+  });
+});

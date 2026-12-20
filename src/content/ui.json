@@ -139,6 +139,14 @@
     "also": {
       "en": "Also",
       "nl": "Ook"
+    },
+    "cancelled": {
+      "en": "Cancelled",
+      "nl": "Geannuleerd"
+    },
+    "postponed": {
+      "en": "Postponed",
+      "nl": "Uitgesteld"
     }
   },
   "media": {
