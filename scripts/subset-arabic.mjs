@@ -6,7 +6,7 @@ import { collectArabic } from './lib/collect.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 // Latin basics so digits/punctuation next to Arabic text render in the same face.
-const BASIC = ' 0123456789.,:;!?-–—()«»"\'/&%+';
+const BASIC = ' 0123456789.,:;!?-–—()«»"\'/&%+\u200C\u200D\u200F';
 
 export async function subsetArabic({
   contentDir = resolve(root, 'src/content'),
@@ -21,5 +21,7 @@ export async function subsetArabic({
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
-  subsetArabic().then((r) => console.log(`[subset-arabic] ${r.bytes} bytes -> ${r.out}`));
+  subsetArabic()
+    .then((r) => console.log(`[subset-arabic] ${r.bytes} bytes -> ${r.out}`))
+    .catch((e) => { console.error(`[subset-arabic] failed: ${e.message}`); process.exit(1); });
 }

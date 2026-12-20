@@ -12,6 +12,12 @@ function* jsonFiles(dir) {
   }
 }
 
+/** True when at least one JSON file exists under `dir`. */
+export function hasJson(dir) {
+  for (const _ of jsonFiles(dir)) return true;
+  return false;
+}
+
 /** Every Arabic-block character found in any JSON under `dir`, plus the brand word. */
 export function collectArabic(dir) {
   const chars = new Set([...'طرب']);

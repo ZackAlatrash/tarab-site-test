@@ -15,26 +15,37 @@ export function parseId(input) {
   return m ? m[1] : null;
 }
 
+/** Re-fetch when there is no poster yet, or the existing one is narrower than a maxres image. */
+export const shouldFetch = (existingWidth) => existingWidth == null || existingWidth < 1280;
+
+/** Returns { buf } on success, { buf: null } on HTTP failure, { network: true } if the network is unreachable. */
 async function download(id) {
   for (const name of ['maxresdefault', 'hqdefault']) {
     try {
       const res = await fetch(`https://i.ytimg.com/vi/${id}/${name}.jpg`, { signal: AbortSignal.timeout(15000) });
-      if (res.ok) return Buffer.from(await res.arrayBuffer());
-    } catch { /* try next */ }
+      if (res.ok) return { buf: Buffer.from(await res.arrayBuffer()) };
+    } catch {
+      return { buf: null, network: true };
+    }
   }
-  return null;
+  return { buf: null };
+}
+
+/** Centre-crop to 16:9 and write JPEG q88. */
+export async function crop169(buf) {
+  const { width, height } = await sharp(buf).metadata();
+  let w = width, h = height;
+  if (w / h > 16 / 9) w = Math.round((h * 16) / 9); else h = Math.round((w * 9) / 16);
+  return sharp(buf)
+    .extract({ left: Math.floor((width - w) / 2), top: Math.floor((height - h) / 2), width: w, height: h })
+    .jpeg({ quality: 88 })
+    .toBuffer();
 }
 
 /** Crop black letterbox bars, then force 16:9. */
 async function toPoster(buf) {
-  const trimmed = await sharp(buf).trim({ background: '#000', threshold: 20 }).toBuffer({ resolveWithObject: true });
-  const { width, height } = trimmed.info;
-  let w = width, h = height;
-  if (w / h > 16 / 9) w = Math.round((h * 16) / 9); else h = Math.round((w * 9) / 16);
-  return sharp(trimmed.data)
-    .extract({ left: Math.floor((width - w) / 2), top: Math.floor((height - h) / 2), width: w, height: h })
-    .jpeg({ quality: 88 })
-    .toBuffer();
+  const trimmed = await sharp(buf).trim({ background: '#000', threshold: 20 }).toBuffer();
+  return crop169(trimmed);
 }
 
 export async function fetchPosters(videosFile = resolve(root, 'src/content/videos.json')) {
@@ -49,11 +60,17 @@ export async function fetchPosters(videosFile = resolve(root, 'src/content/video
   }
   mkdirSync(dirname(posterPath('x')), { recursive: true });
   for (const id of ids) {
-    if (existsSync(posterPath(id))) continue;
+    const file = posterPath(id);
+    const existing = existsSync(file) ? (await sharp(file).metadata()).width : null;
+    if (!shouldFetch(existing)) continue;
     try {
-      const buf = await download(id);
+      const { buf, network } = await download(id);
+      if (network) { console.warn('[posters] WARNING: network unreachable; keeping existing posters'); return; }
       if (!buf) { console.warn(`[posters] WARNING: could not download poster for ${id}; continuing`); continue; }
-      writeFileSync(posterPath(id), await toPoster(buf));
+      const poster = await toPoster(buf);
+      const width = (await sharp(poster).metadata()).width;
+      if (existing != null && width <= existing) continue;
+      writeFileSync(file, poster);
       console.log(`[posters] fetched ${id}`);
     } catch (e) {
       console.warn(`[posters] WARNING: ${id} failed (${e.message}); continuing`);

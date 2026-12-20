@@ -4,11 +4,11 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import * as fontkit from 'fontkit';
 // @ts-ignore - plain .mjs modules
-import { collectArabic } from '../../scripts/lib/collect.mjs';
+import { collectArabic, hasJson } from '../../scripts/lib/collect.mjs';
 // @ts-ignore
 import { subsetArabic } from '../../scripts/subset-arabic.mjs';
 // @ts-ignore
-import { parseId, posterPath } from '../../scripts/fetch-posters.mjs';
+import { parseId, posterPath, shouldFetch } from '../../scripts/fetch-posters.mjs';
 
 const fixtures = join(__dirname, '../fixtures/content');
 
@@ -42,5 +42,19 @@ describe('posters', () => {
     expect(parseId('j0_yxGInchw')).toBe('j0_yxGInchw');
     expect(parseId('bad')).toBe(null);
     expect(posterPath('abc')).toMatch(/src\/assets\/video-posters\/abc\.jpg$/);
+  });
+});
+
+describe('guards', () => {
+  it('hasJson detects presence of content JSON', () => {
+    expect(hasJson(fixtures)).toBe(true);
+    expect(hasJson(join(fixtures, 'nope'))).toBe(false);
+    expect(hasJson(mkdtempSync(join(tmpdir(), 'empty-')))).toBe(false);
+  });
+  it('shouldFetch re-fetches missing or small posters only', () => {
+    expect(shouldFetch(null)).toBe(true);
+    expect(shouldFetch(960)).toBe(true);
+    expect(shouldFetch(1280)).toBe(false);
+    expect(shouldFetch(1920)).toBe(false);
   });
 });
