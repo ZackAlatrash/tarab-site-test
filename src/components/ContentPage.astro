@@ -1,0 +1,95 @@
+---
+/**
+ * The frame for the simple pages (ANBI, Privacy, Gallery, 404): D's header (brand + language switch),
+ * a text column in D's type, and a compact footer with the same legal links and facts as the homepage's.
+ * `path` is the page's path without language prefix; it drives the language switch and the hreflang links.
+ */
+import Base from '../layouts/Base.astro';
+import Lang from './home/Lang.astro';
+import { t, localePath, type Locale } from '../lib/i18n';
+import { getSettings, getUi } from '../lib/content';
+import { fill } from '../lib/text';
+import { ogImage } from '../lib/og';
+
+interface Props {
+  locale: Locale;
+  title: string;
+  description: string;
+  /** Path without language prefix, e.g. '/anbi/'. Leave out for the 404, which has no twin. */
+  path?: string;
+  noindex?: boolean;
+  /** Wider column (the gallery). */
+  wide?: boolean;
+  /** The 404 shows both languages and has no single locale switch. */
+  bare?: boolean;
+}
+const { locale, title, description, path, noindex, wide, bare } = Astro.props;
+const [settings, ui] = await Promise.all([getSettings(), getUi()]);
+const L = (f: Parameters<typeof t>[0]) => t(f, locale);
+const share = await ogImage(settings.ogImage);
+const year = new Date().getFullYear();
+const credits = L(settings.credits);
+const hrefs = path ? { en: localePath('en', path), nl: localePath('nl', path) } : undefined;
+---
+<Base
+  locale={locale}
+  title={`${title} | ${settings.orgName}`}
+  description={description}
+  alternatePath={path}
+  ogImage={share}
+  noindex={noindex}
+  htmlClass="top-solid"
+>
+  <a class="skip-link" href="#main">{L(ui.screenReader.skip)}</a>
+  <header class="top" data-top>
+    <a class="brand" href={localePath(locale, '/')} aria-label={L(ui.screenReader.home)}>
+      <img class="brand__disc" src="/logo-320.webp" alt="" width="44" height="44" />
+      <span class="brand__word" aria-hidden="true">TARAB <span>Arts</span></span>
+    </a>
+    {!bare && <Lang locale={locale} ui={ui} hrefs={hrefs} />}
+  </header>
+
+  <main id="main" tabindex="-1" class:list={['cp', wide && 'cp--wide']}>
+    <div class="wrap">
+      <slot />
+    </div>
+  </main>
+
+  <footer class="cp-foot" aria-label={settings.legalName}>
+    <div class="wrap cp-foot__grid">
+      <ul class="cp-foot__links">
+        <li><a class="ulink" href={localePath(locale, '/anbi/')}>{L(ui.contact.anbi)}</a></li>
+        <li><a class="ulink" href={localePath(locale, '/privacy/')}>{L(ui.contact.privacy)}</a></li>
+        <li><a class="ulink" href={`mailto:${settings.email}`}>{settings.email}</a></li>
+        <li><a class="ulink" href={`tel:${settings.phone.e164}`}>{fill(L(ui.contact.call), { phone: settings.phone.display })}</a></li>
+      </ul>
+      <p class="coda__small cp-foot__small"><span>© {year} {settings.legalName}</span>{credits && <span>{credits}</span>}</p>
+    </div>
+  </footer>
+</Base>
+
+<style is:global>
+  .cp { padding-top: calc(var(--top-h) + clamp(48px, 8vw, 120px)); padding-bottom: var(--sec); min-height: 70vh; }
+  .cp__col { max-width: 46rem; }
+  .cp--wide .cp__col { max-width: none; }
+  .cp__title { font-family: var(--f-display); font-weight: var(--w-display); font-size: var(--t-xl); line-height: 1; letter-spacing: -0.025em; text-wrap: balance; margin-bottom: clamp(32px, 4vw, 64px); }
+  .cp__title em { font-style: italic; color: var(--accent); }
+  .cp__body { font-size: var(--t-body); line-height: 1.7; color: var(--ink); }
+  .cp__body > * + * { margin-top: 1em; }
+  .cp__body h2 { font-family: var(--f-display); font-weight: var(--w-display); font-size: var(--t-l); line-height: 1.1; letter-spacing: -0.018em; margin-top: 2.2em; text-wrap: balance; }
+  .cp__body h3 { font-family: var(--f-display); font-weight: var(--w-display); font-size: var(--t-m); line-height: 1.2; margin-top: 1.8em; }
+  .cp__body ul, .cp__body ol { padding-left: 1.3em; }
+  .cp__body ul { list-style: disc; }
+  .cp__body ol { list-style: decimal; }
+  .cp__body li + li { margin-top: 0.4em; }
+  .cp__body li::marker { color: var(--accent); }
+  .cp__body a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.28em; text-decoration-color: var(--string-c); transition: text-decoration-color 0.3s, color 0.3s; }
+  .cp__body a:hover, .cp__body a:focus-visible { color: var(--accent); text-decoration-color: currentColor; }
+  .cp__body img { max-width: 100%; height: auto; }
+  .cp__body strong { font-weight: 600; }
+  .cp-foot { border-top: 1px solid var(--line); padding-block: clamp(32px, 4vw, 56px); color: var(--muted); font-size: var(--t-s); }
+  .cp-foot__grid { display: grid; gap: 1.4rem; }
+  .cp-foot__links { display: flex; flex-wrap: wrap; gap: 0.6rem 1.8rem; color: var(--ink); }
+  .cp-foot__links a { display: inline-block; padding-block: 0.4em; }
+  .cp-foot__small { display: flex; flex-wrap: wrap; gap: 0.4rem 1.6rem; font-size: var(--t-xs); margin: 0; }
+</style>

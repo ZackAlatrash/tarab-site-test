@@ -3,11 +3,11 @@
 import { t, type Locale } from '../../lib/i18n';
 import type { Ui } from '../../lib/schemas';
 
-interface Props { locale: Locale; ui: Ui; class?: string }
-const { locale, ui, class: extra } = Astro.props;
+interface Props { locale: Locale; ui: Ui; class?: string; /** where each language button goes (default: the two homepages) */ hrefs?: Record<Locale, string> }
+const { locale, ui, class: extra, hrefs = { en: '/', nl: '/nl/' } } = Astro.props;
 const langs = [
-  { code: 'en', href: '/', name: 'English' },
-  { code: 'nl', href: '/nl/', name: 'Nederlands' },
+  { code: 'en', href: hrefs.en, name: 'English' },
+  { code: 'nl', href: hrefs.nl, name: 'Nederlands' },
 ] as const;
 ---
 <div class:list={['lang', extra]} role="group" aria-label={t(ui.screenReader.language, locale)}>

@@ -26,6 +26,8 @@ import Gallery from './home/Gallery.astro';
 import Partners from './home/Partners.astro';
 import Contact from './home/Contact.astro';
 import Player from './home/Player.astro';
+import { ogImage } from '../lib/og';
+import { musicGroupLd, eventsLd, graphLd, jsonLdScript } from '../lib/seo';
 
 interface Props { locale: Locale }
 const { locale } = Astro.props;
@@ -52,15 +54,21 @@ const data = {
   },
 };
 const json = JSON.stringify(data).replace(/</g, '\\u003c');
+const ld = jsonLdScript(graphLd([musicGroupLd(settings, locale), ...eventsLd({ upcoming, past }, settings, locale)]));
+const share = await ogImage(settings.ogImage);
 ---
 <Base
   locale={locale}
   title={L(settings.seo.title)}
   description={L(settings.seo.description)}
   alternatePath="/"
+  ogTitle={L(settings.seo.shareTitle) || L(settings.seo.title)}
+  ogDescription={L(settings.seo.shareDescription) || L(settings.seo.description)}
+  ogImage={share}
   htmlClass={hasUpcoming ? undefined : 'no-next'}
 >
   <Fragment slot="head">
+    <script type="application/ld+json" set:html={ld} />
     <link rel="preload" href="/fonts/boska-400-normal.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/boska-400-italic.woff2" as="font" type="font/woff2" crossorigin />
     {/* D preloaded its hero photo; same files as the hero <picture> (AVIF first, as the browser picks it) */}

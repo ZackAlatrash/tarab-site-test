@@ -1,0 +1,26 @@
+---
+/** One 404 for both languages (a static host serves one file for every unknown address). */
+import ContentPage from '../components/ContentPage.astro';
+---
+<ContentPage locale="en" title="Page not found | Pagina niet gevonden" description="This page does not exist. Deze pagina bestaat niet." noindex bare>
+  <div class="cp__col notfound">
+    <div lang="en">
+      <p class="label">404</p>
+      <h1 class="cp__title">This page is <em>not here</em></h1>
+      <p class="cp__body">The address may be misspelled, or the page has moved.</p>
+      <p><a class="tlink" href="/"><span>Go to the homepage</span></a></p>
+    </div>
+    <div lang="nl" class="notfound__nl">
+      <h2 class="cp__title cp__title--s">Deze pagina is <em>er niet</em></h2>
+      <p class="cp__body">Het adres klopt misschien niet, of de pagina is verplaatst.</p>
+      <p><a class="tlink" href="/nl/"><span>Naar de startpagina</span></a></p>
+    </div>
+  </div>
+</ContentPage>
+
+<style is:global>
+  .notfound__nl { margin-top: clamp(48px, 7vw, 96px); padding-top: clamp(32px, 4vw, 56px); border-top: 1px solid var(--line); }
+  .cp__title--s { font-size: var(--t-l); }
+  .notfound .label { margin-bottom: 1rem; }
+  .notfound .tlink { margin-top: 1rem; }
+</style>

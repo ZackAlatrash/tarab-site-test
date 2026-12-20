@@ -1,0 +1,20 @@
+---
+/** One content page (ANBI or Privacy) in one language: the CMS's title and rich-text body, sanitised. */
+import ContentPage from './ContentPage.astro';
+import { t, type Locale } from '../lib/i18n';
+import { getPage, getSettings } from '../lib/content';
+import { sanitizeHtml } from '../lib/sanitize';
+
+interface Props { locale: Locale; page: 'anbi' | 'privacy' }
+const { locale, page } = Astro.props;
+const [data, settings] = await Promise.all([getPage(page), getSettings()]);
+const title = t(data.title, locale);
+const body = sanitizeHtml(t(data.body, locale));
+const description = t(settings.seo.description, locale);
+---
+<ContentPage locale={locale} title={title} description={description} path={`/${page}/`}>
+  <div class="cp__col">
+    <h1 class="cp__title">{title}</h1>
+    <div class="cp__body" set:html={body} />
+  </div>
+</ContentPage>
