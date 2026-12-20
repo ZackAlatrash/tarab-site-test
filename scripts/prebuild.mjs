@@ -1,2 +1,6 @@
-// No-op. Later tasks extend this (CMS content, font subsetting).
-export {};
+import { fetchPosters } from './fetch-posters.mjs';
+import { subsetArabic } from './subset-arabic.mjs';
+
+await fetchPosters();
+const r = await subsetArabic();
+console.log(`[prebuild] Arabic subset ${r.bytes} bytes`);
