@@ -4,9 +4,10 @@
  * motion and behaviour. Hidden sections (home/sections.json) are not rendered and lose their nav links.
  */
 import Base from '../layouts/Base.astro';
+import { getA11y } from '../lib/content';
 import { t, type Locale } from '../lib/i18n';
 import { getSettings, getSections, getUi, getConcerts, getHome, getVideos, getGallery, getPartners, getQuotes } from '../lib/content';
-import { navItems } from '../lib/nav';
+import { navItems, shownSections } from '../lib/nav';
 import { playerInfo } from '../lib/videos';
 import { heroSources, HERO_SIZES } from '../lib/hero';
 import { galleryLayout } from '../lib/gallery';
@@ -31,12 +32,14 @@ import { musicGroupLd, eventsLd, graphLd, jsonLdScript } from '../lib/seo';
 
 interface Props { locale: Locale }
 const { locale } = Astro.props;
+const a11y = await getA11y();
 const [settings, sections, ui, { upcoming, past }, choir, videos, gallery, { partners }, { quotes }] = await Promise.all([
   getSettings(), getSections(), getUi(), getConcerts(), getHome('choir'), getVideos(), getGallery(), getPartners(), getQuotes(),
 ]);
 const L = (f: Parameters<typeof t>[0]) => t(f, locale);
 const heroPhoto = await heroSources((await getHome('hero')).photo);
 const showGallery = sections.gallery && galleryLayout(gallery.photos.length) !== 'none';
+const shown = shownSections(sections, { partners: partners.length }); // like the gallery: nothing to show, no section
 const hasUpcoming = upcoming.length > 0;
 const onHome = <V extends { home?: boolean }>(list: V[]) => list.filter((v) => v.home !== false);
 const films = onHome(videos.films).slice(0, 2);
@@ -86,9 +89,9 @@ const share = await ogImage(settings.ogImage);
     </script>
   </Fragment>
 
-  <a class="skip-link" href="#main">{L(ui.screenReader.skip)}</a>
-  <Header locale={locale} ui={ui} items={navItems(sections, hasUpcoming, ui, locale)} />
-  <Menu locale={locale} ui={ui} items={navItems(sections, hasUpcoming, ui, locale, 'menu')} />
+  <a class="skip-link" href="#main">{L(a11y.skip)}</a>
+  <Header locale={locale} ui={ui} items={navItems(shown, hasUpcoming, ui, locale)} />
+  <Menu locale={locale} ui={ui} items={navItems(shown, hasUpcoming, ui, locale, 'menu')} />
 
   <main id="main" tabindex="-1">
     <Hero locale={locale} ui={ui} upcoming={upcoming} voices={choir.voices} showPast={sections.concerts} />
@@ -102,7 +105,7 @@ const share = await ogImage(settings.ogImage);
     {sections.concerts && <Concerts locale={locale} ui={ui} past={past} />}
     {sections.media && <Media locale={locale} ui={ui} settings={settings} films={films} performances={performances} />}
     {showGallery && <Gallery locale={locale} ui={ui} photos={gallery.photos} />}
-    {sections.partners && <Partners locale={locale} partners={partners} />}
+    {shown.partners && <Partners locale={locale} partners={partners} />}
   </main>
 
   <Contact locale={locale} ui={ui} settings={settings} />

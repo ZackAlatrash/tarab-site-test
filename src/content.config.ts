@@ -6,13 +6,19 @@ import { defineCollection } from 'astro:content';
 import { glob, file } from 'astro/loaders';
 import type { z } from 'astro/zod';
 import * as S from './lib/schemas';
+import { goldWordWarnings } from './lib/text';
 
-/** One JSON file = one entry ('main'), validated by `schema`. */
-function single<T extends z.ZodType>(path: S.ContentFile, schema: T) {
-  return defineCollection({
-    loader: file(`src/content/${path}`, { parser: (text: string) => ({ main: JSON.parse(text) }) }),
-    schema,
-  });
+/**
+ * One JSON file = one entry ('main'), validated by `schema`. Headlines whose English gold word is not
+ * in the headline do not stop the build (the page shows them without gold); the build log says where.
+ */
+function single<T extends z.ZodType>(path: S.ContentFile | S.DeveloperFile, schema: T) {
+  const parser = (text: string) => {
+    const data = JSON.parse(text);
+    for (const w of goldWordWarnings(data)) console.warn(`[content] WARNING src/content/${path}: ${w}`);
+    return { main: data };
+  };
+  return defineCollection({ loader: file(`src/content/${path}`, { parser }), schema });
 }
 
 export const collections = {
@@ -38,4 +44,5 @@ export const collections = {
   pageAnbi: single('pages/anbi.json', S.PageSchema),
   pagePrivacy: single('pages/privacy.json', S.PageSchema),
   ui: single('ui.json', S.UiSchema),
+  a11y: single('a11y.json', S.A11ySchema), // screen-reader strings, not in the CMS
 };

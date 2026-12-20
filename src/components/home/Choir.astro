@@ -5,6 +5,7 @@
  * "Meet the singers" stays hidden until a members page exists (it needs the singers' consent).
  */
 import { t, type Locale } from '../../lib/i18n';
+import { getA11y } from '../../lib/content';
 import type { Ui, Quote as Q } from '../../lib/schemas';
 import { getHome } from '../../lib/content';
 import Frame from '../Frame.astro';
@@ -12,6 +13,7 @@ import Quote from './Quote.astro';
 
 interface Props { locale: Locale; ui: Ui; quotes: Q[] }
 const { locale, ui, quotes } = Astro.props;
+const a11y = await getA11y();
 const L = (f: Parameters<typeof t>[0]) => t(f, locale);
 const d = await getHome('choir');
 const [q1, q2] = quotes;
@@ -33,7 +35,7 @@ const cap = (p: { caption?: { en: string; nl: string } }) => L(p.caption);
     </div>
     {quotes.length > 0 && (
       <Fragment>
-        <div class="choir__quotes-m" data-swipe="quotes" tabindex="0" role="region" aria-label={L(ui.screenReader.quotes)}>
+        <div class="choir__quotes-m" data-swipe="quotes" tabindex="0" role="region" aria-label={L(a11y.quotes)}>
           {quotes.map((q) => <Quote quote={q} locale={locale} />)}
         </div>
         <p class="swipe__count swipe__count--m" data-swipe-count="quotes" aria-hidden="true"></p>

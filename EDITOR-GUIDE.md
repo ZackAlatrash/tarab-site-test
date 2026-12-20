@@ -50,6 +50,8 @@ The cover picture comes from YouTube automatically.
 4. Optional: choose **Important point**. If there is a face in the photo, choose where it is (for example **Top**). Then the website never cuts it off on a small screen.
 5. Click **Save**.
 
+Don't delete or move a photo that is used on the website; upload a new one and choose it instead.
+
 ## Hide a section of the homepage
 
 1. Click **Homepage**, then **Show or hide sections**.
@@ -60,7 +62,7 @@ The section and its link in the menu disappear together. Switch it back on to br
 
 ## After you press Save
 
-Your change is on the website in about **1 to 2 minutes**. Refresh the page to see it.
+Your change is on the website in **a few minutes**. Refresh the page to see it.
 
 ## If something doesn't work
 

@@ -48,6 +48,13 @@ describe('splitConcerts', () => {
   it('puts year-only concerts in past, newest first, unknown last', () => {
     expect(ids(past)).toEqual(['yesterday', 'old', 'year', 'unknown']);
   });
+  it('treats a concert without a date as "Date not known", whatever its date setting', () => {
+    const r = splitConcerts([base({ id: 'nodate' }), base({ id: 'noyear', datePrecision: 'year' }), base({ id: 'later', date: '2027-03-13' })], NOW);
+    expect(ids(r.upcoming)).toEqual(['later']);
+    expect(ids(r.past)).toEqual(['nodate', 'noyear']);
+    expect(r.past.map((c) => c.datePrecision)).toEqual(['unknown', 'unknown']);
+    expect(groupPast(r.past).map((g) => g.year)).toEqual([null]);
+  });
 });
 
 describe('groupPast', () => {

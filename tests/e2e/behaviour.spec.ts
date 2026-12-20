@@ -21,6 +21,18 @@ const VARIANTS: Variant[] = [
   { name: 'body-image', overrides: { 'pages/privacy.json': { body: { en: '<p>Before.</p><img src="uploads/beam-haze-light.jpg" alt="x"><p>After.</p>' } } } },
   { name: 'few-photos', overrides: { 'gallery.json': { photos: FOUR } } },
   { name: 'cancelled', overrides: { [SAMPLE]: { visible: true, date: dayFromToday(30), status: 'cancelled' } } },
+  // slips a non-technical editor can make in the CMS: none of them may stop the site
+  {
+    name: 'editor-slips',
+    overrides: {
+      'home/hero.json': { title: { accent: { en: 'Raptures' } } }, // gold word not in the headline
+      [SAMPLE]: { visible: true, date: '' }, // exact day chosen, date forgotten
+      'home/orchestra.json': { photos: [] },
+      'partners.json': { partners: [] },
+      'home/who.json': { photo: { src: 'uploads/2027/spring/who-photo.jpg' } }, // a photo in a media library folder
+      $copy: { 'src/assets/uploads/2027/spring/who-photo.jpg': 'src/assets/uploads/who-singers-closeup.jpg' },
+    },
+  },
 ];
 
 let built: Record<string, Built> = {};
@@ -166,4 +178,41 @@ test('cancelled: an upcoming cancelled concert keeps its row with the label and 
     await expect(gig.locator('.gig__stub, .gig__tlink')).toHaveCount(0);
     await expect(page.locator('[data-hero-stub]')).toHaveCount(0);
   }
+});
+
+test('editor-slips: a missing gold word, a forgotten date, empty lists and a photo in a folder all still build', async ({ page }) => {
+  const url = base('editor-slips');
+  const b = built['editor-slips'];
+  // the build names the file and the gold word, and goes on
+  expect(b.stdout + b.stderr).toMatch(/WARNING src\/content\/home\/hero\.json: title: .*"Raptures"/);
+  const errors = trackErrors(page);
+  for (const [p, also, tbc] of [['/', 'Also', 'Date to confirm'], ['/nl/', 'Ook', 'Datum volgt']] as const) {
+    await page.goto(url + p);
+    // the English headline shows without gold; the Dutch one (its own gold word) is untouched
+    if (p === '/') {
+      await expect(page.locator('h1')).toContainText('Rapture shines through us');
+      await expect(page.locator('h1 em')).toHaveCount(0);
+    } else {
+      await expect(page.locator('h1 em')).toHaveText('door');
+    }
+    // the concert without a date is listed under "Also", without a date
+    const last = page.locator('#past-list .yg').last();
+    await expect(last.locator('.yg__year')).toHaveText(also);
+    const ev = last.locator('.ev', { hasText: p === '/' ? 'Sample concert' : 'Voorbeeldconcert' });
+    await expect(ev).toHaveCount(1);
+    await expect(ev.locator('.ev__date')).toHaveText(tbc);
+    await expect(page.locator('#next')).toHaveCount(0);
+    // the orchestra keeps its text but has no strip and no Prev/Next
+    await expect(page.locator('#orchestra h2')).toHaveCount(1);
+    await expect(page.locator('#orchestra [data-strip-track], #orchestra [data-strip], #orchestra .orch__ctrl')).toHaveCount(0);
+    // no partners: no section and no menu link
+    await expect(page.locator('#partners')).toHaveCount(0);
+    await expect(page.locator('a[href="#partners"]')).toHaveCount(0);
+    await expect(page.locator('#gallery')).toHaveCount(1); // the rest stays
+  }
+  // the photo from the media library folder is built and shown
+  const img = page.locator('.who__media img').first();
+  await img.scrollIntoViewIfNeeded();
+  await expect.poll(() => img.evaluate((i: HTMLImageElement) => i.complete && i.naturalWidth > 0)).toBe(true);
+  expect(errors).toEqual([]);
 });

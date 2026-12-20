@@ -5,6 +5,7 @@
  * `path` is the page's path without language prefix; it drives the language switch and the hreflang links.
  */
 import Base from '../layouts/Base.astro';
+import { getA11y } from '../lib/content';
 import Lang from './home/Lang.astro';
 import { t, localePath, type Locale } from '../lib/i18n';
 import { getSettings, getUi } from '../lib/content';
@@ -24,6 +25,7 @@ interface Props {
   bare?: boolean;
 }
 const { locale, title, description, path, noindex, wide, bare } = Astro.props;
+const a11y = await getA11y();
 const [settings, ui] = await Promise.all([getSettings(), getUi()]);
 const L = (f: Parameters<typeof t>[0]) => t(f, locale);
 const share = await ogImage(settings.ogImage);
@@ -40,9 +42,9 @@ const hrefs = path ? { en: localePath('en', path), nl: localePath('nl', path) } 
   noindex={noindex}
   htmlClass="top-solid"
 >
-  <a class="skip-link" href="#main">{L(ui.screenReader.skip)}</a>
+  <a class="skip-link" href="#main">{L(a11y.skip)}</a>
   <header class="top" data-top>
-    <a class="brand" href={localePath(locale, '/')} aria-label={L(ui.screenReader.home)}>
+    <a class="brand" href={localePath(locale, '/')} aria-label={L(a11y.home)}>
       <img class="brand__disc" src="/logo-320.webp" alt="" width="44" height="44" />
       <span class="brand__word" aria-hidden="true">TARAB <span>Arts</span></span>
     </a>

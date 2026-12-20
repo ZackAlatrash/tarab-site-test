@@ -1,6 +1,7 @@
 ---
 /** 3 TARAB: the dictionary entry under one warm spot (the decorative haze beam), ruled by strings. */
 import { Image } from 'astro:assets';
+import { getA11y } from '../../lib/content';
 import { t, type Locale } from '../../lib/i18n';
 import type { Ui } from '../../lib/schemas';
 import { getHome } from '../../lib/content';
@@ -8,6 +9,7 @@ import { resolveUpload } from '../../lib/images';
 
 interface Props { locale: Locale; ui: Ui }
 const { locale, ui } = Astro.props;
+const a11y = await getA11y();
 const L = (f: Parameters<typeof t>[0]) => t(f, locale);
 const d = await getHome('tarab');
 const beam = resolveUpload(d.beam);
@@ -17,7 +19,7 @@ const widths = [...new Set([900, 1800].map((w) => Math.min(w, beam.width)))];
   <Image class="tarab__beam" data-beam src={beam} widths={widths} sizes="100vw" format="webp" alt="" loading="lazy" decoding="async" />
   <div class="wrap tarab__grid">
     <div class="entry__head" data-reveal>
-      <h2 class="entry__word" id="tarab-word"><span class="sr">{L(ui.screenReader.tarabMeans)}</span>tarab</h2>
+      <h2 class="entry__word" id="tarab-word"><span class="sr">{L(a11y.tarabMeans)}</span>tarab</h2>
       <span class="entry__ar" lang="ar" dir="rtl" aria-hidden="true">طرب</span>
     </div>
     <div class="string entry__string" data-string aria-hidden="true"></div>

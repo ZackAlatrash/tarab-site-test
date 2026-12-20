@@ -16,14 +16,39 @@ export function withAccent(text: string, word: string): string {
 
 /**
  * A headline field ({ text, accent }) → HTML for one language. An empty Dutch headline uses the English
- * headline and gold word. If the Dutch gold word is empty or not in the Dutch headline, the Dutch
- * headline is shown without a gold word (never a broken page). English is checked by the schema.
+ * headline and gold word. If the gold word is empty or not in the headline (either language), the
+ * headline is shown without a gold word: never a broken page or a failed build.
  */
-export function headlineHtml(h: { text: T; accent: T }, l: Locale): string {
+export function headlineHtml(h: { text: T; accent?: Partial<T> }, l: Locale): string {
   const useNl = l === 'nl' && !!h.text.nl.trim();
   const text = useNl ? h.text.nl : h.text.en;
-  const word = (useNl ? h.accent.nl : h.accent.en).trim();
+  const word = ((useNl ? h.accent?.nl : h.accent?.en) ?? '').trim();
   return word && text.includes(word) ? withAccent(text, word) : escapeHtml(text);
+}
+
+/** Is this value a headline field ({ text: { en }, accent?: { en } })? */
+function isHeadline(v: object): v is { text: { en: string }; accent?: { en?: string } } {
+  const h = v as { text?: { en?: unknown } };
+  return typeof h.text?.en === 'string' && Object.keys(v).every((k) => k === 'text' || k === 'accent');
+}
+
+/**
+ * Every English headline in a content file whose gold word is empty or not in the headline, as a
+ * plain-English warning ("title: ..."). The build prints these with the file name; the page shows
+ * those headlines without gold.
+ */
+export function goldWordWarnings(data: unknown, path = ''): string[] {
+  if (Array.isArray(data)) return data.flatMap((d, i) => goldWordWarnings(d, `${path}[${i}]`));
+  if (!data || typeof data !== 'object') return [];
+  if (isHeadline(data)) {
+    const word = String(data.accent?.en ?? '').trim();
+    const where = path || 'headline';
+    if (!word) return [`${where}: the English gold word is empty, so "${data.text.en}" is shown without gold.`];
+    if (!data.text.en.includes(word))
+      return [`${where}: the English gold word "${word}" is not in the headline "${data.text.en}", so it is shown without gold. Copy one word from the headline exactly.`];
+    return [];
+  }
+  return Object.entries(data).flatMap(([k, v]) => goldWordWarnings(v, path ? `${path}.${k}` : k));
 }
 
 const EN_UNITS = ['', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve',

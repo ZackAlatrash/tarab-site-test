@@ -4,6 +4,7 @@
  * YouTube (privacy-enhanced, youtube-nocookie) loads only when a visitor presses play.
  */
 import { Picture } from 'astro:assets';
+import { getA11y } from '../../lib/content';
 import { t, type Locale } from '../../lib/i18n';
 import type { Ui, Settings } from '../../lib/schemas';
 import type { VideoItem } from '../../lib/content';
@@ -13,6 +14,7 @@ import { posterFor, perfTitle, perfMeta } from '../../lib/videos';
 
 interface Props { locale: Locale; ui: Ui; settings: Settings; films: VideoItem[]; performances: VideoItem[] }
 const { locale, ui, settings, films, performances } = Astro.props;
+const a11y = await getA11y();
 const L = (f: Parameters<typeof t>[0]) => t(f, locale);
 const d = await getHome('media');
 const cap = (ws: number[], w: number) => [...new Set(ws.map((x) => Math.min(x, w)))];
@@ -50,7 +52,7 @@ const cap = (ws: number[], w: number) => [...new Set(ws.map((x) => Math.min(x, w
       <button type="button" class="tlink tlink--btn" data-rail-go="1"><span>{L(ui.media.next)}</span><span class="string" data-string aria-hidden="true"></span></button>
     </div>
   </div>
-  <div class="strip rail" data-rail data-swipe="rail" tabindex="0" role="region" aria-label={L(ui.screenReader.performances)}><ul class="strip__list rail__list" data-performances>
+  <div class="strip rail" data-rail data-swipe="rail" tabindex="0" role="region" aria-label={L(a11y.performances)}><ul class="strip__list rail__list" data-performances>
     {performances.map((v) => {
       const img = posterFor(v);
       return (

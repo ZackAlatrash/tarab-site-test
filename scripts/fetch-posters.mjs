@@ -2,18 +2,14 @@ import { readFileSync, writeFileSync, existsSync, mkdirSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import sharp from 'sharp';
+import { youTubeIdOrNull } from '../src/lib/youtube-id.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 
 export const posterPath = (id) => resolve(root, 'src/assets/video-posters', `${id}.jpg`);
 
-/** Full YouTube URL or bare 11-char ID -> ID, else null. */
-export function parseId(input) {
-  const s = String(input ?? '').trim();
-  if (/^[\w-]{11}$/.test(s)) return s;
-  const m = s.match(/(?:youtu\.be\/|[?&]v=|\/embed\/|\/shorts\/)([\w-]{11})/);
-  return m ? m[1] : null;
-}
+/** Full YouTube URL or bare 11-char ID -> ID, else null. Same rule as the build (src/lib/youtube-id.mjs). */
+export const parseId = youTubeIdOrNull;
 
 /** Re-fetch when there is no poster yet, or the existing one is narrower than a maxres image. */
 export const shouldFetch = (existingWidth) => existingWidth == null || existingWidth < 1280;

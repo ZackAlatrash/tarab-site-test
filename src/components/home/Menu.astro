@@ -1,11 +1,13 @@
 ---
 import { t, type Locale } from '../../lib/i18n';
+import { getA11y } from '../../lib/content';
 import type { Ui } from '../../lib/schemas';
 import type { NavItem } from '../../lib/nav';
 import Lang from './Lang.astro';
 
 interface Props { locale: Locale; ui: Ui; items: NavItem[] }
 const { locale, ui, items } = Astro.props;
+const a11y = await getA11y();
 ---
 <div class="menu" id="menu" hidden>
   <div class="menu__panel">
@@ -14,7 +16,7 @@ const { locale, ui, items } = Astro.props;
       <Lang locale={locale} ui={ui} class="lang--menu" />
       <button type="button" class="menu-close"><span>{t(ui.nav.close, locale)}</span></button>
     </div>
-    <nav aria-label={t(ui.screenReader.navLabel, locale)}>
+    <nav aria-label={t(a11y.navLabel, locale)}>
       <ol class="menu__list">
         {items.map((i) =>
           i.id === 'next' ? (

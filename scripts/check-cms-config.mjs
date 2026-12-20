@@ -13,11 +13,10 @@
  *  - a leaf whose `required: true` differs from the schema (fields inside an optional object are
  *    exempt: they must NOT be required, since the whole object may be left out).
  *
- * `screenReader.*` (the `ui.json` strings read aloud by screen readers) is deliberately kept out of
- * the CMS, so it is skipped on both sides. Those strings change only with the design.
+ * Developer-only files (e.g. `a11y.json`, the screen-reader strings) are not in `schemaFields`, so
+ * they are not compared. Every field of a CMS file must be in its form: a CMS save drops the rest.
  */
 
-const SKIPPED = /^screenReader(\.|$)/;
 const CONTENT_ROOT = 'src/content/';
 
 /** Walk CMS fields into the same dot paths `schemaFields` uses, remembering each field's `required`. */
@@ -63,19 +62,19 @@ export function compare(pagesYml, zodSchemas) {
   for (const [file, fields] of Object.entries(zodSchemas)) {
     const entry = entries.get(file);
     const known = new Set(fields.map((f) => f.path));
-    const required = fields.filter((f) => f.required && !SKIPPED.test(f.path));
+    const required = fields.filter((f) => f.required);
     if (!entry) {
       if (required.length) problems.push(`${file}: not editable in the CMS (no entry for it in .pages.yml)`);
       continue;
     }
     const have = cmsPaths(entry.fields);
     const byPath = new Map(fields.map((f) => [f.path, f.required]));
-    for (const p of have.keys()) if (!known.has(p) && !SKIPPED.test(p)) problems.push(`${file}: "${p}" is in the CMS but not in the schema`);
+    for (const p of have.keys()) if (!known.has(p)) problems.push(`${file}: "${p}" is in the CMS but not in the schema`);
     for (const f of required) if (!have.has(f.path)) problems.push(`${file}: required field "${f.path}" is missing from the CMS`);
     // Leaves only (objects and lists of objects are containers): the CMS "required" must match the schema.
     const isLeaf = (p) => !fields.some((o) => o.path.startsWith(`${p}.`) || o.path.startsWith(`${p}[]`));
     for (const f of fields) {
-      if (SKIPPED.test(f.path) || !have.has(f.path) || !isLeaf(f.path)) continue;
+      if (!have.has(f.path) || !isLeaf(f.path)) continue;
       const need = effectivelyRequired(f.path, byPath);
       if (need && !have.get(f.path)) problems.push(`${file}: "${f.path}" must be marked required in the CMS (the build needs it)`);
       if (!need && have.get(f.path)) problems.push(`${file}: "${f.path}" is marked required in the CMS but the build treats it as optional`);

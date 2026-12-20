@@ -40,6 +40,7 @@ describe('posters', () => {
     expect(parseId('https://youtu.be/IahgjImYUpw?t=3')).toBe('IahgjImYUpw');
     expect(parseId('https://www.youtube.com/watch?v=WRfPQa6yBBQ&x=1')).toBe('WRfPQa6yBBQ');
     expect(parseId('j0_yxGInchw')).toBe('j0_yxGInchw');
+    expect(parseId('https://www.youtube.com/live/IahgjImYUpw?si=x')).toBe('IahgjImYUpw');
     expect(parseId('bad')).toBe(null);
     expect(posterPath('abc')).toMatch(/src\/assets\/video-posters\/abc\.jpg$/);
   });

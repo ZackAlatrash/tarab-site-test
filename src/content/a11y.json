@@ -1,0 +1,46 @@
+{
+  "skip": {
+    "en": "Skip to content",
+    "nl": "Naar de inhoud"
+  },
+  "navLabel": {
+    "en": "Main",
+    "nl": "Hoofdmenu"
+  },
+  "home": {
+    "en": "TARAB Arts, home",
+    "nl": "TARAB Arts, startpagina"
+  },
+  "language": {
+    "en": "Language",
+    "nl": "Taal"
+  },
+  "tarabMeans": {
+    "en": "What tarab means: ",
+    "nl": "Wat tarab betekent: "
+  },
+  "rangeTo": {
+    "en": "to",
+    "nl": "tot"
+  },
+  "quotes": {
+    "en": "What the singers say",
+    "nl": "Wat de zangers zeggen"
+  },
+  "orchestraStrip": {
+    "en": "Photos from the TARAB Orchestra years",
+    "nl": "Foto’s uit de jaren van het TARAB Orkest"
+  },
+  "performances": {
+    "en": "Performances by the TARAB Choir",
+    "nl": "Optredens van het TARAB Koor"
+  },
+  "player": {
+    "en": "Video player",
+    "nl": "Videospeler"
+  },
+  "logo": {
+    "en": "TARAB logo: the word tarab in gold Arabic calligraphy shaped around an oud neck",
+    "nl": "Logo van TARAB: het woord tarab in gouden Arabische kalligrafie, gevormd rond de hals van een oud"
+  }
+}

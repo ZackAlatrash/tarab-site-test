@@ -4,6 +4,7 @@
  * the stars he shared the stage with, "Hear him play" (ney loop + taqasim list) and "At work".
  */
 import { t, type Locale } from '../../lib/i18n';
+import { getA11y } from '../../lib/content';
 import type { Ui } from '../../lib/schemas';
 import type { VideoItem } from '../../lib/content';
 import { getHome } from '../../lib/content';
@@ -12,6 +13,7 @@ import Frame from '../Frame.astro';
 
 interface Props { locale: Locale; ui: Ui; taqasim: VideoItem[] }
 const { locale, ui, taqasim } = Astro.props;
+const a11y = await getA11y();
 const L = (f: Parameters<typeof t>[0]) => t(f, locale);
 const d = await getHome('maestro');
 const portraitCap = L(d.portrait.caption);
@@ -42,7 +44,7 @@ const lastStar = stars[stars.length - 1];
                   <ol class="tl" data-reveal>
                     {d.timeline.map((r) => (
                       <li>
-                        <span class="tl__y"><span>{r.from}</span>{r.to != null && r.to !== r.from && <Fragment><span class="tl__to"><span class="sr">{L(ui.screenReader.rangeTo)}</span></span><span>{r.to}</span></Fragment>}</span><span>{L(r.label)}</span><div class="string" data-string aria-hidden="true"></div>
+                        <span class="tl__y"><span>{r.from}</span>{r.to != null && r.to !== r.from && <Fragment><span class="tl__to"><span class="sr">{L(a11y.rangeTo)}</span></span><span>{r.to}</span></Fragment>}</span><span>{L(r.label)}</span><div class="string" data-string aria-hidden="true"></div>
                       </li>
                     ))}
                   </ol>

@@ -1,7 +1,8 @@
 # Pages CMS configuration: the forms the editor sees.
 # Mirrors the content model in src/lib/schemas.ts; tests/unit/cms-config.test.ts fails if they drift apart.
 # Generated once from a script, now maintained by hand. See README.md ("Adding a field").
-# Not in the CMS on purpose: ui.json "screenReader" (strings read aloud by screen readers).
+# Not in the CMS on purpose: src/content/a11y.json (strings read aloud by screen readers).
+# A save keeps only the fields described here and drops empty values: tests/unit/cms-save.test.ts checks every file survives that.
 # Docs: https://pagescms.org/docs/configuration/
 
 media:
@@ -20,6 +21,8 @@ content:
     type: collection
     path: src/content/concerts
     format: json
+    # {year}-{month}-{day} is the day the concert entry is CREATED in the CMS, not the concert date.
+    # The file name only keeps files apart; the site sorts and shows concerts by their Date field.
     filename: "{year}-{month}-{day}-{primary}.json"
     create:
       label: Add a concert
@@ -61,7 +64,7 @@ content:
       - name: date
         type: date
         label: Date
-        description: "Pick the day from the calendar. If only the year is known, pick any day in that year. Example: 13 March 2027"
+        description: "Pick the day from the calendar. If only the year is known, pick any day in that year. If you leave it empty, the concert is listed without a date. Example: 13 March 2027"
         default: ""
       - name: time
         type: string
@@ -226,6 +229,9 @@ content:
             label: YouTube link
             description: "Paste the link from the YouTube address bar. Example: https://www.youtube.com/watch?v=IahgjImYUpw"
             required: true
+            pattern:
+              regex: '^(?:\s*[\w-]{11}\s*|[\s\S]*(?:youtu\.be\/|[?&]v=|\/embed\/|\/shorts\/|\/live\/)([\w-]{11})(?![\w-])[\s\S]*)$'
+              message: This is not a YouTube link. Paste the link from the YouTube address bar, like https://www.youtube.com/watch?v=IahgjImYUpw
           - name: title
             type: object
             label: Title
@@ -534,13 +540,12 @@ content:
               - name: accent
                 type: object
                 label: Gold word
-                description: "One word from the headline that is shown in gold. Copy it exactly. Example: through"
+                description: "One word from the headline that is shown in gold. Copy it exactly. The gold word must appear in the headline, or it will show without gold. Example: through"
                 fields:
                   - name: en
                     type: string
                     label: English
-                    description: "English text. One word from the headline that is shown in gold. Copy it exactly. Example: through"
-                    required: true
+                    description: "English text. One word from the headline that is shown in gold. Copy it exactly. The gold word must appear in the headline, or it will show without gold. Example: through"
                   - name: nl
                     type: string
                     label: Nederlands
@@ -719,13 +724,12 @@ content:
               - name: accent
                 type: object
                 label: Gold word
-                description: "One word from the headline that is shown in gold. Copy it exactly. Example: through"
+                description: "One word from the headline that is shown in gold. Copy it exactly. The gold word must appear in the headline, or it will show without gold. Example: through"
                 fields:
                   - name: en
                     type: string
                     label: English
-                    description: "English text. One word from the headline that is shown in gold. Copy it exactly. Example: through"
-                    required: true
+                    description: "English text. One word from the headline that is shown in gold. Copy it exactly. The gold word must appear in the headline, or it will show without gold. Example: through"
                   - name: nl
                     type: string
                     label: Nederlands
@@ -873,13 +877,12 @@ content:
               - name: accent
                 type: object
                 label: Gold word
-                description: "One word from the headline that is shown in gold. Copy it exactly. Example: through"
+                description: "One word from the headline that is shown in gold. Copy it exactly. The gold word must appear in the headline, or it will show without gold. Example: through"
                 fields:
                   - name: en
                     type: string
                     label: English
-                    description: "English text. One word from the headline that is shown in gold. Copy it exactly. Example: through"
-                    required: true
+                    description: "English text. One word from the headline that is shown in gold. Copy it exactly. The gold word must appear in the headline, or it will show without gold. Example: through"
                   - name: nl
                     type: string
                     label: Nederlands
@@ -1051,13 +1054,12 @@ content:
                   - name: accent
                     type: object
                     label: Gold word
-                    description: "One word from the headline that is shown in gold. Copy it exactly. Example: through"
+                    description: "One word from the headline that is shown in gold. Copy it exactly. The gold word must appear in the headline, or it will show without gold. Example: through"
                     fields:
                       - name: en
                         type: string
                         label: English
-                        description: "English text. One word from the headline that is shown in gold. Copy it exactly. Example: through"
-                        required: true
+                        description: "English text. One word from the headline that is shown in gold. Copy it exactly. The gold word must appear in the headline, or it will show without gold. Example: through"
                       - name: nl
                         type: string
                         label: Nederlands
@@ -1151,13 +1153,12 @@ content:
                   - name: accent
                     type: object
                     label: Gold word
-                    description: "One word from the headline that is shown in gold. Copy it exactly. Example: through"
+                    description: "One word from the headline that is shown in gold. Copy it exactly. The gold word must appear in the headline, or it will show without gold. Example: through"
                     fields:
                       - name: en
                         type: string
                         label: English
-                        description: "English text. One word from the headline that is shown in gold. Copy it exactly. Example: through"
-                        required: true
+                        description: "English text. One word from the headline that is shown in gold. Copy it exactly. The gold word must appear in the headline, or it will show without gold. Example: through"
                       - name: nl
                         type: string
                         label: Nederlands
@@ -1437,13 +1438,12 @@ content:
               - name: accent
                 type: object
                 label: Gold word
-                description: "One word from the headline that is shown in gold. Copy it exactly. Example: through"
+                description: "One word from the headline that is shown in gold. Copy it exactly. The gold word must appear in the headline, or it will show without gold. Example: through"
                 fields:
                   - name: en
                     type: string
                     label: English
-                    description: "English text. One word from the headline that is shown in gold. Copy it exactly. Example: through"
-                    required: true
+                    description: "English text. One word from the headline that is shown in gold. Copy it exactly. The gold word must appear in the headline, or it will show without gold. Example: through"
                   - name: nl
                     type: string
                     label: Nederlands
@@ -1590,13 +1590,12 @@ content:
               - name: accent
                 type: object
                 label: Gold word
-                description: "One word from the headline that is shown in gold. Copy it exactly. Example: through"
+                description: "One word from the headline that is shown in gold. Copy it exactly. The gold word must appear in the headline, or it will show without gold. Example: through"
                 fields:
                   - name: en
                     type: string
                     label: English
-                    description: "English text. One word from the headline that is shown in gold. Copy it exactly. Example: through"
-                    required: true
+                    description: "English text. One word from the headline that is shown in gold. Copy it exactly. The gold word must appear in the headline, or it will show without gold. Example: through"
                   - name: nl
                     type: string
                     label: Nederlands
@@ -1686,13 +1685,12 @@ content:
               - name: accent
                 type: object
                 label: Gold word
-                description: "One word from the headline that is shown in gold. Copy it exactly. Example: through"
+                description: "One word from the headline that is shown in gold. Copy it exactly. The gold word must appear in the headline, or it will show without gold. Example: through"
                 fields:
                   - name: en
                     type: string
                     label: English
-                    description: "English text. One word from the headline that is shown in gold. Copy it exactly. Example: through"
-                    required: true
+                    description: "English text. One word from the headline that is shown in gold. Copy it exactly. The gold word must appear in the headline, or it will show without gold. Example: through"
                   - name: nl
                     type: string
                     label: Nederlands
@@ -1739,13 +1737,12 @@ content:
               - name: accent
                 type: object
                 label: Gold word
-                description: "One word from the headline that is shown in gold. Copy it exactly. Example: through"
+                description: "One word from the headline that is shown in gold. Copy it exactly. The gold word must appear in the headline, or it will show without gold. Example: through"
                 fields:
                   - name: en
                     type: string
                     label: English
-                    description: "English text. One word from the headline that is shown in gold. Copy it exactly. Example: through"
-                    required: true
+                    description: "English text. One word from the headline that is shown in gold. Copy it exactly. The gold word must appear in the headline, or it will show without gold. Example: through"
                   - name: nl
                     type: string
                     label: Nederlands
@@ -1820,13 +1817,12 @@ content:
               - name: accent
                 type: object
                 label: Gold word
-                description: "One word from the headline that is shown in gold. Copy it exactly. Example: through"
+                description: "One word from the headline that is shown in gold. Copy it exactly. The gold word must appear in the headline, or it will show without gold. Example: through"
                 fields:
                   - name: en
                     type: string
                     label: English
-                    description: "English text. One word from the headline that is shown in gold. Copy it exactly. Example: through"
-                    required: true
+                    description: "English text. One word from the headline that is shown in gold. Copy it exactly. The gold word must appear in the headline, or it will show without gold. Example: through"
                   - name: nl
                     type: string
                     label: Nederlands
@@ -1936,13 +1932,12 @@ content:
               - name: accent
                 type: object
                 label: Gold word
-                description: "One word from the headline that is shown in gold. Copy it exactly. Example: through"
+                description: "One word from the headline that is shown in gold. Copy it exactly. The gold word must appear in the headline, or it will show without gold. Example: through"
                 fields:
                   - name: en
                     type: string
                     label: English
-                    description: "English text. One word from the headline that is shown in gold. Copy it exactly. Example: through"
-                    required: true
+                    description: "English text. One word from the headline that is shown in gold. Copy it exactly. The gold word must appear in the headline, or it will show without gold. Example: through"
                   - name: nl
                     type: string
                     label: Nederlands

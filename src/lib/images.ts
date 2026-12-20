@@ -1,8 +1,8 @@
 /**
  * Image pipeline helpers for editor-uploaded photos.
  *
- * Editors upload photos through Pages CMS into `src/assets/uploads/`; content stores them as
- * `uploads/<file>`. At build time Astro (sharp) makes the AVIF/WebP widths; these helpers find the
+ * Editors upload photos through Pages CMS into `src/assets/uploads/` (folders allowed); content
+ * stores them as `uploads/<file>` or `uploads/<folder>/<file>`. At build time Astro (sharp) makes the AVIF/WebP widths; these helpers find the
  * file, make the 20 px blurred placeholder D shows while a photo loads, and turn the editor's focal
  * point into an `object-position`.
  */
@@ -15,13 +15,13 @@ import type { Photo } from './schemas';
 /** A photo slot as stored in content: { src: 'uploads/<file>', alt, caption?, credit?, focus? } (see PhotoSchema). */
 export type { Photo };
 
-// Image files only: the folder also holds SEED.md, which must not be imported.
+// Image files only (the folder also holds SEED.md, which must not be imported), in any sub-folder.
 const uploads = import.meta.glob<ImageMetadata>(
-  '/src/assets/uploads/*.{jpg,jpeg,png,webp,avif,JPG,JPEG,PNG,WEBP,AVIF}',
+  '/src/assets/uploads/**/*.{jpg,jpeg,png,webp,avif,JPG,JPEG,PNG,WEBP,AVIF}',
   { eager: true, import: 'default' },
 );
 
-/** 'uploads/x.jpg', '/uploads/x.jpg', 'src/assets/uploads/x.jpg' → 'uploads/x.jpg'. */
+/** 'uploads/x.jpg', '/uploads/x.jpg', 'src/assets/uploads/x.jpg' → 'uploads/x.jpg' (sub-folders kept). */
 function normalise(src: string): string {
   return src.trim().replace(/^\/+/, '').replace(/^src\/assets\//, '');
 }

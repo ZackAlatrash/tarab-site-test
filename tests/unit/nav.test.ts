@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { navItems } from '../../src/lib/nav';
+import { navItems, shownSections } from '../../src/lib/nav';
 import { SectionsSchema, UiSchema } from '../../src/lib/schemas';
 import uiJson from '../../src/content/ui.json';
 
@@ -39,5 +39,14 @@ describe('navItems', () => {
     const nl = navItems(all, true, ui, 'nl');
     expect(nl.find((i) => i.id === 'about')?.label).toBe('Over ons');
     expect(nl.find((i) => i.id === 'next')?.label).toBe('Volgend concert');
+  });
+
+  it('drops partners from the menu when there are no partners (like the section switch)', () => {
+    const none = shownSections(all, { partners: 0 });
+    expect(none.partners).toBe(false);
+    expect(navItems(none, true, ui, 'en', 'menu').map((i) => i.id)).not.toContain('partners');
+    expect(shownSections(all, { partners: 3 }).partners).toBe(true);
+    expect(shownSections({ ...all, partners: false }, { partners: 3 }).partners).toBe(false);
+    expect(shownSections(all, { partners: 0 }).media).toBe(true); // the rest stays
   });
 });

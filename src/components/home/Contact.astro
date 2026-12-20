@@ -1,12 +1,14 @@
 ---
 /** 13 CONTACT + FOOTER: the coda, strung like the hero (desktop). Facts come from Site settings. */
 import { t, localePath, type Locale } from '../../lib/i18n';
+import { getA11y } from '../../lib/content';
 import type { Ui, Settings } from '../../lib/schemas';
 import { getHome } from '../../lib/content';
 import { headlineHtml, fill } from '../../lib/text';
 
 interface Props { locale: Locale; ui: Ui; settings: Settings }
 const { locale, ui, settings } = Astro.props;
+const a11y = await getA11y();
 const L = (f: Parameters<typeof t>[0]) => t(f, locale);
 const d = await getHome('contact');
 const [mailUser, mailHost] = settings.email.split('@');
@@ -20,7 +22,7 @@ const credits = L(settings.credits);
       <h2 class="display-m coda__title" id="contact-title" set:html={headlineHtml(d.title, locale)} />
       <p class="coda__lead">{L(d.lead)}</p>
     </div>
-    <img class="coda__logo" src="/logo-480.webp" width="480" height="480" loading="lazy" decoding="async" alt={L(ui.screenReader.logo)} />
+    <img class="coda__logo" src="/logo-480.webp" width="480" height="480" loading="lazy" decoding="async" alt={L(a11y.logo)} />
     <p class="coda__mail" data-coda-title><span class="probe" aria-hidden="true"></span><a class="mail" href={`mailto:${settings.email}`}>{mailUser}@<wbr />{mailHost}</a></p>
     <div class="string coda__string-m" data-string aria-hidden="true"></div>
     <div class="coda__cols">

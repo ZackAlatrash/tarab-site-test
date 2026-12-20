@@ -31,7 +31,7 @@ const HOME = {
   contact: 'homeContact',
 } as const satisfies Record<S.HomeKey, SingleName>;
 
-export type { HomeKey, HomeData, Settings, Sections, Ui, Page, Partner, Quote, Photo } from './schemas';
+export type { HomeKey, HomeData, Settings, Sections, Ui, A11y, Page, Partner, Quote, Photo } from './schemas';
 export type { Concert } from './concerts';
 
 /** A video with its YouTube ID worked out from the pasted link. */
@@ -41,6 +41,8 @@ export type VideoLists = { films: VideoItem[]; performances: VideoItem[]; maestr
 export const getSettings = () => single<S.Settings>('settings');
 export const getSections = () => single<S.Sections>('sections');
 export const getUi = () => single<S.Ui>('ui');
+/** Screen-reader strings (src/content/a11y.json, developer-only). */
+export const getA11y = () => single<S.A11y>('a11y');
 export const getHome = <K extends S.HomeKey>(k: K) => single<S.HomeData[K]>(HOME[k]);
 export const getGallery = () => single<z.infer<typeof S.GallerySchema>>('gallery');
 export const getPartners = () => single<z.infer<typeof S.PartnersSchema>>('partners');

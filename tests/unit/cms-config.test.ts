@@ -74,9 +74,10 @@ describe('.pages.yml', () => {
     expect(c.view.default).toEqual({ sort: 'date', order: 'desc' });
   });
 
-  it('keeps the screen-reader strings out of the editor', () => {
+  it('keeps the screen-reader strings out of the editor (developer-only a11y.json)', () => {
     const ui = entries.find((e) => e.path === 'src/content/ui.json')!;
     expect(ui.fields.map((f: Field) => f.name)).not.toContain('screenReader');
+    expect(entries.map((e) => e.path)).not.toContain('src/content/a11y.json');
   });
 
   it('labels every translatable pair English / Nederlands', () => {
@@ -87,7 +88,7 @@ describe('.pages.yml', () => {
 });
 
 describe('compare()', () => {
-  const schemas = { 'x.json': [{ path: 'a', required: true }, { path: 'b', required: false }, { path: 'screenReader.skip.en', required: true }] };
+  const schemas = { 'x.json': [{ path: 'a', required: true }, { path: 'b', required: false }] };
   const yml = (fields: Field[]) => ({ content: [{ name: 'x', type: 'file', path: 'src/content/x.json', fields }] });
 
   it('passes when the CMS covers the required fields', () => {

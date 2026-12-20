@@ -13,6 +13,9 @@
  * to a value that is deep-merged into that file: objects merge key by key, arrays and plain values
  * replace. A file that does not exist yet is created with the value; `null` deletes the file.
  *   { "home/sections.json": { "media": false }, "concerts/2027-03-13-sample-concert.json": { "visible": true } }
+ * The special key "$copy" maps a new file under src/assets/uploads to an existing site file to copy
+ * there (e.g. a photo in a media library folder):
+ *   { "$copy": { "src/assets/uploads/2027/x.jpg": "src/assets/uploads/hero-choir-stage.jpg" } }
  *
  * node_modules is shared through per-package links, except node_modules/.astro (Astro's cache), which
  * is a private copy so variants never share a content data store; the image cache is cloned so the
@@ -45,6 +48,19 @@ export function applyOverrides(contentDir, overrides) {
   }
 }
 
+/** Copies site files into the work copy's uploads folder ("$copy" in the overrides). */
+export function applyCopies(work, copies = {}) {
+  const uploads = join(work, 'src', 'assets', 'uploads');
+  for (const [to, from] of Object.entries(copies)) {
+    const dst = resolve(work, to);
+    const src = resolve(site, from);
+    if (!dst.startsWith(uploads + '/')) throw new Error(`$copy target must be inside src/assets/uploads: ${to}`);
+    if (!src.startsWith(site + '/') || !existsSync(src)) throw new Error(`$copy source not found in the site: ${from}`);
+    mkdirSync(dirname(dst), { recursive: true });
+    cpSync(src, dst);
+  }
+}
+
 function linkNodeModules(work) {
   const src = join(site, 'node_modules');
   const dst = join(work, 'node_modules');
@@ -63,13 +79,14 @@ function main() {
     console.error('Usage: node scripts/build-variant.mjs <name> <overrides.json>');
     process.exit(2);
   }
-  const overrides = JSON.parse(readFileSync(resolve(overridesFile), 'utf8'));
+  const { $copy, ...overrides } = JSON.parse(readFileSync(resolve(overridesFile), 'utf8'));
   const root = join(site, '.variants', name);
   const work = join(root, 'work');
   rmSync(root, { recursive: true, force: true });
   mkdirSync(work, { recursive: true });
   for (const p of COPY) if (existsSync(join(site, p))) cpSync(join(site, p), join(work, p), { recursive: true });
   linkNodeModules(work);
+  applyCopies(work, $copy);
   applyOverrides(join(work, 'src', 'content'), overrides);
 
   const r = spawnSync('npm', ['run', 'build'], { cwd: work, stdio: 'inherit', env: process.env });

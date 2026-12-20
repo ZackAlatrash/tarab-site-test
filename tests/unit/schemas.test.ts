@@ -10,6 +10,7 @@ import {
   GallerySchema,
   UiSchema,
   contentFiles,
+  developerFiles,
   schemaFields,
   schemaForFile,
 } from '../../src/lib/schemas';
@@ -34,7 +35,7 @@ describe('seed content', () => {
   const files = [...jsonFiles(contentDir)].map((p) => relative(contentDir, p));
 
   it('has every declared file', () => {
-    for (const f of Object.keys(contentFiles)) {
+    for (const f of [...Object.keys(contentFiles), ...Object.keys(developerFiles)]) {
       if (f.includes('*')) continue;
       expect(existsSync(join(contentDir, f)), f).toBe(true);
     }
@@ -69,9 +70,19 @@ describe('seed content', () => {
   });
 });
 
+describe('forgiving content: a normal edit never stops the build', () => {
+  it('accepts a concert without a date (it is listed as "Date not known")', () => {
+    const c = read(join(fixtures, 'concert-no-date.json'));
+    expect(c.datePrecision).toBe('day');
+    expect(messages(ConcertSchema.safeParse(c))).toBe('');
+    expect(messages(ConcertSchema.safeParse({ ...c, date: '' }))).toBe('');
+    expect(messages(ConcertSchema.safeParse({ ...c, datePrecision: 'year' }))).toBe('');
+  });
+});
+
 describe('bad content fails with the field name', () => {
-  it('concert without a date', () => {
-    const r = ConcertSchema.safeParse(read(join(fixtures, 'bad-concert-no-date.json')));
+  it('an impossible concert date', () => {
+    const r = ConcertSchema.safeParse({ ...read(join(fixtures, 'concert-no-date.json')), date: '2027-02-30' });
     expect(r.success).toBe(false);
     expect(messages(r)).toContain('date');
   });
@@ -89,12 +100,17 @@ describe('bad content fails with the field name', () => {
     expect(r.success).toBe(false);
     expect(messages(r)).toContain('youtube');
   });
-  it('rejects an English gold word that is not in the English headline', () => {
+  it('accepts an English gold word that is not in the English headline (shown without gold, build warns)', () => {
     const hero = read(join(contentDir, 'home/hero.json'));
     hero.title.accent.en = 'missing';
+    expect(messages(HeroSchema.safeParse(hero))).toBe('');
+  });
+  it('accepts an emptied gold word (a CMS save drops the whole gold word)', () => {
+    const hero = read(join(contentDir, 'home/hero.json'));
+    delete hero.title.accent;
     const r = HeroSchema.safeParse(hero);
-    expect(r.success).toBe(false);
-    expect(messages(r)).toContain('accent.en');
+    expect(messages(r)).toBe('');
+    expect(r.data!.title.accent).toEqual({ en: '', nl: '' });
   });
   it('accepts a Dutch gold word that is not in the Dutch headline (shown without gold)', () => {
     const hero = read(join(contentDir, 'home/hero.json'));
@@ -147,8 +163,14 @@ describe('unknown keys (typos) fail with the key name', () => {
         for (const [k, v] of Object.entries(d.shape)) walk(v, path ? `${path}.${k}` : k);
       }
     };
-    for (const [f, schema] of Object.entries(contentFiles)) walk(schema, f);
+    for (const [f, schema] of Object.entries({ ...contentFiles, ...developerFiles })) walk(schema, f);
     expect(loose).toEqual([]);
+  });
+  it('the screen-reader strings live in their own developer-only file, not in the labels', () => {
+    expect(Object.keys(developerFiles)).toEqual(['a11y.json']);
+    expect(Object.keys(contentFiles)).not.toContain('a11y.json');
+    expect(read(join(contentDir, 'ui.json')).screenReader).toBeUndefined();
+    expect(UiSchema.safeParse({ ...read(join(contentDir, 'ui.json')), screenReader: read(join(contentDir, 'a11y.json')) }).success).toBe(false);
   });
   it('typo in the interface labels file', () => {
     const ui = read(join(contentDir, 'ui.json'));
@@ -169,6 +191,18 @@ describe('schemaFields', () => {
   });
   it('covers every content file', () => {
     expect(Object.keys(schemaFields).sort()).toEqual(Object.keys(contentFiles).sort());
+  });
+});
+
+describe('photo paths', () => {
+  const photo = (src: string) => PhotoSchema.safeParse({ src, alt: { en: 'a', nl: '' } }).success;
+  it('accept photos in media library folders', () => {
+    for (const src of ['uploads/x.jpg', '/uploads/x.JPG', 'uploads/2027/x.jpg', 'uploads/2027/spring-concert/x-1.webp', 'uploads/a.b/x.png'])
+      expect(photo(src), src).toBe(true);
+  });
+  it('reject anything outside the uploads folder', () => {
+    for (const src of ['uploads/../x.jpg', 'uploads/a/../../x.jpg', 'uploads/./x.jpg', '../uploads/x.jpg', 'x.jpg', 'uploads/', 'uploads/a/', 'uploads//x.jpg', 'https://x.org/uploads/x.jpg'])
+      expect(photo(src), src).toBe(false);
   });
 });
 

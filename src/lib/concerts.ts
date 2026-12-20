@@ -29,10 +29,14 @@ const sortKey = (c: Concert) => {
 /**
  * Visible concerts only. Upcoming = full date on or after today (Amsterdam), soonest first.
  * Past = the rest, newest first; concerts with an unknown date come last (D's "Also" group).
+ * A concert without a date (forgotten or cleared in the CMS) counts as "Date not known", whatever
+ * its date setting says.
  */
 export function splitConcerts(list: Concert[], now: Date): { upcoming: Concert[]; past: Concert[] } {
   const today = amsterdamDay(now);
-  const shown = list.filter((c) => c.visible !== false);
+  const shown = list
+    .filter((c) => c.visible !== false)
+    .map((c): Concert => (c.date ? c : { ...c, datePrecision: 'unknown' }));
   const isUpcoming = (c: Concert) => c.datePrecision === 'day' && !!c.date && c.date >= today;
   const upcoming = shown
     .filter(isUpcoming)

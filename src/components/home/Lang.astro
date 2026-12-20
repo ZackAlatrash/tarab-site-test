@@ -1,16 +1,18 @@
 ---
 /** The EN / NL switch: two links between the twin pages (app.ts carries the current #section along). */
 import { t, type Locale } from '../../lib/i18n';
+import { getA11y } from '../../lib/content';
 import type { Ui } from '../../lib/schemas';
 
 interface Props { locale: Locale; ui: Ui; class?: string; /** where each language button goes (default: the two homepages) */ hrefs?: Record<Locale, string> }
 const { locale, ui, class: extra, hrefs = { en: '/', nl: '/nl/' } } = Astro.props;
+const a11y = await getA11y();
 const langs = [
   { code: 'en', href: hrefs.en, name: 'English' },
   { code: 'nl', href: hrefs.nl, name: 'Nederlands' },
 ] as const;
 ---
-<div class:list={['lang', extra]} role="group" aria-label={t(ui.screenReader.language, locale)}>
+<div class:list={['lang', extra]} role="group" aria-label={t(a11y.language, locale)}>
   {langs.map((l) => (
     <a class="lang__btn" href={l.href} hreflang={l.code} lang={l.code} aria-current={l.code === locale ? 'page' : undefined} data-lang={l.code}>
       <span class="sr">{l.name}</span><span aria-hidden="true">{l.code.toUpperCase()}</span>

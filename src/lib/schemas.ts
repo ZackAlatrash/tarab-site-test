@@ -39,14 +39,15 @@ const WEB = /^https?:\/\/\S+$/;
 const WEB_OR_EMPTY = /^(|https?:\/\/\S+)$/;
 const webLink = (message: string) => z.string().regex(WEB, message);
 
-const UPLOAD = /^\/?uploads\/[^/]+\.[A-Za-z0-9]+$/;
+/** 'uploads/<file>' or 'uploads/<folder>/<sub-folder>/<file>' (media library folders); never '.' or '..' folders. */
+const UPLOAD = /^\/?uploads\/(?:(?!\.{1,2}\/)[^/]+\/)*[^/]+\.[A-Za-z0-9]+$/;
 const uploadPath = z.string().regex(UPLOAD, 'Choose a photo from the media library');
 
 const FOCUS = /^(|center|centre|top|bottom|left|right|\d{1,3}(\.\d+)?% \d{1,3}(\.\d+)?%)$/i;
 
 /** One photo slot: the file, its description for blind visitors, and optional caption/credit/focal point. */
 export const PhotoSchema = z.strictObject({
-  src: uploadPath, // 'uploads/<file>'
+  src: uploadPath, // 'uploads/<file>' or 'uploads/<folder>/<file>'
   alt: z.strictObject({
     en: filled('the English photo description (alt text)'),
     nl: z.string().default(''),
@@ -67,23 +68,15 @@ const optionalPhoto = z.preprocess(
 );
 
 /**
- * A headline with one gold word (D's gold italic). The English gold word must appear in the English
- * headline (the build stops otherwise). Dutch is forgiving: if the Dutch gold word is empty or not in
- * the Dutch headline, the Dutch page shows the headline without a gold word (see `headlineHtml`).
- * An empty Dutch headline falls back to the English headline and gold word.
+ * A headline with one gold word (D's gold italic). Forgiving in both languages, so a normal headline
+ * edit never stops the site: if the gold word is empty or not in its headline, that headline is shown
+ * without gold (see `headlineHtml`); for English the build also prints a warning naming the file
+ * (`goldWordWarnings`). An empty Dutch headline falls back to the English headline and gold word.
  */
-export const HeadlineSchema = z
-  .strictObject({ text: TSchema, accent: TSchema })
-  .superRefine((h, ctx) => {
-    const word = h.accent.en.trim();
-    if (word && !h.text.en.includes(word)) {
-      ctx.addIssue({
-        code: 'custom',
-        path: ['accent', 'en'],
-        message: `The gold word "${word}" does not appear in the English headline "${h.text.en}". Copy one word from the headline exactly.`,
-      });
-    }
-  });
+export const HeadlineSchema = z.strictObject({
+  text: TSchema,
+  accent: TOptSchema.default({ en: '', nl: '' }), // a CMS save drops an emptied gold word entirely
+});
 export type Headline = z.infer<typeof HeadlineSchema>;
 
 const loopSwitch = z.boolean().default(true); // "Play the concert video over this photo"
@@ -103,7 +96,7 @@ const linkOrEmpty = z
 
 export const ConcertSchema = z
   .strictObject({
-    date: z.preprocess(emptyToUndefined, z.string().optional()), // 'YYYY-MM-DD'; 'YYYY' allowed for year-only
+    date: z.preprocess(emptyToUndefined, z.string().optional()), // 'YYYY-MM-DD'; 'YYYY' allowed for year-only; empty = date not known
     time: z
       .string()
       .regex(/^(|([01]\d|2[0-3]):[0-5]\d)$/, 'Write the time as 20:00')
@@ -122,8 +115,8 @@ export const ConcertSchema = z
   })
   .superRefine((c, ctx) => {
     const issue = (message: string) => ctx.addIssue({ code: 'custom', path: ['date'], message });
-    if (c.datePrecision === 'unknown') return;
-    if (!c.date) return issue('Pick the concert date (date is required unless "Date not known" is chosen)');
+    // No date (forgotten or cleared): never a build error; the site lists it as "Date not known" (splitConcerts).
+    if (c.datePrecision === 'unknown' || !c.date) return;
     if (c.datePrecision === 'day' && !(DAY.test(c.date) && realDay(c.date)))
       return issue(`The date "${c.date}" is not a real day. Pick it from the calendar, e.g. 2027-03-13`);
     if (c.datePrecision === 'year' && !(YEAR.test(c.date) && (c.date.length === 4 || realDay(c.date))))
@@ -344,15 +337,24 @@ export const UiSchema = z.strictObject({
   player: group('close', 'by'),
   gallery: group('link'),
   contact: group('email', 'call', 'follow', 'foundation', 'anbi', 'privacy', 'top'),
-  screenReader: group(
-    'skip', 'navLabel', 'home', 'language', 'tarabMeans', 'rangeTo', 'quotes', 'orchestraStrip', 'performances', 'player', 'logo',
-  ),
 });
 export type Ui = z.infer<typeof UiSchema>;
 
+/**
+ * Strings read aloud by screen readers (a11y.json). Developer-only: NOT in the CMS, because a CMS save
+ * keeps only the fields its form describes, so a group the form does not show would be wiped on save.
+ */
+export const A11ySchema = group(
+  'skip', 'navLabel', 'home', 'language', 'tarabMeans', 'rangeTo', 'quotes', 'orchestraStrip', 'performances', 'player', 'logo',
+);
+export type A11y = z.infer<typeof A11ySchema>;
+
 /* ------------------------------------------------------------------ the file map */
 
-/** Every content file (path relative to `src/content/`) and its schema. Concerts: one file per concert. */
+/**
+ * Every content file the editor edits in the CMS (path relative to `src/content/`) and its schema.
+ * Concerts: one file per concert. `.pages.yml` must describe each of these (tests/unit/cms-config.test.ts).
+ */
 export const contentFiles = {
   'concerts/*.json': ConcertSchema,
   'settings.json': SettingsSchema,
@@ -379,6 +381,12 @@ export const contentFiles = {
 } as const;
 export type ContentFile = keyof typeof contentFiles;
 
+/** Content files kept out of the CMS on purpose (changed by a developer only). */
+export const developerFiles = {
+  'a11y.json': A11ySchema,
+} as const;
+export type DeveloperFile = keyof typeof developerFiles;
+
 export type HomeData = {
   hero: z.infer<typeof HeroSchema>;
   tarab: z.infer<typeof TarabSchema>;
@@ -399,7 +407,7 @@ export type HomeKey = keyof HomeData;
 export function schemaForFile(file: string): z.ZodType | undefined {
   const f = file.replace(/\\/g, '/');
   if (/^concerts\/[^/]+\.json$/.test(f)) return contentFiles['concerts/*.json'];
-  return (contentFiles as Record<string, z.ZodType>)[f];
+  return ({ ...contentFiles, ...developerFiles } as Record<string, z.ZodType>)[f];
 }
 
 /* ------------------------------------------------------------------ field list for the CMS check */
@@ -450,7 +458,7 @@ function fieldsOf(schema: z.ZodType): SchemaField[] {
   return out;
 }
 
-/** For each content file: every field path and whether the build requires it. */
+/** For each CMS content file: every field path and whether the build requires it. */
 export const schemaFields: Record<ContentFile, SchemaField[]> = Object.fromEntries(
   Object.entries(contentFiles).map(([f, s]) => [f, fieldsOf(s as z.ZodType)]),
 ) as Record<ContentFile, SchemaField[]>;

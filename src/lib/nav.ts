@@ -42,3 +42,11 @@ export function navItems(
     })
     .map((id) => ({ id, label: t(ui.nav[id], locale) }));
 }
+
+/**
+ * The section switches as the page uses them: a section with nothing to show is treated like a
+ * switched-off one, so it and its menu link disappear (no partners in the list = no Partners section).
+ */
+export function shownSections(sections: Sections, counts: { partners: number }): Sections {
+  return { ...sections, partners: sections.partners !== false && counts.partners > 0 };
+}

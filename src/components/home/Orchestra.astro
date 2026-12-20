@@ -1,6 +1,10 @@
 ---
-/** 8 WHERE IT BEGAN: the TARAB Orchestra. A horizontal strip of heritage photos with text-link controls. */
+/**
+ * 8 WHERE IT BEGAN: the TARAB Orchestra. A horizontal strip of heritage photos with text-link controls.
+ * With no photos, the strip and its Prev/Next controls are left out (title and text stay).
+ */
 import { t, type Locale } from '../../lib/i18n';
+import { getA11y } from '../../lib/content';
 import type { Ui } from '../../lib/schemas';
 import { getHome } from '../../lib/content';
 import { headlineHtml } from '../../lib/text';
@@ -8,22 +12,24 @@ import Frame from '../Frame.astro';
 
 interface Props { locale: Locale; ui: Ui }
 const { locale, ui } = Astro.props;
+const a11y = await getA11y();
 const L = (f: Parameters<typeof t>[0]) => t(f, locale);
 const d = await getHome('orchestra');
+const hasPhotos = d.photos.length > 0;
 ---
 <section class="orch" id="orchestra" aria-labelledby="orch-title">
   <div class="wrap orch__head">
     <h2 class="display-m orch__title" id="orch-title" data-split set:html={headlineHtml(d.title, locale)} />
     <p class="orch__body" data-reveal>{L(d.body)}</p>
-    <div class="orch__ctrl">
+    {hasPhotos && <div class="orch__ctrl">
       <button type="button" class="tlink tlink--btn" data-strip="-1"><span>{L(ui.orchestra.prev)}</span><span class="string" data-string aria-hidden="true"></span></button>
       <button type="button" class="tlink tlink--btn" data-strip="1"><span>{L(ui.orchestra.next)}</span><span class="string" data-string aria-hidden="true"></span></button>
-    </div>
+    </div>}
   </div>
-  <div class="strip" data-strip-track data-swipe="orch" tabindex="0" role="region" aria-label={L(ui.screenReader.orchestraStrip)}><ul class="strip__list">
+  {hasPhotos && <Fragment><div class="strip" data-strip-track data-swipe="orch" tabindex="0" role="region" aria-label={L(a11y.orchestraStrip)}><ul class="strip__list">
     {d.photos.map((p) => (
       <li class="strip__item"><figure><Frame photo={p} locale={locale} widths={[700, 1200]} sizes="(max-width: 900px) 84vw, 40vw" />{L(p.caption) && <figcaption class="caption">{L(p.caption)}</figcaption>}</figure></li>
     ))}
   </ul></div>
-  <p class="wrap swipe__count swipe__count--m" data-swipe-count="orch" aria-hidden="true"></p>
+  <p class="wrap swipe__count swipe__count--m" data-swipe-count="orch" aria-hidden="true"></p></Fragment>}
 </section>
