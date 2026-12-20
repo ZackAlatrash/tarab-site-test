@@ -3,6 +3,7 @@
 import ContentPage from './ContentPage.astro';
 import Frame from './Frame.astro';
 import { t, type Locale } from '../lib/i18n';
+import { pageDescription } from '../lib/seo';
 import { getGallery, getHome, getSettings } from '../lib/content';
 import { headlineHtml } from '../lib/text';
 import { resolveUpload } from '../lib/images';
@@ -11,7 +12,7 @@ interface Props { locale: Locale }
 const { locale } = Astro.props;
 const [{ photos }, d, settings] = await Promise.all([getGallery(), getHome('gallery'), getSettings()]);
 const title = t(d.title.text, locale);
-const description = t(settings.seo.description, locale);
+const description = pageDescription(title, settings);
 const ratio = (src: string) => { const i = resolveUpload(src); return `aspect-ratio: ${i.width} / ${i.height}`; };
 ---
 <ContentPage locale={locale} title={title} description={description} path="/gallery/" wide>

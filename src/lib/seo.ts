@@ -66,10 +66,9 @@ export function eventsLd(
   settings: Settings,
   locale: Locale,
 ): Record<string, unknown>[] {
-  const real = [...concerts.upcoming, ...concerts.past].filter(
-    (c) => c.visible !== false && c.datePrecision === 'day' && !!c.date && /^\d{4}-\d{2}-\d{2}$/.test(c.date),
-  );
-  return real.map((c) => {
+  const isReal = (c: Concert) => c.visible !== false && c.datePrecision === 'day' && !!c.date && /^\d{4}-\d{2}-\d{2}$/.test(c.date);
+  const real = [...concerts.upcoming.map((c) => ({ c, upcoming: true })), ...concerts.past.map((c) => ({ c, upcoming: false }))].filter((x) => isReal(x.c));
+  return real.map(({ c, upcoming }) => {
     const day = c.date as string;
     const startDate = c.time ? `${day}T${c.time}:00${amsterdamOffset(day, c.time)}` : day;
     const venue = t(c.venue, locale);
@@ -101,7 +100,7 @@ export function eventsLd(
           : {}),
       };
     }
-    if (web(c.ticketUrl)) ld.offers = { '@type': 'Offer', url: (c.ticketUrl as string).trim(), availability: 'https://schema.org/InStock' };
+    if (upcoming && web(c.ticketUrl)) ld.offers = { '@type': 'Offer', url: (c.ticketUrl as string).trim(), availability: 'https://schema.org/InStock' };
     return ld;
   });
 }
@@ -114,4 +113,9 @@ export function graphLd(items: Record<string, unknown>[]): Record<string, unknow
 /** JSON for a `<script type="application/ld+json">`: `<` is escaped so no text can close the tag. */
 export function jsonLdScript(data: unknown): string {
   return JSON.stringify(data).replace(/</g, '\\u003c');
+}
+
+/** A meta description for a simple page: its title and who it belongs to, e.g. "Privacy: TARAB Arts, Rotterdam." */
+export function pageDescription(title: string, settings: Settings): string {
+  return `${title}: ${settings.orgName}, ${settings.city}.`;
 }

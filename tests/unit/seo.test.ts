@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
-import { eventsLd, musicGroupLd, graphLd, jsonLdScript, absoluteUrl, amsterdamOffset, SITE } from '../../src/lib/seo';
-import { sanitizeHtml } from '../../src/lib/sanitize';
+import { pageDescription, eventsLd, musicGroupLd, graphLd, jsonLdScript, absoluteUrl, amsterdamOffset, SITE } from '../../src/lib/seo';
+import { sanitizeHtml, withUploadImages } from '../../src/lib/sanitize';
 import { SettingsSchema } from '../../src/lib/schemas';
 import settingsJson from '../../src/content/settings.json';
 import type { Concert } from '../../src/lib/concerts';
@@ -44,6 +44,10 @@ describe('eventsLd', () => {
       concert({ date: '2027-07-02' }),
     ];
     expect(eventsLd({ upcoming: list.slice(0, 1), past: list.slice(1) }, settings, 'en')).toHaveLength(1);
+  });
+  it('offers tickets only on upcoming concerts', () => {
+    const c = concert({ date: '2027-07-01', ticketUrl: 'https://tickets.example/x' });
+    expect((eventsLd({ upcoming: [], past: [c] }, settings, 'en')[0] as any).offers).toBeUndefined();
   });
   it('uses the Dutch title on the Dutch page, falling back to English', () => {
     expect(ev(concert({ date: '2027-07-01' }), 'nl').name).toBe('Lenteconcert');
@@ -111,5 +115,34 @@ describe('sanitizeHtml', () => {
     const out = sanitizeHtml('<img src="/uploads/a.jpg" alt="ok"><img src="https://evil.test/x.jpg" alt="no"><img src="data:image/png;base64,AA" alt="no">');
     expect(out).toContain('src="/uploads/a.jpg"');
     expect(out).not.toMatch(/evil|data:/);
+  });
+  it('rejects upload paths with ..', () => {
+    expect(sanitizeHtml('<img src="uploads/../secret.jpg" alt="x"><img src="/uploads/a/../../b.jpg" alt="y">')).toBe('');
+  });
+  it('keeps rel=noopener on web links', () => {
+    expect(sanitizeHtml('<a href="https://x.test/">c</a>')).toContain('rel="noopener"');
+  });
+});
+
+describe('withUploadImages', () => {
+  const fake = async (src: string) => (src === 'uploads/a.jpg' ? { src: '/_astro/a.hash.jpg', width: 800, height: 600 } : null);
+  it('points upload images at the built file with size and lazy loading', async () => {
+    const out = await withUploadImages(sanitizeHtml('<p>x</p><img src="uploads/a.jpg" alt="Hall">'), fake);
+    expect(out).toContain('src="/_astro/a.hash.jpg"');
+    expect(out).toContain('alt="Hall"');
+    expect(out).toContain('width="800" height="600"');
+    expect(out).toContain('loading="lazy"');
+    expect(out).not.toContain('uploads/');
+  });
+  it('drops an image that cannot be found', async () => {
+    expect(await withUploadImages('<img src="uploads/missing.jpg" alt="x">', fake)).toBe('');
+  });
+});
+
+describe('pageDescription', () => {
+  it('names the page and the organisation, without dashes', () => {
+    const d = pageDescription('Privacy', settings);
+    expect(d).toBe('Privacy: TARAB Arts, Rotterdam.');
+    expect(d).not.toMatch(/[\u2013\u2014]/);
   });
 });

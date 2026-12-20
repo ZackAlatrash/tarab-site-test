@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test';
 import { execFileSync } from 'node:child_process';
-import { mkdtempSync, readFileSync } from 'node:fs';
+import { existsSync, mkdtempSync, readFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 
@@ -30,6 +30,13 @@ test('the language switch on a content page goes to its twin', async ({ page }) 
   await expect(page.locator('header.top a[data-lang="nl"]')).toHaveAttribute('href', '/nl/anbi/');
   await page.goto('/nl/gallery/');
   await expect(page.locator('header.top a[data-lang="en"]')).toHaveAttribute('href', '/gallery/');
+});
+
+test('pages have their own meta description, not the home one', async ({ page }) => {
+  await page.goto('/privacy/');
+  await expect(page.locator('meta[name="description"]')).toHaveAttribute('content', /^Privacy: TARAB Arts, Rotterdam\.$/);
+  await page.goto('/nl/gallery/');
+  await expect(page.locator('meta[name="description"]')).toHaveAttribute('content', /: TARAB Arts, Rotterdam\.$/);
 });
 
 test('privacy page has the page body as headings and paragraphs', async ({ page }) => {
@@ -114,5 +121,7 @@ test('a PUBLIC_NOINDEX build is noindex everywhere and robots.txt disallows all'
   for (const f of ['index.html', 'nl/index.html', 'anbi/index.html', 'gallery/index.html', '404.html']) {
     expect(readFileSync(path.join(out, f), 'utf8'), f).toMatch(/<meta name="robots" content="noindex, nofollow"/);
   }
+  expect(existsSync(path.join(out, 'sitemap-index.xml'))).toBe(false);
+  expect(existsSync(path.join(out, 'sitemap-0.xml'))).toBe(false);
   expect(readFileSync(path.join(out, 'robots.txt'), 'utf8')).toMatch(/User-agent: \*\s+Disallow: \/\s*$/m);
 });

@@ -2,15 +2,21 @@
 /** One content page (ANBI or Privacy) in one language: the CMS's title and rich-text body, sanitised. */
 import ContentPage from './ContentPage.astro';
 import { t, type Locale } from '../lib/i18n';
+import { pageDescription } from '../lib/seo';
 import { getPage, getSettings } from '../lib/content';
-import { sanitizeHtml } from '../lib/sanitize';
+import { getImage } from 'astro:assets';
+import { sanitizeHtml, withUploadImages } from '../lib/sanitize';
+import { resolveUpload } from '../lib/images';
 
 interface Props { locale: Locale; page: 'anbi' | 'privacy' }
 const { locale, page } = Astro.props;
 const [data, settings] = await Promise.all([getPage(page), getSettings()]);
 const title = t(data.title, locale);
-const body = sanitizeHtml(t(data.body, locale));
-const description = t(settings.seo.description, locale);
+const body = await withUploadImages(sanitizeHtml(t(data.body, locale)), async (src) => {
+  const img = await getImage({ src: resolveUpload(src), width: 1200 });
+  return { src: img.src, width: Number(img.attributes.width), height: Number(img.attributes.height) };
+});
+const description = pageDescription(title, settings);
 ---
 <ContentPage locale={locale} title={title} description={description} path={`/${page}/`}>
   <div class="cp__col">
