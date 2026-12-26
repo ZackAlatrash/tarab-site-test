@@ -4,7 +4,7 @@ Static site built with Astro. English at `/`, Dutch at `/nl/`. One non-technical
 
 ## Run, build, test
 
-Node 22.22.0 or newer (pinned in `.node-version`, which Cloudflare Pages and most version managers read; `package.json` `engines` says the same).
+Node 22.22.0 or newer (pinned in `.node-version`, which most version managers read; set `NODE_VERSION` in Cloudflare too; `package.json` `engines` says the same).
 
 ```sh
 npm install
@@ -57,4 +57,8 @@ New sections or layouts are code changes, not CMS changes.
 
 ## Nightly rebuild
 
-`.github/workflows/nightly-rebuild.yml` calls a deploy hook every night at 02:00 UTC so "next concert" becomes "past concert" without anyone saving. It does nothing until the repository secret `CLOUDFLARE_DEPLOY_HOOK` is set (it prints a notice and succeeds). Hosting is Cloudflare Pages; deployment is set up separately.
+`.github/workflows/nightly-rebuild.yml` calls a deploy hook every night at 02:00 UTC so "next concert" becomes "past concert" without anyone saving. It does nothing until the repository secret `CLOUDFLARE_DEPLOY_HOOK` is set (it prints a notice and succeeds). The hook URL comes from Cloudflare: Workers & Pages → tarab-site → Settings → Builds → Deploy Hooks (branch `main`).
+
+## Hosting
+
+Cloudflare Workers (static assets only, no server code), on tarabarts.nl. `wrangler.jsonc` tells Workers to serve `dist/` and answer unknown addresses with `dist/404.html`. Cloudflare builds on every push to `main` (each CMS save is a push): build command `npm run build`, deploy command `npx wrangler deploy`.

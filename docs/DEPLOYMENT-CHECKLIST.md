@@ -1,21 +1,20 @@
 # Deployment checklist
 
-Nothing below has been done yet. The site has been built and tested locally only.
-
-## Decide first
-- Who owns the GitHub repository (the user, the friend, or a TARAB organisation).
-- Which Cloudflare account hosts the site, and who gets build-failure emails (the site manager).
-- The friend's email address for the Pages CMS invite.
-- How tarabarts.com gets pointed at Cloudflare Pages (who controls the domain's DNS).
+## Decided (26 Dec 2026)
+- Domain: **tarabarts.nl**, registered at GoDaddy in the friend's account. Nameservers moved to Cloudflare (finley / martha.ns.cloudflare.com); the .nl registry shows them.
+- The old tarabarts.com expired and was re-registered by someone else in Nov 2026. Nothing on the site may point to it; the contact address is info@tarabarts.nl.
+- Hosting: the friend's Cloudflare account, free plan. Cloudflare no longer offers new Pages projects, so the site runs on **Workers** (static files only, see `wrangler.jsonc`).
+- Code: stays in the user's GitHub account. The friend edits through Pages CMS by email invite and needs no GitHub account.
 
 ## Set up
-1. Push this repository to GitHub (private is fine).
-2. Cloudflare Pages: connect the repo; build command `npm run build`; output `dist`; Node from `.node-version` (22.22.0).
-3. Preview builds (`*.pages.dev`) should set `PUBLIC_NOINDEX=1`; production must not.
-4. Create a deploy hook; add it as the `CLOUDFLARE_DEPLOY_HOOK` secret so `.github/workflows/nightly-rebuild.yml` moves past concerts each night.
-5. Turn on Cloudflare deploy-failure notifications to the site manager (the editor does not see build errors).
-6. Pages CMS (app.pagescms.org): sign in with GitHub as the repo owner, open the repo, invite the friend by email.
-7. Point tarabarts.com at the Pages project.
+1. Workers & Pages → Create → import the GitHub repository (only this repository). Build command `npm run build`; deploy command `npx wrangler deploy`; preview builds off.
+2. Build variables: `NODE_VERSION` = `22.22.0`. Until launch also `PUBLIC_NOINDEX` = `1` (keeps search engines away); remove it at launch and redeploy.
+3. Custom domain: add tarabarts.nl and www.tarabarts.nl to the Worker once the domain shows Active.
+4. Email Routing: info@tarabarts.nl → the friend's inbox (he confirms the link Cloudflare emails him); let Cloudflare add the MX records.
+5. Deploy hook: Worker → Settings → Builds → Deploy Hooks, branch `main`; add the URL as the `CLOUDFLARE_DEPLOY_HOOK` repository secret so `.github/workflows/nightly-rebuild.yml` moves past concerts each night.
+6. Build-failure notifications to the friend (and the user if wanted); the editor does not see build errors in the CMS.
+7. Pages CMS (app.pagescms.org): open the repository, invite the friend by email.
+8. Optional after launch: turn off the `workers.dev` address so the site only answers on tarabarts.nl.
 
 ## Checked live in Pages CMS (21 Dec 2026, private test repo)
 - Saving Settings, Videos and Buttons and labels keeps hidden fields and only drops empty Dutch boxes; the site builds from the saved files.

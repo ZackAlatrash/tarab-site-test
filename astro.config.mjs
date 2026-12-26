@@ -5,7 +5,7 @@ import sitemap from '@astrojs/sitemap';
 const indexable = process.env.PUBLIC_NOINDEX !== '1';
 
 export default defineConfig({
-  site: 'https://tarabarts.com',
+  site: 'https://tarabarts.nl',
   output: 'static',
   trailingSlash: 'always',
   build: { format: 'directory' },

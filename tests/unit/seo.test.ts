@@ -85,7 +85,7 @@ describe('json-ld output', () => {
     expect(g['@graph']).toEqual([{ '@type': 'A' }, { '@type': 'B' }]);
   });
   it('makes absolute URLs', () => {
-    expect(absoluteUrl('/nl/')).toBe('https://tarabarts.com/nl/');
+    expect(absoluteUrl('/nl/')).toBe('https://tarabarts.nl/nl/');
     expect(absoluteUrl('https://x.test/a.jpg')).toBe('https://x.test/a.jpg');
   });
 });

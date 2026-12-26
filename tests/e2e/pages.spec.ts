@@ -17,11 +17,11 @@ for (const [url, lang] of [['/anbi/', 'en'], ['/privacy/', 'en'], ['/gallery/', 
     await expect(page.locator(`footer a[href="${prefix}/anbi/"]`)).toBeVisible();
     await expect(page.locator(`footer a[href="${prefix}/privacy/"]`)).toBeVisible();
     // canonical + hreflang are absolute, with x-default on the English page
-    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', `https://tarabarts.com${url}`);
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', `https://tarabarts.nl${url}`);
     const alt = url.replace(/^\/nl/, '');
-    await expect(page.locator('link[hreflang="x-default"]')).toHaveAttribute('href', `https://tarabarts.com${alt}`);
-    await expect(page.locator('link[hreflang="en"]')).toHaveAttribute('href', `https://tarabarts.com${alt}`);
-    await expect(page.locator('link[hreflang="nl"]')).toHaveAttribute('href', `https://tarabarts.com/nl${alt}`);
+    await expect(page.locator('link[hreflang="x-default"]')).toHaveAttribute('href', `https://tarabarts.nl${alt}`);
+    await expect(page.locator('link[hreflang="en"]')).toHaveAttribute('href', `https://tarabarts.nl${alt}`);
+    await expect(page.locator('link[hreflang="nl"]')).toHaveAttribute('href', `https://tarabarts.nl/nl${alt}`);
   });
 }
 
@@ -70,15 +70,15 @@ test('sitemap lists the Dutch pages', async ({ request }) => {
   expect(index.status()).toBe(200);
   const child = (await index.text()).match(/<loc>([^<]+)<\/loc>/)![1];
   const body = await (await request.get(new URL(child).pathname)).text();
-  expect(body).toContain('https://tarabarts.com/nl/');
-  expect(body).toContain('https://tarabarts.com/nl/privacy/');
-  expect(body).toContain('https://tarabarts.com/gallery/');
+  expect(body).toContain('https://tarabarts.nl/nl/');
+  expect(body).toContain('https://tarabarts.nl/nl/privacy/');
+  expect(body).toContain('https://tarabarts.nl/gallery/');
   expect(body).not.toContain('404');
 });
 
 test('robots.txt allows crawling and points at the sitemap', async ({ request }) => {
   const txt = await (await request.get('/robots.txt')).text();
-  expect(txt).toContain('Sitemap: https://tarabarts.com/sitemap-index.xml');
+  expect(txt).toContain('Sitemap: https://tarabarts.nl/sitemap-index.xml');
   expect(txt).not.toMatch(/Disallow: \/\s*$/m);
 });
 
@@ -97,9 +97,9 @@ for (const [url, locale, ogLocale] of [['/', 'en', 'en_GB'], ['/nl/', 'nl', 'nl_
     const group = ld['@graph'].find((x: { '@type': string }) => x['@type'] === 'MusicGroup');
     expect(group.sameAs.every((u: string) => /^https?:\/\//.test(u))).toBe(true);
     await expect(page.locator('meta[property="og:locale"]')).toHaveAttribute('content', ogLocale);
-    await expect(page.locator('meta[property="og:url"]')).toHaveAttribute('content', `https://tarabarts.com${locale === 'nl' ? '/nl/' : '/'}`);
-    await expect(page.locator('meta[property="og:image"]')).toHaveAttribute('content', /^https:\/\/tarabarts\.com\/_astro\/.+\.jpe?g$/);
-    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', `https://tarabarts.com${locale === 'nl' ? '/nl/' : '/'}`);
+    await expect(page.locator('meta[property="og:url"]')).toHaveAttribute('content', `https://tarabarts.nl${locale === 'nl' ? '/nl/' : '/'}`);
+    await expect(page.locator('meta[property="og:image"]')).toHaveAttribute('content', /^https:\/\/tarabarts\.nl\/_astro\/.+\.jpe?g$/);
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', `https://tarabarts.nl${locale === 'nl' ? '/nl/' : '/'}`);
     await expect(page.locator('meta[name="robots"]')).toHaveCount(0);
   });
 }

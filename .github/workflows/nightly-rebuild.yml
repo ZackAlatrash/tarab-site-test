@@ -15,7 +15,7 @@ jobs:
   rebuild:
     runs-on: ubuntu-latest
     steps:
-      - name: Ask Cloudflare Pages to rebuild the website
+      - name: Ask Cloudflare to rebuild the website
         env:
           HOOK: ${{ secrets.CLOUDFLARE_DEPLOY_HOOK }}
         run: |

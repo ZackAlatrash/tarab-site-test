@@ -8,7 +8,7 @@ import type { Settings } from './schemas';
 import { dialNumber } from './phone';
 import type { Concert } from './concerts';
 
-export const SITE = 'https://tarabarts.com';
+export const SITE = 'https://tarabarts.nl';
 
 /** A path ('/nl/') or full URL as an absolute URL. */
 export function absoluteUrl(pathOrUrl: string): string {

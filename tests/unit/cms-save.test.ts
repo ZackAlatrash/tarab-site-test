@@ -165,7 +165,7 @@ describe('a concert photo without a description', () => {
 describe('the email rule', () => {
   const find = (fs: any[]): any => { for (const f of fs) { if (f.name === 'email' && f.pattern) return f; const r = f.fields && find(f.fields); if (r) return r; } };
   const pattern = new RegExp(find(entries.flatMap((e) => e.fields)).pattern.regex);
-  const emails = ['info@tarabarts.com', 'a@b.c', 'a@b', 'a b@c.com', 'a@b.co m', '@x.com', 'x@.com', 'a..b@x.com', 'a@x..com', "o'neil+tag@mail.example.org", 'a@-x.com', '.a@x.com'];
+  const emails = ['info@tarabarts.nl', 'a@b.c', 'a@b', 'a b@c.com', 'a@b.co m', '@x.com', 'x@.com', 'a..b@x.com', 'a@x..com', "o'neil+tag@mail.example.org", 'a@-x.com', '.a@x.com'];
   it.each(emails)('the CMS form and the build agree on %s', (e) => {
     const build = SettingsSchema.shape.email.safeParse(e).success;
     expect(pattern.test(e), e).toBe(build);
