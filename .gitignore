@@ -11,3 +11,6 @@ playwright-report/
 !.env.example
 .claude-flow/
 .swarm/
+
+# Cloudflare Workers local state
+.wrangler/
