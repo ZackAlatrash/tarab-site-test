@@ -3,7 +3,7 @@
 import { t, localePath, type Locale } from '../../lib/i18n';
 import { getA11y } from '../../lib/content';
 import type { Ui, Settings } from '../../lib/schemas';
-import { getHome } from '../../lib/content';
+import { getHome, showAnbi } from '../../lib/content';
 import { headlineHtml, fill } from '../../lib/text';
 import { dialNumber } from '../../lib/phone';
 
@@ -11,7 +11,7 @@ interface Props { locale: Locale; ui: Ui; settings: Settings }
 const { locale, ui, settings } = Astro.props;
 const a11y = await getA11y();
 const L = (f: Parameters<typeof t>[0]) => t(f, locale);
-const d = await getHome('contact');
+const [d, anbi] = await Promise.all([getHome('contact'), showAnbi()]);
 const [mailUser, mailHost] = settings.email.split('@');
 const year = new Date().getFullYear();
 const credits = L(settings.credits);
@@ -42,7 +42,7 @@ const credits = L(settings.credits);
       <div class="coda__list">
         <h3 class="coda__h">{L(ui.contact.foundation)}</h3>
         <ul>
-          <li><a class="ulink" href={localePath(locale, '/anbi/')}>{L(ui.contact.anbi)}</a></li>
+          {anbi && <li><a class="ulink" href={localePath(locale, '/anbi/')}>{L(ui.contact.anbi)}</a></li>}
           <li><a class="ulink" href={localePath(locale, '/privacy/')}>{L(ui.contact.privacy)}</a></li>
           <li><a class="ulink" href="#top">{L(ui.contact.top)}</a></li>
         </ul>

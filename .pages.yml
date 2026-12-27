@@ -2362,6 +2362,11 @@ content:
         path: src/content/pages/anbi.json
         format: json
         fields:
+          - name: visible
+            type: boolean
+            label: Visible on the website
+            description: Switch on when all the foundation's details are filled in. When off, the page and the links to it are hidden.
+            default: true
           - name: title
             type: object
             label: Page title

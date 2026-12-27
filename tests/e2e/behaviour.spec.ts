@@ -16,6 +16,8 @@ const VARIANTS: Variant[] = [
   // built as if it were two days ago, when yesterday's concert was still to come
   { name: 'stale', overrides: { [SAMPLE]: { visible: true, date: dayFromToday(-1) } }, env: { TARAB_NOW: `${dayFromToday(-2)}T12:00:00Z` } },
   { name: 'no-media', overrides: { 'home/sections.json': { media: false } } },
+  { name: 'anbi-off', overrides: { 'pages/anbi.json': { visible: false } } },
+  { name: 'anbi-on', overrides: { 'pages/anbi.json': { visible: true } } },
   { name: 'empty-nl', overrides: { 'home/hero.json': { title: { text: { nl: '' }, accent: { nl: '' } } } } },
   { name: 'bad-date', overrides: { [SAMPLE]: { visible: true, date: '2027-02-30' } } },
   { name: 'body-image', overrides: { 'pages/privacy.json': { body: { en: '<p>Before.</p><img src="uploads/beam-haze-light.jpg" alt="x"><p>After.</p>' } } } },
@@ -103,6 +105,32 @@ test('no-media: switching the section off removes it and its nav links', async (
     await expect(page.locator('a[href="#media"]')).toHaveCount(0);
     await expect(page.locator('#gallery')).toHaveCount(1); // the rest stays
   }
+});
+
+test('anbi-off: the page is gone in both languages and nothing links to it', async ({ page, request }) => {
+  const url = base('anbi-off');
+  for (const p of ['/anbi/', '/nl/anbi/']) expect((await request.get(url + p)).status(), p).toBe(404);
+  for (const p of ['/', '/nl/', '/privacy/', '/nl/privacy/', '/gallery/', '/nope/']) {
+    await page.goto(url + p);
+    await expect(page.locator('a[href*="/anbi/"]')).toHaveCount(0);
+    await expect(page.locator('footer a[href$="/privacy/"]')).toHaveCount(1); // the other links stay
+  }
+  expect(readFileSync(path.join(built['anbi-off'].dist, 'sitemap-0.xml'), 'utf8')).not.toContain('anbi');
+});
+
+test('anbi-on: switching it on brings back the page, its links and its sitemap entries', async ({ page }) => {
+  const url = base('anbi-on');
+  for (const [p, lang, home] of [['/anbi/', 'en', '/'], ['/nl/anbi/', 'nl', '/nl/']] as const) {
+    expect((await page.goto(url + p))?.status()).toBe(200);
+    await expect(page.locator('html')).toHaveAttribute('lang', lang);
+    await expect(page.locator('main h1')).toContainText('ANBI');
+    await expect(page.locator('header.top a[data-lang="nl"]')).toHaveAttribute('href', '/nl/anbi/');
+    await page.goto(url + home);
+    await expect(page.locator(`footer a[href="${p}"]`)).toHaveCount(1);
+  }
+  const map = readFileSync(path.join(built['anbi-on'].dist, 'sitemap-0.xml'), 'utf8');
+  expect(map).toContain('https://tarabarts.nl/anbi/');
+  expect(map).toContain('https://tarabarts.nl/nl/anbi/');
 });
 
 test('empty-nl: an empty Dutch hero title falls back to the English one on /nl/', async ({ page }) => {

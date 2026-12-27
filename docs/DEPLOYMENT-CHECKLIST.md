@@ -24,7 +24,7 @@
 - Still worth a look with the friend: the YouTube link, phone and email checks in the form.
 
 ## Content still to supply
-- ANBI page: real RSIN, KvK number, board members and policy text (placeholders say "[to be supplied]").
+- ANBI page: real RSIN, KvK number, board members and policy text (placeholders say "[to be supplied]"). The page is hidden until then: Pages → ANBI information → Visible on the website.
 - Privacy page: proofread the EN and NL text.
 - "Meet the singers" stays hidden until the singers agree to be shown.
 - A real upcoming concert (the sample one is switched off).

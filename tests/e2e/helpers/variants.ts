@@ -12,6 +12,9 @@ import { amsterdamDay } from '../../../src/lib/concerts';
 export const SITE = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../..');
 const VARIANTS = path.join(SITE, '.variants');
 
+/** Whether the ANBI page is switched on in the content right now (the editor can change it in the CMS). */
+export const ANBI_ON: boolean = JSON.parse(readFileSync(path.join(SITE, 'src/content/pages/anbi.json'), 'utf8')).visible !== false;
+
 /**
  * Where visual artefacts (parity crops, REPORT.md, few-photos shots) go. By default an untracked folder
  * (test-results/parity); with UPDATE_PARITY=1 the committed baseline in tests/parity is refreshed.

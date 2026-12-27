@@ -338,6 +338,8 @@ export const ContactSchema = z.strictObject({ title: HeadlineSchema, lead: TSche
 
 export const PageSchema = z.strictObject({ title: TSchema, body: TSchema }); // body: HTML from the rich-text editor
 export type Page = z.infer<typeof PageSchema>;
+/** The ANBI page can be switched off (page and links) until the foundation's details are filled in. */
+export const AnbiPageSchema = z.strictObject({ visible: z.boolean().default(true), ...PageSchema.shape });
 
 const group = <K extends string>(...keys: K[]) =>
   z.strictObject(Object.fromEntries(keys.map((k) => [k, TSchema])) as Record<K, typeof TSchema>);
@@ -393,7 +395,7 @@ export const contentFiles = {
   'gallery.json': GallerySchema,
   'partners.json': PartnersSchema,
   'quotes.json': QuotesSchema,
-  'pages/anbi.json': PageSchema,
+  'pages/anbi.json': AnbiPageSchema,
   'pages/privacy.json': PageSchema,
   'ui.json': UiSchema,
 } as const;

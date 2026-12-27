@@ -9,7 +9,7 @@ import { getA11y } from '../lib/content';
 import { dialNumber } from '../lib/phone';
 import Lang from './home/Lang.astro';
 import { t, localePath, type Locale } from '../lib/i18n';
-import { getSettings, getUi } from '../lib/content';
+import { getSettings, getUi, showAnbi } from '../lib/content';
 import { fill } from '../lib/text';
 import { ogImage } from '../lib/og';
 
@@ -27,7 +27,7 @@ interface Props {
 }
 const { locale, title, description, path, noindex, wide, bare } = Astro.props;
 const a11y = await getA11y();
-const [settings, ui] = await Promise.all([getSettings(), getUi()]);
+const [settings, ui, anbi] = await Promise.all([getSettings(), getUi(), showAnbi()]);
 const L = (f: Parameters<typeof t>[0]) => t(f, locale);
 const share = await ogImage(settings.ogImage);
 const year = new Date().getFullYear();
@@ -61,7 +61,7 @@ const hrefs = path ? { en: localePath('en', path), nl: localePath('nl', path) } 
   <footer class="cp-foot" aria-label={settings.legalName}>
     <div class="wrap cp-foot__grid">
       <ul class="cp-foot__links">
-        <li><a class="ulink" href={localePath(locale, '/anbi/')}>{L(ui.contact.anbi)}</a></li>
+        {anbi && <li><a class="ulink" href={localePath(locale, '/anbi/')}>{L(ui.contact.anbi)}</a></li>}
         <li><a class="ulink" href={localePath(locale, '/privacy/')}>{L(ui.contact.privacy)}</a></li>
         <li><a class="ulink" href={`mailto:${settings.email}`}>{settings.email}</a></li>
         <li><a class="ulink" href={`tel:${dialNumber(settings.phone.display)}`}>{fill(L(ui.contact.call), { phone: settings.phone.display })}</a></li>

@@ -1,0 +1,16 @@
+---
+/** The ANBI page in both languages (/anbi/ and /nl/anbi/). Not built while it is switched off in the CMS. */
+import ContentRoute from '../components/ContentRoute.astro';
+import { showAnbi } from '../lib/content';
+import type { Locale } from '../lib/i18n';
+
+export async function getStaticPaths() {
+  if (!(await showAnbi())) return [];
+  return [
+    { params: { anbi: 'anbi' }, props: { locale: 'en' as Locale } },
+    { params: { anbi: 'nl/anbi' }, props: { locale: 'nl' as Locale } },
+  ];
+}
+const { locale } = Astro.props;
+---
+<ContentRoute locale={locale} page="anbi" />

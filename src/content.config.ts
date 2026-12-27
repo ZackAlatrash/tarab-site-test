@@ -41,7 +41,7 @@ export const collections = {
   gallery: single('gallery.json', S.GallerySchema),
   partners: single('partners.json', S.PartnersSchema),
   quotes: single('quotes.json', S.QuotesSchema),
-  pageAnbi: single('pages/anbi.json', S.PageSchema),
+  pageAnbi: single('pages/anbi.json', S.AnbiPageSchema),
   pagePrivacy: single('pages/privacy.json', S.PageSchema),
   ui: single('ui.json', S.UiSchema),
   a11y: single('a11y.json', S.A11ySchema), // screen-reader strings, not in the CMS

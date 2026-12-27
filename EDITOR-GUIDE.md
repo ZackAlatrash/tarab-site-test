@@ -60,6 +60,17 @@ Don't delete or move a photo that is used on the website; upload a new one and c
 
 The section and its link in the menu disappear together. Switch it back on to bring it back. Nothing is deleted.
 
+## Show the ANBI page
+
+The ANBI page is hidden until the foundation's details are filled in.
+
+1. Click **Pages**, then **ANBI information**.
+2. Replace every "[to be supplied]" with the real details, in English and in Dutch.
+3. Switch on **Visible on the website**.
+4. Click **Save**.
+
+The page and the links to it appear together.
+
 ## After you press Save
 
 Your change is on the website in **a few minutes**. Refresh the page to see it.

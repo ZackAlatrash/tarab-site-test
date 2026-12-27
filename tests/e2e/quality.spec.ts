@@ -9,7 +9,7 @@ import AxeBuilder from '@axe-core/playwright';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { serveStatic, type Served } from './helpers/static-server';
-import { SITE } from './helpers/variants';
+import { ANBI_ON, SITE } from './helpers/variants';
 
 const DIST = path.join(SITE, 'dist');
 const METRICS = path.join(SITE, 'test-results', 'quality-metrics.json');
@@ -46,7 +46,7 @@ async function stepScroll(page: Page) {
   await page.waitForTimeout(1200);
 }
 
-for (const p of ['/', '/nl/', '/privacy/', '/anbi/', '/gallery/']) {
+for (const p of ['/', '/nl/', '/privacy/', ...(ANBI_ON ? ['/anbi/'] : []), '/gallery/']) {
   for (const vp of [DESKTOP, PHONE]) {
     test(`axe: ${p} at ${vp.width} has no serious or critical violations`, async ({ page }) => {
       await page.setViewportSize(vp);
@@ -142,7 +142,7 @@ test('privacy: nothing is requested from another host (fonts, YouTube) before a 
 });
 
 test('a normal build (no PUBLIC_NOINDEX) can be indexed', async ({ page, request }) => {
-  for (const p of ['/', '/nl/', '/privacy/', '/anbi/', '/gallery/', '/nl/gallery/']) {
+  for (const p of ['/', '/nl/', '/privacy/', ...(ANBI_ON ? ['/anbi/'] : []), '/gallery/', '/nl/gallery/']) {
     await page.goto(site.url + p);
     const robots = page.locator('meta[name="robots"]');
     if (await robots.count()) await expect(robots).not.toHaveAttribute('content', /noindex/);

@@ -3,8 +3,10 @@ import { execFileSync } from 'node:child_process';
 import { existsSync, mkdtempSync, readFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
+import { ANBI_ON } from './helpers/variants';
 
-for (const [url, lang] of [['/anbi/', 'en'], ['/privacy/', 'en'], ['/gallery/', 'en'], ['/nl/anbi/', 'nl'], ['/nl/privacy/', 'nl'], ['/nl/gallery/', 'nl']] as const) {
+const PAGES = [['/privacy/', 'en'], ['/gallery/', 'en'], ['/nl/privacy/', 'nl'], ['/nl/gallery/', 'nl'], ...(ANBI_ON ? [['/anbi/', 'en'], ['/nl/anbi/', 'nl']] : [])];
+for (const [url, lang] of PAGES) {
   test(`${url} is a real page with the shared header and footer`, async ({ page }) => {
     const res = await page.goto(url);
     expect(res?.status()).toBe(200);
@@ -14,7 +16,7 @@ for (const [url, lang] of [['/anbi/', 'en'], ['/privacy/', 'en'], ['/gallery/', 
     await expect(page.locator('footer.cp-foot')).toBeVisible();
     await expect(page.locator('main h1')).not.toBeEmpty();
     const prefix = lang === 'nl' ? '/nl' : '';
-    await expect(page.locator(`footer a[href="${prefix}/anbi/"]`)).toBeVisible();
+    await expect(page.locator(`footer a[href="${prefix}/anbi/"]`)).toHaveCount(ANBI_ON ? 1 : 0);
     await expect(page.locator(`footer a[href="${prefix}/privacy/"]`)).toBeVisible();
     // canonical + hreflang are absolute, with x-default on the English page
     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', `https://tarabarts.nl${url}`);
@@ -26,8 +28,8 @@ for (const [url, lang] of [['/anbi/', 'en'], ['/privacy/', 'en'], ['/gallery/', 
 }
 
 test('the language switch on a content page goes to its twin', async ({ page }) => {
-  await page.goto('/anbi/');
-  await expect(page.locator('header.top a[data-lang="nl"]')).toHaveAttribute('href', '/nl/anbi/');
+  await page.goto('/privacy/');
+  await expect(page.locator('header.top a[data-lang="nl"]')).toHaveAttribute('href', '/nl/privacy/');
   await page.goto('/nl/gallery/');
   await expect(page.locator('header.top a[data-lang="en"]')).toHaveAttribute('href', '/gallery/');
 });
@@ -58,7 +60,7 @@ test('gallery page shows every photo with its alt text', async ({ page }) => {
 
 test('home links to the real pages', async ({ page }) => {
   await page.goto('/');
-  await expect(page.locator('footer a[href="/anbi/"]')).toHaveCount(1);
+  await expect(page.locator('footer a[href="/anbi/"]')).toHaveCount(ANBI_ON ? 1 : 0);
   await expect(page.locator('footer a[href="/privacy/"]')).toHaveCount(1);
   await expect(page.locator('#gallery a[href="/gallery/"]')).toHaveCount(1);
   await page.goto('/nl/');
@@ -118,7 +120,7 @@ test('a PUBLIC_NOINDEX build is noindex everywhere and robots.txt disallows all'
   test.setTimeout(300_000);
   const out = mkdtempSync(path.join(tmpdir(), 'tarab-noindex-'));
   execFileSync('npx', ['astro', 'build', '--outDir', out], { env: { ...process.env, PUBLIC_NOINDEX: '1' }, stdio: 'pipe', timeout: 280_000 });
-  for (const f of ['index.html', 'nl/index.html', 'anbi/index.html', 'gallery/index.html', '404.html']) {
+  for (const f of ['index.html', 'nl/index.html', 'privacy/index.html', 'gallery/index.html', '404.html']) {
     expect(readFileSync(path.join(out, f), 'utf8'), f).toMatch(/<meta name="robots" content="noindex, nofollow"/);
   }
   expect(existsSync(path.join(out, 'sitemap-index.xml'))).toBe(false);

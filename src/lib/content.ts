@@ -48,6 +48,8 @@ export const getGallery = () => single<z.infer<typeof S.GallerySchema>>('gallery
 export const getPartners = () => single<z.infer<typeof S.PartnersSchema>>('partners');
 export const getQuotes = () => single<z.infer<typeof S.QuotesSchema>>('quotes');
 export const getPage = (p: 'anbi' | 'privacy') => single<S.Page>(p === 'anbi' ? 'pageAnbi' : 'pagePrivacy');
+/** Whether the ANBI page is switched on in the CMS; when off, the page is not built and nothing links to it. */
+export const showAnbi = async () => (await single<z.infer<typeof S.AnbiPageSchema>>('pageAnbi')).visible;
 
 export async function getVideos(): Promise<VideoLists> {
   const v = await single<S.Videos>('videos');
