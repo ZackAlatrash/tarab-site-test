@@ -1,7 +1,7 @@
 {
   "orgName": "TARAB Arts",
   "legalName": "Stichting TARAB",
-  "email": "info@tarabarts.nl",
+  "email": "majedsaraydeen@gmail.com",
   "phone": {
     "display": "+31 6 40764788"
   },
@@ -43,19 +43,16 @@
       "nl": "TARAB is een Rotterdams koor en culturele stichting onder leiding van maestro Majed Sarai Edin, met muzikaal erfgoed uit het Midden-Oosten, Noord-Afrika en Andalusië."
     },
     "shareTitle": {
-      "en": "TARAB Arts | Rapture shines through us",
-      "nl": ""
+      "en": "TARAB Arts | Rapture shines through us"
     },
     "shareDescription": {
-      "en": "Choir and cultural foundation in Rotterdam. Middle Eastern, North African and Andalusian musical heritage, led by Maestro Majed Sarai Edin.",
-      "nl": ""
+      "en": "Choir and cultural foundation in Rotterdam. Middle Eastern, North African and Andalusian musical heritage, led by Maestro Majed Sarai Edin."
     }
   },
   "ogImage": {
     "src": "uploads/og-choir-red-stage.jpg",
     "alt": {
-      "en": "The TARAB Choir singing on an ornate red stage set",
-      "nl": ""
+      "en": "The TARAB Choir singing on an ornate red stage set"
     }
   },
   "credits": {
