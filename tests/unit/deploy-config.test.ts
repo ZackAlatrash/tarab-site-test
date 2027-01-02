@@ -17,8 +17,6 @@ describe('deployment settings', () => {
   it('the site lives on tarabarts.nl everywhere', () => {
     expect(SITE).toBe('https://tarabarts.nl');
     expect(read('astro.config.mjs')).toContain("site: 'https://tarabarts.nl'");
-    const settings = JSON.parse(read('src/content/settings.json'));
-    expect(settings.email).toBe('info@tarabarts.nl');
   });
 
   it('no page or setting still points at the old tarabarts.com (now owned by someone else)', () => {

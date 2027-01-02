@@ -2,7 +2,7 @@
 
 ## Decided (26 Dec 2026)
 - Domain: **tarabarts.nl**, registered at GoDaddy in the friend's account. Nameservers moved to Cloudflare (finley / martha.ns.cloudflare.com); the .nl registry shows them.
-- The old tarabarts.com expired and was re-registered by someone else in Nov 2026. Nothing on the site may point to it; the contact address is info@tarabarts.nl.
+- The old tarabarts.com expired and was re-registered by someone else in Nov 2026. Nothing on the site may point to it; the contact address is set in the CMS under Settings (and written out in the Privacy and ANBI texts).
 - Hosting: the friend's Cloudflare account, free plan. Cloudflare no longer offers new Pages projects, so the site runs on **Workers** (static files only, see `wrangler.jsonc`).
 - Code: stays in the user's GitHub account. The friend edits through Pages CMS by email invite and needs no GitHub account.
 
@@ -10,7 +10,7 @@
 1. Workers & Pages → Create → import the GitHub repository (only this repository). Build command `npm run build`; deploy command `npx wrangler deploy`; preview builds off.
 2. Build variables: `NODE_VERSION` = `22.22.0`. Until launch also `PUBLIC_NOINDEX` = `1` (keeps search engines away); remove it at launch and redeploy.
 3. Custom domain: add tarabarts.nl and www.tarabarts.nl to the Worker once the domain shows Active.
-4. Email Routing: info@tarabarts.nl → the friend's inbox (he confirms the link Cloudflare emails him); let Cloudflare add the MX records.
+4. Optional, not in use: Email Routing for info@tarabarts.nl → the friend's inbox (he confirms the link Cloudflare emails him); let Cloudflare add the MX records.
 5. Deploy hook: Worker → Settings → Builds → Deploy Hooks, branch `main`; add the URL as the `CLOUDFLARE_DEPLOY_HOOK` repository secret so `.github/workflows/nightly-rebuild.yml` moves past concerts each night.
 6. Build-failure notifications to the friend (and the user if wanted); the editor does not see build errors in the CMS.
 7. Pages CMS (app.pagescms.org): open the repository, invite the friend by email.
